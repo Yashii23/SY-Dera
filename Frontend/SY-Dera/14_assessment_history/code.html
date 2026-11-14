@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SY-DERA | Assessment History</title>
+<style>
+:root{--bg:#f1fcf7;--ink:#14251d;--muted:#617168;--green:#0b3322;--green2:#356758;--pale:#e3f3e9;--card:#fff;--line:#dce8e1;--amber:#f8e8d7;--red:#fde5e3;--shadow:0 8px 28px #153e2a0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family: "Plus Jakarta Sans",Arial,sans-serif;line-height:1.45}button,input{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;z-index:5;background:#f1fcf7ed;backdrop-filter:blur(14px);border-bottom:1px solid #dce8e180}.top-inner{max-width:1000px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px}.brand img{width:44px;height:44px;object-fit:contain}.brand strong{display:block;color:var(--green);font-size:19px;letter-spacing:.02em}.brand small{font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}.top-actions{display:flex;gap:8px}.iconbtn{border:1px solid var(--line);background:white;border-radius:50%;width:42px;height:42px;color:var(--green);font-size:18px}.wrap{max-width:1000px;margin:auto;padding:26px 22px 108px}.heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:4px 0 20px}.heading h1{margin:0;font-size:clamp(24px,4vw,32px);letter-spacing:-.04em;color:var(--green)}.heading p{margin:5px 0 0;color:var(--muted);font-size:14px}.pill{font-size:12px;font-weight:700;background:var(--pale);color:var(--green2);padding:8px 12px;border-radius:999px;white-space:nowrap}.summary{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px;border-radius:20px;background:linear-gradient(125deg,#e5f3e9,#d9ece1);margin-bottom:22px}.sum-left{display:flex;align-items:center;gap:14px}.sum-icon{height:48px;width:48px;display:grid;place-items:center;border-radius:15px;background:#fff;font-size:24px}.summary h2{font-size:18px;margin:0;color:var(--green)}.summary p{margin:3px 0 0;font-size:13px;color:var(--muted)}.trend{text-align:right}.trend span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}.trend strong{color:var(--green2);font-size:18px}.controls{display:grid;grid-template-columns:1fr auto;gap:12px;margin-bottom:12px}.search{position:relative}.search input{width:100%;height:48px;border:1px solid var(--line);border-radius:14px;padding:0 16px 0 44px;background:white;outline:none}.search input:focus{border-color:#77a58a;box-shadow:0 0 0 3px #b8eeda80}.search span{position:absolute;left:15px;top:12px;color:var(--muted)}.export{border:0;border-radius:13px;background:var(--green);color:white;padding:0 17px;font-weight:700}.filters{display:flex;gap:8px;overflow:auto;padding:4px 0 15px}.filter{border:1px solid var(--line);background:white;color:var(--muted);border-radius:999px;padding:9px 15px;white-space:nowrap;font-size:13px;font-weight:700}.filter.active{background:var(--green);border-color:var(--green);color:white}.list{display:grid;gap:14px}.scan{background:var(--card);border:1px solid #e6eee9;border-radius:19px;padding:18px;box-shadow:var(--shadow)}.scan-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.date{font-size:12px;color:var(--muted);font-weight:700}.severity{font-size:11px;font-weight:800;border-radius:999px;padding:6px 10px;background:var(--amber);color:#754214}.severity.mild{background:var(--pale);color:var(--green2)}.severity.severe{background:var(--red);color:#a32b2b}.scan-body{display:flex;align-items:center;gap:15px}.thumb{width:76px;height:76px;flex:0 0 76px;border-radius:14px;background:linear-gradient(145deg,#f5d9c5,#dfaa8c 50%,#f1c8ad);display:grid;place-items:center;font-size:25px;color:#754e3a}.scan h3{font-size:16px;color:var(--green);margin:0 0 4px}.scan p{margin:0;color:var(--muted);font-size:13px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.tag{font-size:11px;padding:4px 8px;background:#edf6f0;color:#3e6d56;border-radius:6px}.scan-foot{border-top:1px solid #edf1ee;margin-top:15px;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.demo{font-size:11px;color:var(--muted)}.details{border:0;background:transparent;color:var(--green2);font-weight:800;font-size:13px;padding:7px}.empty{display:none;text-align:center;padding:42px 18px;background:white;border:1px dashed #b9cfc0;border-radius:18px}.empty h3{margin:8px 0;color:var(--green)}.empty p{margin:0 0 14px;color:var(--muted);font-size:13px}.reset{border:0;background:var(--green);color:white;border-radius:10px;padding:10px 14px}.notice{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:#fff8e9;color:#765a2b;font-size:12px}.bottom{position:fixed;z-index:6;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:7px max(12px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom))}.nav{max-width:600px;margin:auto;display:flex;justify-content:space-around}.nav a{min-width:60px;text-align:center;text-decoration:none;color:var(--muted);font-size:11px;padding:5px}.nav a span{display:block;font-size:19px;margin-bottom:1px}.nav a.active{color:var(--green);font-weight:800}.toast{display:none;position:fixed;z-index:9;left:50%;bottom:90px;transform:translateX(-50%);padding:12px 16px;background:#163b29;color:white;border-radius:12px;font-size:13px;box-shadow:var(--shadow);max-width:90vw}
+@media(max-width:600px){.top-inner{padding:10px 16px}.wrap{padding:22px 15px 100px}.heading{align-items:flex-start}.heading .pill{display:none}.summary{padding:15px}.controls{grid-template-columns:1fr}.export{height:44px}.scan{padding:14px}.thumb{width:62px;height:62px;flex-basis:62px}.scan-top{align-items:flex-start}.scan-foot{align-items:flex-start}.demo{max-width:58%}}
+</style></head>
+<body>
+<header class="top"><div class="top-inner"><div class="brand"><img src="../assets/sy-dera-logo.png" alt="SY-DERA logo"><div><strong>SY-DERA</strong><small>Assessment History</small></div></div><div class="top-actions"><button class="iconbtn" id="homeBtn" aria-label="Home">⌂</button><button class="iconbtn" id="profileBtn" aria-label="Profile">♙</button></div></div></header>
+<main class="wrap">
+<section class="heading"><div><h1>Assessment History</h1><p>Your skin check timeline, newest first.</p></div><span class="pill">✦ Personal timeline</span></section>
+<section class="summary"><div class="sum-left"><div class="sum-icon">▤</div><div><h2><span id="scanCount">—</span> <span id="scanLabel">scans</span></h2><p id="scanSubtitle">Loading your assessment history…</p></div></div><div class="trend"><span>Timeline</span><strong>Recent first ↓</strong></div></section>
+<div class="controls"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search notes, date, area or severity..." aria-label="Search assessments"></label><button class="export" id="exportBtn">⇩ Export / Print</button></div>
+<div class="filters" id="filters"><button class="filter active" data-filter="all">All <b id="countAll">—</b></button><button class="filter" data-filter="moderate">Moderate</button><button class="filter" data-filter="mild">Mild</button><button class="filter" data-filter="severe">Severe</button></div>
+<section class="list" id="assessmentList" aria-label="Assessment entries">
+</section>
+<section class="empty" id="emptyState" style="display:none"><div style="font-size:28px">⌕</div><h3>No scans matched</h3><p>Try another search term or clear the severity filter.</p><button class="reset" id="resetBtn">Reset filters</button></section>
+<section class="empty" id="noDataState" style="display:none"><div style="font-size:36px">◌</div><h3>No assessments yet</h3><p>Complete your first skin check to see your personal history here.</p><button class="reset" onclick="location.href='../06_skin_analysis_capture/code.html'">Start a skin check →</button></section>
+<section class="empty" id="loadErrorState" style="display:none"><div style="font-size:36px">⚠</div><h3>Could not load history</h3><p id="loadErrorMsg">Check that the backend is running, then refresh.</p><button class="reset" onclick="location.reload()">Retry</button></section>
+<p class="notice" id="mockNotice" style="display:none"><strong>Mock AI notice:</strong> Assessments marked [MOCK] used simulated AI results during development. These are not clinical diagnoses. Please consult a qualified clinician for any skin concerns.</p>
+</main>
+<nav class="bottom"><div class="nav"><a href="../05_home_dashboard/code.html"><span>⌂</span>Home</a><a href="../06_skin_analysis_capture/code.html"><span>◎</span>Analyze</a><a class="active" aria-current="page" href="../14_assessment_history/code.html"><span>▦</span>History</a><a href="../17_profile/code.html"><span>♙</span>Profile</a></div></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ── Token sync: copy localStorage → sessionStorage so navigation preserves auth ── */
+(function syncToken() {
+  const ls = localStorage.getItem('sydera_token');
+  if (ls && !sessionStorage.getItem('sydera_token')) {
+    try { sessionStorage.setItem('sydera_token', ls); } catch (_) {}
+  }
+})();
+
+const API_BASE = (window.SY_DERA_API_BASE || 'http://127.0.0.1:8000').replace(/\/+$/, '');
+
+/* ── UI references ── */
+const searchInput  = document.getElementById('searchInput');
+const list         = document.getElementById('assessmentList');
+const emptyState   = document.getElementById('emptyState');
+const noDataState  = document.getElementById('noDataState');
+const loadErrState = document.getElementById('loadErrorState');
+const mockNotice   = document.getElementById('mockNotice');
+const toast        = document.getElementById('toast');
+const chips        = [...document.querySelectorAll('.filter')];
+let allCards = [];
+let activeFilter = 'all';
+let toastTimer;
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.style.display = 'none', 3500);
+}
+
+function escapeHTML(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function formatDate(value) {
+  if (!value) return 'Date unavailable';
+  const d = new Date(value);
+  return isNaN(d) ? String(value) :
+    d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) +
+    ' · ' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+}
+
+function severityClass(sev) {
+  const s = String(sev || '').toLowerCase();
+  if (s === 'mild') return 'mild';
+  if (s === 'severe') return 'severe';
+  return '';
+}
+
+function thumbIcon(sev) {
+  const s = String(sev || '').toLowerCase();
+  if (s === 'severe') return '◈';
+  if (s === 'mild')   return '✧';
+  return '◌';
+}
+
+function buildCard(item) {
+  const severity  = item.severity || item.ai_result?.overall_severity || 'unknown';
+  const site      = escapeHTML(item.body_site || item.bodySite || 'Skin assessment');
+  const date      = escapeHTML(formatDate(item.created_at || item.createdAt));
+  const symptoms  = (item.symptoms || []).map(escapeHTML);
+  const triggers  = (item.triggers || []).map(escapeHTML);
+  const tags      = [...symptoms, ...triggers].slice(0, 4);
+  const isMock    = item.is_mock !== false;
+  const sevClass  = severityClass(severity);
+  const sevLabel  = escapeHTML(severity.charAt(0).toUpperCase() + severity.slice(1));
+  const detailMsg = `${site} · ${date} · Severity: ${sevLabel}.${isMock ? ' [MOCK AI — not a clinical result]' : ''} Not a medical diagnosis.`;
+
+  const article = document.createElement('article');
+  article.className = 'scan';
+  article.dataset.severity = severity.toLowerCase();
+  article.dataset.text = [site, date, sevLabel, ...tags].join(' ').toLowerCase();
+
+  article.innerHTML = `
+    <div class="scan-top">
+      <span class="date">${date}</span>
+      <span class="severity ${sevClass}">${sevLabel}${isMock ? ' <span style="font-size:9px;opacity:.7">[MOCK]</span>' : ''}</span>
+    </div>
+    <div class="scan-body">
+      <div class="thumb" aria-hidden="true">${thumbIcon(severity)}</div>
+      <div>
+        <h3>${site}</h3>
+        <p>${symptoms.length ? symptoms.slice(0,2).join(', ') : 'No symptoms recorded'}</p>
+        <div class="tags">
+          ${tags.length ? tags.map(t => `<span class="tag">${t}</span>`).join('') : ''}
+          ${isMock ? '<span class="tag" style="background:#fff8e9;color:#765a2b">Mock AI result</span>' : ''}
+        </div>
+      </div>
+    </div>
+    <div class="scan-foot">
+      <span class="demo">${isMock ? 'Mock AI — not a clinical result' : 'AI-assisted screening — not a clinical result'}</span>
+      <button class="details">View details →</button>
+    </div>`;
+
+  article.querySelector('.details').addEventListener('click', () => showToast(detailMsg));
+  return article;
+}
+
+function applyFilters() {
+  const q = searchInput.value.trim().toLowerCase();
+  let count = 0;
+  allCards.forEach(card => {
+    const sevMatch = activeFilter === 'all' || card.dataset.severity === activeFilter;
+    const textMatch = !q || card.dataset.text.includes(q);
+    const show = sevMatch && textMatch;
+    card.style.display = show ? '' : 'none';
+    if (show) count++;
+  });
+  emptyState.style.display = (allCards.length > 0 && count === 0) ? 'block' : 'none';
+  list.style.display = count > 0 ? 'grid' : 'none';
+}
+
+chips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    activeFilter = chip.dataset.filter;
+    chips.forEach(c => c.classList.toggle('active', c === chip));
+    applyFilters();
+  });
+});
+
+searchInput.addEventListener('input', applyFilters);
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  searchInput.value = '';
+  activeFilter = 'all';
+  chips.forEach(c => c.classList.toggle('active', c.dataset.filter === 'all'));
+  applyFilters();
+});
+
+document.getElementById('exportBtn').addEventListener('click', () => {
+  showToast('Print dialog opened. This exports the visible assessment history.');
+  setTimeout(() => window.print(), 250);
+});
+
+document.getElementById('homeBtn').addEventListener('click',    () => location.href = '../05_home_dashboard/code.html');
+document.getElementById('profileBtn').addEventListener('click', () => location.href = '../17_profile/code.html');
+
+async function loadHistory() {
+  const token = sessionStorage.getItem('sydera_token') || localStorage.getItem('sydera_token');
+
+  if (!token) {
+    document.getElementById('scanCount').textContent = '0';
+    document.getElementById('scanLabel').textContent = 'scans';
+    document.getElementById('scanSubtitle').textContent = 'No active session — please log in.';
+    noDataState.style.display = 'block';
+    list.style.display = 'none';
+    return;
+  }
+
+  document.getElementById('scanSubtitle').textContent = 'Loading your assessment history…';
+
+  try {
+    const response = await fetch(
+      `${API_BASE}/api/v1/assessments?page=1&page_size=100`,
+      { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } }
+    );
+
+    if (response.status === 401) {
+      /* Only clear tokens on a confirmed invalid/expired token */
+      ['sydera_token','syderaName','syderaEmail','syderaUser'].forEach(k => {
+        sessionStorage.removeItem(k); localStorage.removeItem(k);
+      });
+      location.replace('../03_login/code.html');
+      return;
+    }
+
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    const payload = await response.json();
+    const items   = Array.isArray(payload?.items) ? payload.items :
+                    Array.isArray(payload?.data?.items) ? payload.data.items :
+                    Array.isArray(payload) ? payload : [];
+    const total   = payload?.total ?? payload?.data?.total ?? items.length;
+
+    /* Update summary header */
+    document.getElementById('scanCount').textContent   = total;
+    document.getElementById('scanLabel').textContent   = total === 1 ? 'scan' : 'scans';
+    document.getElementById('countAll').textContent    = total;
+    document.getElementById('scanSubtitle').textContent = total
+      ? 'Your personal skin check timeline'
+      : 'No assessments saved yet';
+
+    if (!items.length) {
+      noDataState.style.display = 'block';
+      list.style.display = 'none';
+      loadErrState.style.display = 'none';
+      return;
+    }
+
+    /* Show mock notice if any item is marked mock */
+    if (items.some(i => i.is_mock !== false)) {
+      mockNotice.style.display = 'block';
+    }
+
+    /* Build cards */
+    list.innerHTML = '';
+    items.forEach(item => {
+      const card = buildCard(item);
+      allCards.push(card);
+      list.appendChild(card);
+    });
+
+    list.style.display = 'grid';
+    noDataState.style.display = 'none';
+    loadErrState.style.display = 'none';
+    applyFilters();
+
+  } catch (err) {
+    console.error('Assessment history load error:', err);
+    document.getElementById('scanCount').textContent   = '—';
+    document.getElementById('scanSubtitle').textContent = 'Could not load history';
+    document.getElementById('loadErrorMsg').textContent =
+      'Could not reach the backend. Check it is running on port 8000, then retry. (' + err.message + ')';
+    loadErrState.style.display = 'block';
+    list.style.display = 'none';
+  }
+}
+
+loadHistory();
+</script></body></html>

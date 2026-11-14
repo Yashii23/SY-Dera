@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>SY-DERA | Progress Tracking</title>
+<style>
+:root{--green:#0b3322;--green2:#356758;--mint:#b8eeda;--bg:#f1fcf7;--soft:#ebf6f1;--line:#dce9e2;--ink:#141e1b;--muted:#596861;--red:#ba1a1a;--amber:#fbb88b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button{font:inherit;cursor:pointer}.top{position:sticky;top:0;z-index:5;background:#f1fcf7f2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;gap:12px}.top img{width:42px;height:36px;object-fit:contain}.top h1{font-size:18px;color:var(--green);margin:0}.top small{display:block;color:var(--muted);margin-top:3px}.wrap{max-width:760px;margin:auto;padding:18px 16px 34px}.intro{color:var(--muted);line-height:1.5;margin:0 0 18px}.tabs{display:flex;gap:4px;background:#e5f0eb;padding:5px;border-radius:30px;margin-bottom:18px}.tabs button{border:0;flex:1;padding:11px 5px;border-radius:25px;background:transparent;color:var(--muted);font-weight:700}.tabs button.active{background:var(--green);color:white;box-shadow:0 2px 6px #0b332222}.card{background:white;border:1px solid #e5eee9;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 5px 18px #2c5e430b}.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}.card h2,.card h3{color:var(--green);margin:7px 0 12px}.card h2{font-size:19px}.card h3{font-size:17px}.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.index{text-align:right;white-space:nowrap}.index strong{display:block;font-size:24px;color:var(--green)}.pill{display:inline-block;background:#b8eeda;color:#245445;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700}.scale{display:flex;gap:6px;background:var(--soft);padding:10px;border-radius:10px;justify-content:space-between;font-size:10px;color:var(--muted);margin:14px 0}.scale span{white-space:nowrap}.chart{width:100%;height:auto;display:block;margin:10px 0}.labels{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.labels div{max-width:33%}.labels div:nth-child(2){text-align:center}.labels div:last-child{text-align:right}.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.photo{height:120px;background:linear-gradient(140deg,#e9b6a3,#f4d6c8,#d9a08c);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#704c43;font-size:12px;text-align:center;padding:12px}.photo.calm{background:linear-gradient(140deg,#e7d3c4,#f4e8dd,#d8c2ad);color:#52675c}.sub{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 12px}.metric{display:flex;gap:12px;padding:13px;background:var(--soft);border-radius:13px;margin-top:10px}.metric .symbol{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--green);font-weight:bold}.metric strong{display:block;color:var(--green);font-size:13px;margin:2px 0 4px}.metric p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}.guidance{background:var(--soft);border-radius:14px;padding:15px}.guidance p{font-size:13px;line-height:1.6;color:var(--muted)}.btn{width:100%;border:1px solid var(--green2);border-radius:13px;background:transparent;color:var(--green);font-weight:700;padding:14px;margin:2px 0 14px}.btn:hover{background:#e5f0eb}.notice{font-size:11px;color:var(--muted);line-height:1.5;text-align:center;margin:4px 10px 18px}.bottom{position:sticky;bottom:0;background:#f1fcf7f5;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom))}.bottom a{text-decoration:none;color:var(--muted);font-size:11px;text-align:center;min-width:55px}.bottom a span{display:block;font-size:19px;margin-bottom:3px}.bottom a.active{color:var(--green);font-weight:bold}@media(min-width:650px){.wrap{padding-top:25px}.card{padding:22px}.photo{height:150px}}
+</style></head><body>
+<header class="top"><button onclick="history.back()" aria-label="Go back" style="border:0;background:transparent;font-size:25px;color:var(--green)">‹</button><img src="../assets/sy-dera-logo.png" alt="SY-DERA logo"><div><h1>Progress Tracking</h1><small>Your skin journey, over time</small></div></header>
+<main class="wrap"><p class="intro">Review your recorded demo trends, compare skin notes, and keep track of possible triggers. These sample insights are for the interface preview only.</p>
+<div class="tabs" role="group" aria-label="Choose time period"><button class="active" data-period="30d">Last 30 Days</button><button data-period="3m">3 Months</button><button data-period="1y">Year</button></div>
+<section class="card"><div class="row"><div><span class="pill">● Sample trend</span><h2>Flare Progression &amp; Severity</h2></div><div class="index"><span class="eyebrow">Current index</span><strong id="index">2.4 / 10</strong></div></div><div class="scale"><span>● Mild (0–3)</span><span style="color:#99633c">● Moderate (4–6)</span><span style="color:#ba1a1a">● Flare (7–10)</span></div>
+<svg class="chart" viewBox="0 0 340 140" role="img" aria-label="Illustrative severity trend rising and then decreasing"><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#356758" stop-opacity=".25"/><stop offset="1" stop-color="#356758" stop-opacity="0"/></linearGradient></defs><g stroke="#dfebe6" stroke-dasharray="3 3"><path d="M0 20H340M0 65H340M0 110H340"/></g><path id="area" d="M10 95 C45 90 70 85 95 62 S145 32 170 38 S220 75 255 88 S310 108 330 110 L330 135H10Z" fill="url(#fade)"/><path id="line" d="M10 95 C45 90 70 85 95 62 S145 32 170 38 S220 75 255 88 S310 108 330 110" fill="none" stroke="#356758" stroke-width="3" stroke-linecap="round"/><g fill="white" stroke="#356758" stroke-width="2.5"><circle cx="10" cy="95" r="4.5"/><circle cx="95" cy="62" r="4.5"/><circle cx="255" cy="88" r="4.5"/></g><circle cx="170" cy="38" r="6" fill="#ba1a1a"/><circle cx="330" cy="110" r="5" fill="#356758"/></svg>
+<div class="labels"><div><b id="leftLabel">Mid Sep</b><br>Baseline</div><div><b id="middleLabel" style="color:#ba1a1a">Early Oct</b><br>Possible flare</div><div><b id="rightLabel">Late Oct</b><br>Calmer phase</div></div></section>
+<section class="card"><div class="row"><div><h3>Skin Photo Comparison</h3><p class="sub">Compare entries from different dates. Add your own images when real storage is connected.</p></div><span class="eyebrow">Example</span></div><div class="photos"><div><div class="photo">Sample image<br>Earlier entry</div><p class="sub" style="margin:8px 0 0;color:#ba1a1a;font-weight:bold">Earlier entry · sample</p></div><div><div class="photo calm">Sample image<br>Later entry</div><p class="sub" style="margin:8px 0 0;color:var(--green);font-weight:bold">Later entry · sample</p></div></div></section>
+<section class="card"><h3>Progress Insights</h3><div class="metric"><div class="symbol">↘</div><div><strong>Track symptoms over time</strong><p>Use consistent lighting for photos and record itching, dryness, and redness in each assessment. This page does not calculate clinical measurements.</p></div></div><div class="metric"><div class="symbol">＋</div><div><strong>Look for possible triggers</strong><p>Record products, weather, and other changes alongside symptoms. A pattern in a diary does not prove that something caused a flare.</p></div></div></section>
+<section class="card"><h3>Everyday Skin Care Notes</h3><div class="guidance"><strong style="color:var(--green)">Keep your routine gentle</strong><p>Use a fragrance-free moisturizer that suits your skin, avoid known irritants, and follow the treatment plan provided by your healthcare professional. Seek medical advice if symptoms worsen or do not improve.</p></div></section>
+<button class="btn" id="exportBtn">⇩ &nbsp; Export / Print Progress Report</button><p class="notice">Demo screen only. No real medical records, AI measurements, or PDF file are generated or stored. SY-DERA is not a substitute for professional medical advice.</p></main>
+<nav class="bottom"><a href="../05_home_dashboard/code.html"><span>⌂</span>Home</a><a href="../06_skin_analysis_capture/code.html"><span>◎</span>Analyze</a><a href="../14_assessment_history/code.html"><span>▤</span>History</a><a href="../17_profile/code.html"><span>♙</span>Profile</a></nav>
+
+<script>
+const account = window.SYDeraAccount;
+const token = account?.getToken?.() ||
+  sessionStorage.getItem("sydera_token") ||
+  localStorage.getItem("sydera_token");
+
+const API = "http://127.0.0.1:8000/api/v1";
+let assessments = [];
+let diaryEntries = [];
+let activePeriod = "30d";
+
+if (!token) {
+  location.replace("../03_login/code.html");
+}
+
+async function apiGet(endpoint) {
+  const response = await fetch(API + endpoint, {
+    headers: { Authorization: `Bearer ${token}` }
+  });
+  if (!response.ok) throw new Error(`API error ${response.status}`);
+  return response.json();
+}
+
+function dateOf(item) {
+  return new Date(
+    item.created_at || item.symptom_start_date || item.date
+  );
+}
+
+function severityValue(item) {
+  const raw = item.ai_result?.overall_severity ||
+              item.severity || "";
+
+  const text = String(raw).toLowerCase();
+
+  if (text.includes("severe")) return 3;
+  if (text.includes("moderate")) return 2;
+  if (text.includes("mild")) return 1;
+
+  const symptoms = item.symptoms;
+  if (Array.isArray(symptoms)) return symptoms.length ? 1 : 0;
+
+  if (symptoms && typeof symptoms === "object") {
+    const values = Object.values(symptoms).map(Number);
+    return values.length
+      ? values.reduce((a, b) => a + b, 0) / values.length
+      : 0;
+  }
+  return 0;
+}
+
+function periodStart() {
+  const date = new Date();
+  if (activePeriod === "30d") date.setDate(date.getDate() - 30);
+  if (activePeriod === "3m") date.setMonth(date.getMonth() - 3);
+  if (activePeriod === "1y") date.setFullYear(date.getFullYear() - 1);
+  return date;
+}
+
+function getRecords() {
+  return [
+    ...assessments.map(x => ({...x, source:"Assessment"})),
+    ...diaryEntries.map(x => ({...x, source:"Diary"}))
+  ].filter(x => {
+    const d = dateOf(x);
+    return !isNaN(d) && d >= periodStart();
+  }).sort((a,b) => dateOf(a) - dateOf(b));
+}
+
+function drawChart(records) {
+  const points = records.map((item, i) => ({
+    x: records.length === 1 ? 170 : 10 + i * (320 / (records.length - 1)),
+    y: 115 - severityValue(item) * 32
+  }));
+
+  const line = document.getElementById("line");
+  const area = document.getElementById("area");
+
+  if (!points.length) {
+    line.setAttribute("d", "");
+    area.setAttribute("d", "");
+    document.getElementById("index").textContent = "No data";
+    document.getElementById("leftLabel").textContent = "No records";
+    document.getElementById("middleLabel").textContent = "";
+    document.getElementById("rightLabel").textContent = "";
+    return;
+  }
+
+  const path = points.map((p,i) =>
+    `${i === 0 ? "M" : "L"}${p.x} ${p.y}`
+  ).join(" ");
+
+  line.setAttribute("d", path);
+  area.setAttribute("d", path + " L330 135 L10 135 Z");
+
+  const latest = records[records.length - 1];
+  const value = severityValue(latest);
+  const label = value >= 2.5 ? "Severe" :
+                value >= 1.5 ? "Moderate" :
+                value > 0 ? "Mild" : "No symptoms";
+
+  document.getElementById("index").textContent = label;
+
+  const format = d => d.toLocaleDateString("en-IN", {
+    day:"numeric", month:"short"
+  });
+
+  document.getElementById("leftLabel").textContent =
+    format(dateOf(records[0]));
+  document.getElementById("middleLabel").textContent =
+    records.length > 2 ? format(dateOf(records[Math.floor(records.length/2)])) : "";
+  document.getElementById("rightLabel").textContent =
+    format(dateOf(latest));
+}
+
+async function renderPhotos() {
+  const container = document.querySelector(".photos");
+  const entries = diaryEntries
+    .filter(x => x.image_url)
+    .sort((a,b) => dateOf(a) - dateOf(b));
+
+  if (!entries.length) {
+    container.innerHTML =
+      '<p class="sub">No diary photos have been uploaded yet.</p>';
+    return;
+  }
+
+  const chosen = [entries[0], entries[entries.length - 1]];
+
+  container.innerHTML = chosen.map((entry,i) => `
+    <div>
+      <div class="photo" id="photo${i}">Loading photo...</div>
+      <p class="sub">${dateOf(entry).toLocaleDateString("en-IN")}</p>
+    </div>
+  `).join("");
+
+  for (let i=0; i<chosen.length; i++) {
+    try {
+      const response = await fetch(API + chosen[i].image_url, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (!response.ok) throw new Error("Image unavailable");
+
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const box = document.getElementById("photo" + i);
+      box.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = "Skin diary progress photo";
+      img.style.cssText =
+        "width:100%;height:100%;object-fit:cover;border-radius:12px";
+      box.appendChild(img);
+    } catch {
+      document.getElementById("photo" + i).textContent =
+        "Photo unavailable";
+    }
+  }
+}
+
+function renderPage() {
+  const records = getRecords();
+  drawChart(records);
+
+  document.querySelector(".intro").textContent =
+    `${records.length} recorded entries in this period. Your progress is based on your saved records.`;
+
+  document.querySelector(".pill").textContent =
+    records.length ? "● Live records" : "● No records yet";
+
+  renderPhotos();
+}
+
+document.querySelectorAll("[data-period]").forEach(button => {
+  button.addEventListener("click", () => {
+    activePeriod = button.dataset.period;
+    document.querySelectorAll("[data-period]").forEach(b =>
+      b.classList.toggle("active", b === button)
+    );
+    renderPage();
+  });
+});
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  window.print();
+});
+
+async function initialize() {
+  try {
+    const [assessmentData, diaryData] = await Promise.all([
+      apiGet("/assessments?page=1&page_size=100"),
+      apiGet("/diary?page=1&page_size=100")
+    ]);
+
+    assessments = assessmentData.items || [];
+    diaryEntries = diaryData.items || [];
+
+    renderPage();
+  } catch (error) {
+    console.error("Progress tracking error:", error);
+    document.querySelector(".intro").textContent =
+      "Could not load your records. Please check that the backend is running and try refreshing.";
+    document.querySelector(".pill").textContent = "● Connection error";
+  }
+}
+
+initialize();
+</script>
+</body></html>

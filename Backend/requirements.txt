@@ -1,0 +1,15 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+motor>=3.6.0
+pymongo>=4.9.0
+pydantic[email]>=2.9.0
+email-validator>=2.2.0
+pydantic-settings>=2.5.0
+pyjwt>=2.9.0
+bcrypt>=4.2.0
+python-multipart>=0.0.12
+Pillow>=10.4.0
+pytest>=8.3.0
+pytest-asyncio>=1.4.0
+httpx>=0.28.0
+mongomock-motor>=0.0.36

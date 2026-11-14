@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SY-DERA | Eczema Education Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--green:#123d31;--green2:#216b4d;--mint:#e4f4eb;
+--bg:#f5faf7;--white:#fff;--muted:#71857b;
+--line:#e2ece5;--soft:#edf6f0;--amber:#fff2df;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#183b30;font-family:'DM Sans',sans-serif}
+button{font:inherit;cursor:pointer}
+.layout{min-height:100vh;display:grid;grid-template-columns:240px 1fr}
+.sidebar{background:white;border-right:1px solid var(--line);padding:28px 18px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:36px;padding:0 8px}
+.brand img{width:45px;height:45px;object-fit:contain}
+.brand strong{font:800 19px Manrope;color:var(--green)}
+.brand small{display:block;font-size:9px;letter-spacing:1.4px;color:var(--muted)}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#9aaba2;font-weight:700;margin:18px 12px 10px}
+.nav{display:grid;gap:6px}
+.nav a{padding:12px;border-radius:11px;text-decoration:none;color:#71857b;font-size:13px;font-weight:600}
+.nav a:hover,.nav a.active{background:var(--mint);color:var(--green2)}
+.main{padding:0 35px 50px;min-width:0;max-width:1250px}
+.topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+.topbar span{font-size:12px;color:var(--muted)}
+.avatar{width:39px;height:39px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--green);font-weight:800}
+.hero{background:linear-gradient(115deg,#153e30,#397c5a);border-radius:23px;padding:35px;color:white;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:250px;height:250px;border:35px solid #ffffff13;border-radius:50%;right:-55px;top:-100px}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#8fceaa}
+.hero h1{font:800 clamp(27px,4vw,40px) Manrope;margin:12px 0}
+.hero p{max-width:650px;color:#e0eee5;font-size:14px;line-height:1.8;margin:0}
+.hero-tag{display:inline-block;padding:7px 12px;border-radius:20px;background:#ffffff20;font-size:10px;letter-spacing:1px}
+.section-title{margin:35px 0 15px}
+.section-title h2{font:800 22px Manrope;color:var(--green);margin:0 0 5px}
+.section-title p{font-size:13px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{font:700 16px Manrope;color:var(--green);margin:8px 0}
+.card p,.card li{font-size:13px;line-height:1.75;color:var(--muted)}
+.card ul{padding-left:19px;margin-bottom:0}
+.card-icon{width:43px;height:43px;background:var(--mint);border-radius:13px;display:grid;place-items:center;font-size:22px}
+.wide{grid-column:1/-1}
+.barrier{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.barrier-visual{background:var(--soft);padding:20px;border-radius:15px}
+.layer{height:35px;margin:6px 0;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#315c45}
+.layer.one{background:#c6e6d2}
+.layer.two{background:#a5d3b8}
+.layer.three{background:#e6c9a9}
+.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.type{border:1px solid var(--line);border-radius:15px;padding:17px;background:#fff}
+.type h3{font-size:14px}
+.type p{font-size:12px}
+.type span{font-size:22px}
+.body-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.body-item{background:var(--soft);border-radius:12px;padding:13px;text-align:center;font-size:12px;color:var(--green);font-weight:700}
+.symptoms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.symptom{padding:13px;background:var(--soft);border-radius:12px;font-size:12px;color:var(--green);font-weight:700}
+.trigger-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.trigger{padding:13px;border:1px solid var(--line);border-radius:12px;font-size:12px}
+.trigger strong{display:block;color:var(--green);margin-bottom:4px}
+.warning{background:var(--amber);border-radius:16px;padding:19px}
+.warning h3{color:#80542d;margin-top:0}
+.warning p{font-size:13px;line-height:1.7;color:#765a3b}
+.accordion{border-bottom:1px solid var(--line)}
+.question{width:100%;padding:16px 0;border:0;background:none;text-align:left;display:flex;justify-content:space-between;color:var(--green);font-weight:700}
+.answer{display:none;font-size:13px;line-height:1.7;color:var(--muted);padding:0 0 15px}
+.accordion.open .answer{display:block}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 10px}
+.mobile-nav{display:none}
+@media(max-width:850px){
+.layout{display:block}.sidebar{display:none}.main{padding:0 17px 35px}
+.type-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:550px){
+.grid,.barrier{grid-template-columns:1fr}
+.type-grid{grid-template-columns:1fr}
+.body-list,.symptoms{grid-template-columns:1fr 1fr}
+.hero{padding:25px 20px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand">
+<img src="../assets/sy-dera-logo.png" alt="SY-DERA">
+<div><strong>SY-DERA</strong><small>SKIN HEALTH COMPANION</small></div>
+</div>
+<div class="nav-label">WORKSPACE</div>
+<nav class="nav">
+<a href="../05_home_dashboard/code.html">⌂ Dashboard</a>
+<a href="../06_skin_analysis_capture/code.html">◎ Skin Analysis</a>
+<a href="../07_skin_diary/code.html">▤ Skin Diary</a>
+<a href="../14_assessment_history/code.html">▣ Assessment History</a>
+<a href="../15_progress_tracking/code.html">↗ Progress Tracking</a>
+<a class="active" href="code.html">✧ Eczema Education</a>
+<a href="../17_profile/code.html">♙ My Profile</a>
+</nav>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<span>SY-DERA / Eczema Education Centre</span>
+<div class="avatar" id="avatar">U</div>
+</header>
+
+<section class="hero">
+<span class="hero-tag">YOUR ECZEMA KNOWLEDGE HUB</span>
+<div class="eyebrow" style="margin-top:20px">UNDERSTAND YOUR SKIN</div>
+<h1>Get to know eczema.</h1>
+<p>Learn about eczema, understand common symptoms, explore possible flare triggers and discover everyday skin-care practices. Knowledge can help you have more informed conversations with your healthcare professional.</p>
+</section>
+
+<section class="section-title">
+<h2>Understanding eczema</h2>
+<p>Start with the basics of this common inflammatory skin condition.</p>
+</section>
+
+<div class="grid">
+<article class="card">
+<div class="card-icon">🧬</div>
+<h3>What is eczema?</h3>
+<p>Eczema is a group of conditions that cause the skin to become dry, itchy and inflamed. Atopic dermatitis is the most common type. It often involves periods when symptoms improve and periods when they flare up.</p>
+</article>
+<article class="card">
+<div class="card-icon">🛡️</div>
+<h3>Understanding the skin barrier</h3>
+<p>The skin barrier helps retain moisture and protect the body from irritants and environmental substances. In eczema, this barrier may not work as effectively, allowing moisture to escape and irritants to enter more easily.</p>
+</article>
+
+<article class="card wide">
+<div class="barrier">
+<div>
+<h3>How the skin barrier works</h3>
+<p>Think of the outer skin layer as a protective wall. Skin cells and natural lipids help hold moisture inside while limiting exposure to irritants.</p>
+<ul>
+<li>Healthy barrier: helps retain water.</li>
+<li>Weakened barrier: moisture can escape more easily.</li>
+<li>Inflamed skin: may become dry, itchy and irritated.</li>
+</ul>
+</div>
+<div class="barrier-visual">
+<div class="layer one">Protective outer layer</div>
+<div class="layer two">Skin lipids and cells</div>
+<div class="layer three">Deeper skin layer</div>
+<p style="font-size:10px;text-align:center;margin:10px 0 0">Simplified educational illustration</p>
+</div>
+</div>
+</article>
+</div>
+
+<section class="section-title">
+<h2>Types of eczema</h2>
+<p>Different forms can have different patterns and characteristics.</p>
+</section>
+
+<div class="type-grid">
+<article class="type"><span>🌿</span><h3>Atopic dermatitis</h3><p>Often associated with dry, itchy and inflamed skin. It may occur alongside asthma or allergic rhinitis.</p></article>
+<article class="type"><span>🖐️</span><h3>Contact dermatitis</h3><p>Skin inflammation caused by contact with an irritant or an allergen.</p></article>
+<article class="type"><span>🫧</span><h3>Dyshidrotic eczema</h3><p>Can cause small, itchy blisters, particularly on the hands and feet.</p></article>
+<article class="type"><span>⭕</span><h3>Nummular eczema</h3><p>Often appears as round or coin-shaped itchy patches.</p></article>
+<article class="type"><span>🧴</span><h3>Seborrheic dermatitis</h3><p>Often affects oily areas, including the scalp, eyebrows and sides of the nose.</p></article>
+<article class="type"><span>🦵</span><h3>Stasis dermatitis</h3><p>Usually affects the lower legs and is associated with circulation problems.</p></article>
+</div>
+
+<section class="section-title">
+<h2>Common eczema symptoms</h2>
+<p>Symptoms vary between people and may change over time.</p>
+</section>
+<div class="grid">
+<div class="card wide">
+<div class="symptoms">
+<div class="symptom">🔴 Redness</div>
+<div class="symptom">💧 Dryness</div>
+<div class="symptom">〰️ Itching</div>
+<div class="symptom">🔥 Inflammation</div>
+<div class="symptom">🩹 Cracked skin</div>
+<div class="symptom">◉ Thickened skin</div>
+</div>
+<p>Some people may also experience swelling, scaling, oozing or crusting. Appearance can vary depending on skin tone and the stage of the condition.</p>
+</div>
+</div>
+
+<section class="section-title">
+<h2>Where can eczema appear?</h2>
+<p>Common locations can vary by age and eczema type.</p>
+</section>
+<div class="card">
+<div class="body-list">
+<div class="body-item">Face</div>
+<div class="body-item">Neck</div>
+<div class="body-item">Hands</div>
+<div class="body-item">Elbows</div>
+<div class="body-item">Knees</div>
+<div class="body-item">Feet</div>
+<div class="body-item">Wrists</div>
+<div class="body-item">Ankles</div>
+<div class="body-item">Other areas</div>
+</div>
+</div>
+
+<section class="section-title">
+<h2>Understanding eczema flare-ups</h2>
+<p>A flare-up is a period when symptoms become more noticeable or troublesome.</p>
+</section>
+<div class="grid">
+<div class="card">
+<div class="card-icon">📈</div>
+<h3>What is a flare-up?</h3>
+<p>It may involve increased itching, redness, dryness or inflammation. Flare-ups can vary in duration and severity.</p>
+</div>
+<div class="card">
+<div class="card-icon">🔍</div>
+<h3>Possible triggers</h3>
+<p>Triggers differ between individuals. Recording changes may help you and your clinician identify patterns.</p>
+</div>
+</div>
+
+<div class="card" style="margin-top:15px">
+<h3>Common possible triggers</h3>
+<div class="trigger-list">
+<div class="trigger"><strong>🌡️ Heat and sweating</strong>May irritate sensitive skin.</div>
+<div class="trigger"><strong>🧼 Harsh products</strong>Soaps, fragrances and detergents may irritate skin.</div>
+<div class="trigger"><strong>🌬️ Weather changes</strong>Cold or dry conditions may worsen dryness.</div>
+<div class="trigger"><strong>👕 Fabrics</strong>Some rough fabrics may cause irritation.</div>
+<div class="trigger"><strong>🌸 Allergens</strong>Some people have relevant environmental or contact allergies.</div>
+<div class="trigger"><strong>😟 Stress</strong>May contribute to symptom worsening in some people.</div>
+</div>
+</div>
+
+<section class="section-title">
+<h2>Everyday eczema care</h2>
+<p>General practices to discuss with your healthcare professional.</p>
+</section>
+<div class="grid">
+<div class="card"><div class="card-icon">💧</div><h3>Moisturize</h3><p>Use a suitable fragrance-free moisturizer regularly, especially after bathing.</p></div>
+<div class="card"><div class="card-icon">🚿</div><h3>Gentle bathing</h3><p>Use lukewarm water and avoid prolonged hot showers. Choose gentle cleansers.</p></div>
+<div class="card"><div class="card-icon">👕</div><h3>Comfortable clothing</h3><p>Soft, breathable fabrics may be more comfortable than rough or irritating materials.</p></div>
+<div class="card"><div class="card-icon">📝</div><h3>Track your skin</h3><p>Record symptoms, affected areas, products and possible triggers in your Skin Diary.</p></div>
+</div>
+
+<section class="section-title">
+<h2>Frequently asked questions</h2>
+<p>Quick answers to common eczema questions.</p>
+</section>
+<div class="card" id="faq">
+<div class="accordion"><button class="question">Is eczema contagious? <span>＋</span></button><div class="answer">No. Eczema itself is not contagious and cannot be passed from one person to another through touch.</div></div>
+<div class="accordion"><button class="question">Can eczema be cured permanently? <span>＋</span></button><div class="answer">There is no universal permanent cure for atopic dermatitis. Many people manage symptoms with an appropriate care plan, and symptoms may improve or change over time.</div></div>
+<div class="accordion"><button class="question">Can stress affect eczema? <span>＋</span></button><div class="answer">Stress may worsen symptoms for some people. It is one possible factor, not the only explanation for a flare-up.</div></div>
+<div class="accordion"><button class="question">Should I stop using prescribed treatment when my skin improves? <span>＋</span></button><div class="answer">Do not change or stop prescribed treatment without discussing it with your healthcare professional. Follow the treatment plan you were given.</div></div>
+<div class="accordion"><button class="question">When should I contact a doctor? <span>＋</span></button><div class="answer">Seek advice if symptoms are persistent, worsening, affecting sleep or interfering with daily life. Painful, rapidly worsening skin, pus, fever or suspected infection needs prompt medical assessment.</div></div>
+</div>
+
+<div class="warning" style="margin-top:20px">
+<h3>⚠ When to seek medical help</h3>
+<p>Seek prompt medical advice for rapidly worsening redness, increasing pain, warmth, pus, crusting with other signs of infection or fever. This educational page cannot determine whether a skin condition is eczema or another condition.</p>
+</div>
+
+<div class="footer">
+SY-DERA | Eczema Education Centre<br>
+Educational information only. Not a diagnostic tool or substitute for professional medical care.
+</div>
+</main>
+</div>
+
+<script>
+const account=window.SYDeraAccount;
+const user=account?.getUser?.()||{};
+const name=user.full_name||user.name||
+sessionStorage.getItem("syderaName")||"User";
+document.getElementById("avatar").textContent=
+name.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
+
+document.querySelectorAll(".question").forEach(button=>{
+button.addEventListener("click",()=>{
+const item=button.parentElement;
+item.classList.toggle("open");
+button.querySelector("span").textContent=
+item.classList.contains("open")?"−":"＋";
+});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SY-DERA | Scan Preview</title>
+<style>
+:root{--bg:#f1fcf7;--ink:#141e1b;--muted:#596760;--green:#0b3322;--green2:#244a37;--soft:#e5f0eb;--white:#fff;--line:#d9e6df;--mint:#b8eeda}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer;border:0} .top{height:76px;background:rgba(241,252,247,.96);display:flex;align-items:center;justify-content:space-between;padding:12px max(20px,calc((100vw - 680px)/2));gap:12px;position:sticky;top:0;z-index:5;border-bottom:1px solid #e1eee7}.brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:42px;height:42px;object-fit:contain}.brand h1{font-size:16px;margin:0;color:var(--green)}.brand p{margin:3px 0 0;font-size:10px;letter-spacing:1.5px;color:var(--muted)}.back{width:42px;height:42px;border-radius:50%;background:transparent;color:var(--green);font-size:25px}.top-right{width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--green)}main{max-width:680px;margin:auto;padding:22px 20px 36px}.eyebrow{display:inline-flex;align-items:center;gap:7px;background:#d7f4e5;color:#225b45;padding:8px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.5px}.intro{color:var(--muted);font-size:14px;line-height:1.65;margin:13px 0 18px}.photo-frame{height:290px;position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#dfeee5,#c9e0d4);box-shadow:0 8px 24px #204e3510}.photo-frame img{width:100%;height:100%;object-fit:cover;display:block}.photo-frame .fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#315b48;text-align:center;padding:25px;background:radial-gradient(circle,#f6fff9 0,#d6eee1 68%,#c6e2d3 100%)}.fallback .symbol{font-size:45px;margin-bottom:12px}.fallback strong{font-size:16px}.fallback span{font-size:12px;line-height:1.5;max-width:260px;margin-top:7px}.shade{position:absolute;inset:0;background:linear-gradient(0deg,#0b332233,transparent 40%,#0b332211);pointer-events:none}.corner{position:absolute;width:24px;height:24px;border-color:#fff;border-style:solid;filter:drop-shadow(0 1px 2px #0004)}.tl{top:16px;left:16px;border-width:3px 0 0 3px;border-radius:5px 0 0}.tr{top:16px;right:16px;border-width:3px 3px 0 0;border-radius:0 5px 0 0}.bl{bottom:16px;left:16px;border-width:0 0 3px 3px;border-radius:0 0 0 5px}.br{bottom:16px;right:16px;border-width:0 3px 3px 0;border-radius:0 0 5px 0}.status{position:absolute;top:13px;right:48px;background:#172d25d9;color:white;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:700}.zoom{position:absolute;bottom:14px;right:14px;background:white;color:var(--green);border-radius:50%;width:42px;height:42px;font-size:22px;box-shadow:0 3px 12px #0002}.card{background:white;border-radius:18px;padding:17px;margin-top:16px;box-shadow:0 5px 18px #244a370d}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.card-head strong{font-size:15px}.clarity{font-size:12px;color:#2d7556;font-weight:700;white-space:nowrap}.check{display:flex;gap:10px;margin-top:12px}.checkmark{width:22px;height:22px;flex:none;border-radius:50%;background:#d8f4e4;color:#18563a;display:grid;place-items:center;font-size:13px;font-weight:bold}.check strong{display:block;font-size:13px;line-height:1.4}.check p{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0 0}.notice{display:flex;gap:9px;align-items:center;padding:12px 14px;background:#e5f0eb;border-radius:12px;color:#4b5d53;font-size:12px;line-height:1.5;margin-top:13px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.secondary{height:50px;border-radius:13px;background:#e5f0eb;color:var(--green);font-size:14px;font-weight:700}.primary{height:52px;border-radius:14px;background:var(--green);color:white;width:100%;font-size:14px;font-weight:700;margin-top:10px;box-shadow:0 5px 14px #0b33221f}.primary:disabled{opacity:.7;cursor:wait}.modal{position:fixed;inset:0;background:#101c17ed;z-index:20;display:none;align-items:center;justify-content:center;padding:22px}.modal.open{display:flex}.modal img{max-width:100%;max-height:80vh;object-fit:contain;border-radius:12px}.close{position:absolute;top:20px;right:20px;background:white;color:var(--green);border-radius:50%;width:44px;height:44px;font-size:24px}.footnote{text-align:center;font-size:11px;color:var(--muted);line-height:1.5;margin:13px 5px 0}.file-input{display:none}.quality-row{display:flex;gap:10px;align-items:flex-start;margin-top:13px}.quality-icon{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#e8eee9;color:#52645a}.quality-icon.pass{background:#d8f4e4;color:#18563a}.quality-icon.warn{background:#fff0d9;color:#8a5700}.quality-icon.fail{background:#fde5e2;color:#a33128}.quality-copy strong{display:block;font-size:13px;line-height:1.4}.quality-copy p{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0 0}.quality-help{font-size:12px;line-height:1.5;color:var(--muted);margin:13px 0 0;padding:10px 12px;background:#f5f8f5;border-radius:10px}.primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}.primary.ready{opacity:1;cursor:pointer}.primary.checking{opacity:.65;cursor:wait}@media(max-width:420px){main{padding:18px 15px 30px}.photo-frame{height:260px}.top{padding-left:14px;padding-right:14px}.status{font-size:9px;right:45px}.card{padding:15px}}
+</style></head>
+<body>
+<header class="top"><div class="brand"><button class="back" aria-label="Go back" onclick="goBack()">‹</button><img class="logo" src="../assets/sy-dera-logo.png" alt="SY-DERA logo" onerror="this.style.display='none'"><div><h1>SY-DERA</h1><p>SCAN PREVIEW</p></div></div><div class="top-right" aria-label="Profile">●</div></header>
+<main>
+<div class="eyebrow" id="pageStatus">◌ &nbsp; WAITING FOR PHOTO</div>
+<p class="intro">Review your photo before proceeding with the assessment. Make sure the affected area is centered and the image is clear.</p>
+<section class="photo-frame" id="photoFrame" aria-label="Selected skin photo">
+<div class="fallback" id="fallback"><div class="symbol">◎</div><strong>Your skin photo preview</strong><span>Choose a photo below to preview it here. For best results, use clear, natural lighting.</span></div>
+<img id="skinImage" alt="Selected skin photo" style="display:none">
+<div class="shade"></div><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><div class="status">PHOTO PREVIEW</div><button class="zoom" aria-label="Enlarge photo" onclick="toggleZoom()">⌕</button>
+</section>
+<section class="card"><div class="card-head"><strong>Photo quality checklist</strong><span class="clarity" id="qualityLabel">Awaiting photo</span></div>
+<div id="qualityResults" aria-live="polite">
+<div class="quality-row"><span class="quality-icon">•</span><div class="quality-copy"><strong>Image clarity</strong><p>Upload a photo to check focus and sharpness.</p></div></div>
+<div class="quality-row"><span class="quality-icon">•</span><div class="quality-copy"><strong>Lighting</strong><p>We will check whether the image is too dark or too bright.</p></div></div>
+<div class="quality-row"><span class="quality-icon">•</span><div class="quality-copy"><strong>Resolution</strong><p>We will check whether the image has enough pixels.</p></div></div>
+<div class="quality-row"><span class="quality-icon">•</span><div class="quality-copy"><strong>Image visibility</strong><p>Please confirm that the affected skin area is visible and centered.</p></div></div>
+</div><p class="quality-help" id="qualityHelp">Automatic checks are estimates. They cannot confirm that a photo is suitable for medical diagnosis.</p></section>
+<div class="notice">🔒 <span>Your photo is retained locally and will be securely submitted alongside your symptoms.</span></div>
+<input class="file-input" id="photoInput" type="file" accept="image/*" capture="environment">
+<div class="actions"><button class="secondary" onclick="choosePhoto(true)">↻ &nbsp; Retake photo</button><button class="secondary" onclick="choosePhoto(false)">▧ &nbsp; Choose another</button></div>
+<button class="primary" id="continueBtn" onclick="proceedWithAnalysis()" disabled>Complete photo checks to continue</button>
+<p class="footnote" id="helper">Review your photo carefully before continuing to symptoms and triggers.</p>
+</main>
+<div class="modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="Photo inspection"><button class="close" onclick="toggleZoom()" aria-label="Close">×</button><img id="zoomImage" alt="Enlarged skin photo"></div>
+<script>
+const DB_NAME = 'sydera_scan_db';
+const DB_VERSION = 1;
+const STORE_NAME = 'scans';
+const SCAN_KEY = 'current_scan';
+
+function openScanDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('IndexedDB not supported'));
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveScanFile(file) {
+  try {
+    const db = await openScanDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.put(file, SCAN_KEY);
+      req.onsuccess = () => resolve(true);
+      req.onerror = () => reject(req.error);
+    });
+  } catch (err) {
+    console.error('Failed to save scan file to IndexedDB', err);
+    return false;
+  }
+}
+
+async function getScanFile() {
+  try {
+    const db = await openScanDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.get(SCAN_KEY);
+      req.onsuccess = () => {
+        let val = req.result;
+        if (val && !(val instanceof File) && (val instanceof Blob)) {
+          val = new File([val], 'skin_scan.jpg', { type: val.type || 'image/jpeg' });
+        }
+        resolve(val || null);
+      };
+      req.onerror = () => reject(req.error);
+    });
+  } catch (err) {
+    console.error('Failed to get scan file from IndexedDB', err);
+    return null;
+  }
+}
+
+// Display avatar initials and persist session if logged in
+const savedToken = sessionStorage.getItem('sydera_token') || localStorage.getItem('sydera_token');
+if (savedToken && !sessionStorage.getItem('sydera_token')) {
+  try { sessionStorage.setItem('sydera_token', savedToken); } catch (_) {}
+}
+const savedName = sessionStorage.getItem('syderaName') || localStorage.getItem('syderaName');
+if (savedName) {
+  const parts = savedName.trim().split(/\s+/).filter(Boolean);
+  const initials = parts.length > 1 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : (parts[0] ? parts[0].substring(0, 2).toUpperCase() : 'U');
+  const av = document.querySelector('.top-right');
+  if (av) {
+    av.textContent = initials;
+    av.style.fontWeight = '700';
+  }
+}
+
+let currentObjectUrl = null;
+const input = document.getElementById('photoInput');
+const img = document.getElementById('skinImage');
+const fallback = document.getElementById('fallback');
+const zoomImg = document.getElementById('zoomImage');
+const qualityLabel = document.getElementById('qualityLabel');
+const helper = document.getElementById('helper');
+const continueBtn = document.getElementById('continueBtn');
+const qualityResults = document.getElementById('qualityResults');
+const pageStatus = document.getElementById('pageStatus');
+let qualityPassed = false;
+let currentQuality = null;
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
+
+function setCheck(title, state, message) {
+  const symbol = state === 'pass' ? '✓' : state === 'fail' ? '!' : '•';
+  return `<div class="quality-row"><span class="quality-icon ${state}">${symbol}</span><div class="quality-copy"><strong>${title}</strong><p>${message}</p></div></div>`;
+}
+
+function analyzeImageQuality(image, file) {
+  const w = image.naturalWidth;
+  const h = image.naturalHeight;
+  const pixels = w * h;
+  let brightness = 0, glareRatio = 0, blurScore = 0;
+  try {
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(1, 320 / Math.max(w, h));
+    canvas.width = Math.max(1, Math.round(w * scale));
+    canvas.height = Math.max(1, Math.round(h * scale));
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    const gray = new Float32Array(canvas.width * canvas.height);
+    let brightCount = 0;
+    for (let i = 0, j = 0; i < data.length; i += 4, j++) {
+      const value = 0.299 * data[i] + 0.587 * data[i+1] + 0.114 * data[i+2];
+      gray[j] = value;
+      brightness += value;
+      if (value > 245) brightCount++;
+    }
+    const count = gray.length;
+    brightness /= count;
+    glareRatio = brightCount / count;
+    let sum = 0, sumSq = 0, n = 0;
+    const cw = canvas.width, ch = canvas.height;
+    for (let y = 1; y < ch - 1; y += 1) {
+      for (let x = 1; x < cw - 1; x += 1) {
+        const i = y * cw + x;
+        const lap = 4 * gray[i] - gray[i-1] - gray[i+1] - gray[i-cw] - gray[i+cw];
+        sum += lap; sumSq += lap * lap; n++;
+      }
+    }
+    blurScore = n ? (sumSq / n) - Math.pow(sum / n, 2) : 0;
+  } catch (error) {
+    console.warn('Image quality analysis unavailable:', error);
+    return { passed: false, rows: [
+      setCheck('Image clarity', 'warn', 'Automatic analysis is unavailable in this browser. Try another image or browser.'),
+      setCheck('Lighting', 'warn', 'Could not measure image lighting.'),
+      setCheck('Resolution', pixels >= 300000 ? 'pass' : 'fail', `${w} × ${h} pixels`),
+      setCheck('Image visibility', 'warn', 'Please visually confirm the affected area is clear and centered.')
+    ], help: 'Automatic checks could not fully run. Please use a supported browser and choose another photo if needed.' };
+  }
+
+  const blurOK = blurScore >= 45;
+  const lightOK = brightness >= 45 && brightness <= 215 && glareRatio < 0.22;
+  const resolutionOK = w >= 640 && h >= 480 && pixels >= 300000;
+  const rows = [
+    setCheck('Image clarity', blurOK ? 'pass' : 'fail', blurOK ? 'The image has sufficient visible detail.' : 'The image may be blurry. Retake it with the camera steady and the skin area in focus.'),
+    setCheck('Lighting', lightOK ? 'pass' : 'fail', brightness < 45 ? 'The image appears too dark. Retake it in brighter, even lighting.' : (brightness > 215 || glareRatio >= 0.22) ? 'The image may be overexposed or have glare. Avoid direct flash and strong reflections.' : 'Brightness looks suitable.'),
+    setCheck('Resolution', resolutionOK ? 'pass' : 'fail', resolutionOK ? `${w} × ${h} pixels. Resolution looks sufficient.` : `${w} × ${h} pixels. Use a higher-resolution photo, preferably at least 640 × 480 pixels.`),
+    setCheck('Image visibility', 'warn', 'Please check the preview yourself. Make sure the affected skin area is visible, centered, and not covered.')
+  ];
+  const passed = blurOK && lightOK && resolutionOK && file.size <= MAX_FILE_BYTES;
+  return { passed, rows, help: 'These are basic image-quality estimates, not a medical assessment. Automatic checks cannot identify eczema or confirm that the affected skin area is visible.' };
+}
+
+async function displayImage(file) {
+  qualityPassed = false;
+  currentQuality = null;
+  continueBtn.disabled = true;
+  continueBtn.textContent = 'Checking photo quality…';
+  continueBtn.classList.add('checking');
+  if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+  currentObjectUrl = URL.createObjectURL(file);
+  img.onload = () => {
+    img.style.display = 'block';
+    fallback.style.display = 'none';
+    if (zoomImg) zoomImg.src = currentObjectUrl;
+    currentQuality = analyzeImageQuality(img, file);
+    qualityResults.innerHTML = currentQuality.rows.join('');
+    const sizeOK = file.size <= MAX_FILE_BYTES;
+    if (!sizeOK) {
+      qualityResults.insertAdjacentHTML('beforeend', setCheck('File size', 'fail', 'File is larger than 10 MB. Choose a smaller image.'));
+    } else {
+      qualityResults.insertAdjacentHTML('beforeend', setCheck('File size', 'pass', `File size ${(file.size / 1024 / 1024).toFixed(2)} MB.`));
+    }
+    qualityPassed = currentQuality.passed && sizeOK;
+    qualityLabel.textContent = qualityPassed ? 'Quality checks passed' : 'Photo needs attention';
+    qualityLabel.style.color = qualityPassed ? '#2d7556' : '#a33128';
+    pageStatus.textContent = qualityPassed ? '✓  PHOTO CHECKS PASSED' : '!  PHOTO NEEDS REVIEW';
+    pageStatus.style.background = qualityPassed ? '#d7f4e5' : '#fff0d9';
+    pageStatus.style.color = qualityPassed ? '#225b45' : '#8a5700';
+    helper.textContent = qualityPassed ? 'Quality checks passed. Please still confirm the affected area is visible before continuing.' : 'Please retake or choose another photo to resolve the failed checks.';
+    document.getElementById('qualityHelp').textContent = currentQuality.help;
+    continueBtn.disabled = !qualityPassed;
+    continueBtn.classList.remove('checking');
+    continueBtn.textContent = qualityPassed ? 'Use This Image  →' : 'Improve photo to continue';
+  };
+  img.onerror = () => {
+    qualityPassed = false;
+    continueBtn.disabled = true;
+    continueBtn.classList.remove('checking');
+    continueBtn.textContent = 'Choose a valid image';
+    qualityLabel.textContent = 'Unable to read image';
+    pageStatus.textContent = '!  IMAGE ERROR';
+    helper.textContent = 'This image could not be opened. Please choose another image.';
+  };
+  img.src = currentObjectUrl;
+}
+
+// Automatically load the photo captured on screen 06
+(async function initPreview() {
+  const file = await getScanFile();
+  if (file) {
+    displayImage(file);
+  } else {
+    qualityLabel.textContent = 'Awaiting photo';
+    helper.textContent = 'No photo found. Please capture or choose a photo first.';
+    continueBtn.disabled = true;
+    continueBtn.textContent = 'Choose a photo to continue';
+  }
+})();
+
+function choosePhoto(useCamera) {
+  input.setAttribute('capture', useCamera ? 'environment' : '');
+  input.click();
+}
+
+input.addEventListener('change', async () => {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+    alert('Please select a JPEG, PNG, or WebP image.');
+    input.value = '';
+    return;
+  }
+  if (file.size > MAX_FILE_BYTES) {
+    alert('Please choose an image smaller than 10 MB.');
+    input.value = '';
+    return;
+  }
+  await saveScanFile(file);
+  await displayImage(file);
+});
+
+function toggleZoom() {
+  document.getElementById('zoomModal').classList.toggle('open');
+}
+
+function goBack() {
+  location.href = '../06_skin_analysis_capture/code.html';
+}
+
+async function proceedWithAnalysis() {
+  const file = await getScanFile();
+  if (!file) {
+    alert('Please select or capture a skin photo first.');
+    location.href = '../06_skin_analysis_capture/code.html';
+    return;
+  }
+  if (!qualityPassed) {
+    alert('Please upload a photo that passes the image quality checks before continuing.');
+    return;
+  }
+  location.href = '../08_symptoms_and_triggers/code.html';
+}
+</script></body></html>

@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SY-DERA | Profile</title>
+
+<style>
+:root {
+    --bg:#f1fcf7; --ink:#141e1b; --muted:#58665f;
+    --green:#0b3322; --green2:#356758; --pale:#ebf6f1;
+    --line:#dce8e1; --white:#fff; --danger:#a72c2c;
+    --shadow:0 5px 22px #204c3510;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.5 'Segoe UI',Arial,sans-serif;padding-bottom:86px
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.top{
+    position:sticky;top:0;z-index:5;background:#f1fcf7ed;
+    backdrop-filter:blur(12px);border-bottom:1px solid #dce8e180
+}
+.toprow{
+    max-width:720px;margin:auto;padding:12px 20px;
+    display:flex;align-items:center;gap:12px
+}
+.logo{width:44px;height:44px;object-fit:contain}
+.brand{font-weight:800;color:var(--green);font-size:19px;line-height:1.1}
+.sub{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted)}
+.topspacer{flex:1}
+.iconbtn{
+    border:0;background:var(--pale);border-radius:50%;
+    width:42px;height:42px;color:var(--green);font-size:18px
+}
+.wrap{max-width:720px;margin:auto;padding:22px 18px 30px}
+.heading{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:12px;margin-bottom:18px
+}
+.eyebrow{
+    font-size:11px;letter-spacing:1.3px;text-transform:uppercase;
+    color:var(--muted);font-weight:700
+}
+.heading h1{font-size:25px;line-height:1.2;margin:4px 0 0;color:var(--green)}
+.sync{
+    white-space:nowrap;background:#d8f1e4;color:#245e49;
+    border-radius:30px;padding:7px 10px;font-size:11px;font-weight:700
+}
+.dot{
+    display:inline-block;width:7px;height:7px;background:#398363;
+    border-radius:50%;margin-right:5px
+}
+.card{
+    background:var(--white);border-radius:20px;
+    box-shadow:var(--shadow);margin-bottom:18px;padding:20px
+}
+.user{text-align:center;position:relative;overflow:hidden}
+.user:before,.user:after{
+    content:'';position:absolute;width:130px;height:130px;
+    border-radius:50%;background:#c2ecd255;filter:blur(20px);z-index:0
+}
+.user:before{top:-60px;right:-30px}
+.user:after{bottom:-70px;left:-35px}
+.user>*{position:relative;z-index:1}
+.avatar{
+    width:94px;height:94px;border-radius:50%;display:inline-grid;
+    place-items:center;background:#d8eee1;color:var(--green);
+    font-size:30px;font-weight:800;border:5px solid #e3f0e8;
+    box-shadow:0 0 0 3px white
+}
+.verified{
+    display:inline-flex;background:var(--green);color:white;
+    width:23px;height:23px;border-radius:50%;align-items:center;
+    justify-content:center;margin-left:-28px;vertical-align:bottom;
+    border:2px solid white;font-size:12px
+}
+.user h2{font-size:22px;margin:10px 0 0;color:var(--green)}
+.email{color:var(--muted);font-size:13px;margin:2px 0}
+.member{
+    display:inline-block;background:var(--pale);padding:6px 11px;
+    border-radius:30px;font-size:11px;font-weight:700;margin-top:13px
+}
+.stats{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    background:#f6faf7;border-radius:14px;padding:13px 4px;margin-top:20px
+}
+.stat{
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    border-right:1px solid var(--line)
+}
+.stat:last-child{border:0}
+.stat small{font-size:11px;color:var(--muted)}
+.stat strong{font-size:20px;color:var(--green)}
+.section-label{
+    font-size:11px;text-transform:uppercase;letter-spacing:1.2px;
+    font-weight:800;color:var(--muted);margin:20px 4px 9px
+}
+.menu{padding:0;overflow:hidden}
+.item{
+    width:100%;border:0;background:white;text-align:left;
+    display:flex;align-items:center;gap:13px;padding:14px 16px;
+    min-height:76px;color:var(--ink)
+}
+.item:hover{background:#f7fbf8}
+.item+.item{border-top:1px solid var(--line)}
+.itemicon{
+    flex:0 0 42px;height:42px;display:grid;place-items:center;
+    background:var(--pale);border-radius:13px;font-size:20px;color:var(--green2)
+}
+.itemtext{flex:1;min-width:0}
+.itemtext strong{display:block;font-size:14px;color:var(--green)}
+.itemtext small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.chev{font-size:23px;color:#7a8980}
+.logout{
+    width:100%;border:1px solid #f1d6d6;background:#fff7f7;
+    color:var(--danger);padding:14px;border-radius:15px;font-weight:700
+}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 10px 20px}
+.footer strong{color:var(--green2)}
+.footerlinks{
+    display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px
+}
+.footerlinks button{
+    background:none;border:0;color:var(--muted);
+    font-size:11px;text-decoration:underline
+}
+.bottomnav{
+    position:fixed;z-index:6;bottom:0;left:0;right:0;
+    background:#f1fcf7f2;backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);display:flex;justify-content:center
+}
+.navinner{
+    width:min(720px,100%);display:flex;justify-content:space-around;
+    padding:9px 8px calc(9px + env(safe-area-inset-bottom))
+}
+.navinner a{
+    color:var(--muted);text-decoration:none;font-size:11px;
+    text-align:center;min-width:60px
+}
+.navinner a span{display:block;font-size:21px;line-height:1.2}
+.navinner a.active{color:var(--green);font-weight:800}
+.modalback{
+    display:none;position:fixed;inset:0;background:#10251dcc;
+    z-index:20;align-items:center;justify-content:center;padding:18px
+}
+.modalback.open{display:flex}
+.modal{
+    background:white;border-radius:20px;width:min(460px,100%);
+    max-height:85vh;overflow:auto;padding:22px;box-shadow:0 20px 70px #0003
+}
+.modal h2{margin:0 0 8px;color:var(--green);font-size:21px}
+.modal p{color:var(--muted);font-size:13px}
+.modal label{
+    display:block;font-size:12px;font-weight:700;color:var(--muted);
+    margin:12px 0 5px
+}
+.modal input{
+    width:100%;padding:11px;border:1px solid var(--line);
+    border-radius:10px;background:#fbfdfb
+}
+.actions{display:flex;gap:10px;margin-top:18px}
+.primary,.secondary{flex:1;padding:11px;border-radius:11px;font-weight:700}
+.primary{background:var(--green);color:white;border:0}
+.secondary{background:white;border:1px solid var(--line);color:var(--green)}
+.error{
+    display:none;margin:0 0 14px;padding:11px 13px;
+    border-radius:12px;background:#fff0f0;color:#922b2b;font-size:13px
+}
+.error.show{display:block}
+@media(min-width:600px){
+    .wrap{padding-top:28px}
+    .user{padding:26px}
+    .item{padding:15px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+    <div class="toprow">
+        <img class="logo" src="../assets/sy-dera-logo.png"
+             alt="SY-DERA logo" onerror="this.style.display='none'">
+        <div>
+            <div class="brand">SY-DERA</div>
+            <div class="sub">Personal Profile</div>
+        </div>
+        <div class="topspacer"></div>
+        <button class="iconbtn" aria-label="Notification preferences"
+                onclick="openModal('notificationsModal')">♧</button>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="heading">
+        <div>
+            <div class="eyebrow">Patient account</div>
+            <h1>Personal Profile</h1>
+        </div>
+        <div class="sync" id="accountBadge">Loading account</div>
+    </div>
+
+    <div class="error" id="profileError" role="alert"></div>
+
+    <section class="card user">
+        <div class="avatar" id="avatarDisplay">…</div>
+        <span class="verified" id="verifiedBadge" title="Verified account"
+              style="display:none">✓</span>
+
+        <h2 id="displayName">Loading profile…</h2>
+        <p class="email" id="displayEmail">Please wait while we load your account.</p>
+        <div class="member">✿ SY-DERA Care Member</div>
+
+        <div class="stats">
+            <div class="stat">
+                <small>Assessments</small>
+                <strong id="logsCount">—</strong>
+            </div>
+            <div class="stat">
+                <small>Account</small>
+                <strong id="accountStatus">—</strong>
+            </div>
+            <div class="stat">
+                <small>Member since</small>
+                <strong id="memberSince">—</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-label">Account &amp; care management</div>
+
+    <section class="card menu">
+        <button class="item" onclick="openModal('profileInfoModal')">
+            <span class="itemicon">♙</span>
+            <span class="itemtext">
+                <strong>Profile information</strong>
+                <small>View your account details</small>
+            </span>
+            <span class="chev">›</span>
+        </button>
+
+        <button class="item" onclick="go('history')">
+            <span class="itemicon">▤</span>
+            <span class="itemtext">
+                <strong>Assessment History</strong>
+                <small>View your saved assessments</small>
+            </span>
+            <span class="chev">›</span>
+        </button>
+
+        <button class="item" onclick="openModal('privacyModal')">
+            <span class="itemicon">♢</span>
+            <span class="itemtext">
+                <strong>Data Privacy &amp; Security</strong>
+                <small>How your account data is handled</small>
+            </span>
+            <span class="chev">›</span>
+        </button>
+
+        <button class="item" onclick="openModal('helpModal')">
+            <span class="itemicon">?</span>
+            <span class="itemtext">
+                <strong>Help &amp; Care Information</strong>
+                <small>App guidance and medical disclaimer</small>
+            </span>
+            <span class="chev">›</span>
+        </button>
+
+        <button class="item" onclick="openModal('notificationsModal')">
+            <span class="itemicon">♧</span>
+            <span class="itemtext">
+                <strong>Notification Preferences</strong>
+                <small>Manage reminder preferences</small>
+            </span>
+            <span class="chev">›</span>
+        </button>
+
+        <button class="item" onclick="go('progress')">
+            <span class="itemicon">↗</span>
+            <span class="itemtext">
+                <strong>Progress Tracking</strong>
+                <small>Review your recorded progress</small>
+            </span>
+            <span class="chev">›</span>
+        </button>
+    </section>
+
+    <button class="logout" onclick="openModal('logoutModal')">
+        ↪ &nbsp; Log Out
+    </button>
+
+    <footer class="footer">
+        <strong>♧ SY-DERA</strong><br>
+        AI-assisted eczema tracking interface<br>
+        <span>Not a diagnostic tool. Consult a qualified healthcare professional for medical concerns.</span>
+        <div class="footerlinks">
+            <button onclick="openModal('privacyModal')">Privacy information</button>
+            <button onclick="openModal('helpModal')">Care disclaimer</button>
+        </div>
+    </footer>
+</main>
+
+<nav class="bottomnav">
+    <div class="navinner">
+        <a href="../05_home_dashboard/code.html"><span>⌂</span>Home</a>
+        <a href="../06_skin_analysis_capture/code.html"><span>◎</span>Analyze</a>
+        <a href="../14_assessment_history/code.html"><span>▦</span>History</a>
+        <a class="active" href="../17_profile/code.html"><span>♙</span>Profile</a>
+    </div>
+</nav>
+
+<!-- Profile information modal -->
+<div class="modalback" id="profileInfoModal">
+    <section class="modal">
+        <h2>Profile information</h2>
+        <p>Details loaded from your authenticated SY-DERA account.</p>
+        <label>Full name</label>
+        <input id="modalName" readonly>
+        <label>Email address</label>
+        <input id="modalEmail" readonly>
+        <div class="actions">
+            <button class="primary" onclick="closeModals()">Close</button>
+        </div>
+    </section>
+</div>
+
+<!-- Privacy modal -->
+<div class="modalback" id="privacyModal">
+    <section class="modal">
+        <h2>Privacy &amp; security</h2>
+        <p>Your profile is retrieved through your authenticated account. API requests use your access token. Never share your password or access token.</p>
+        <div class="actions">
+            <button class="primary" onclick="closeModals()">Got it</button>
+        </div>
+    </section>
+</div>
+
+<!-- Help modal -->
+<div class="modalback" id="helpModal">
+    <section class="modal">
+        <h2>Help &amp; care information</h2>
+        <p>SY-DERA provides AI-assisted screening and tracking of eczema-related skin changes. It is not a diagnosis. Consult a qualified healthcare professional for medical concerns.</p>
+        <div class="actions">
+            <button class="primary" onclick="closeModals()">Close</button>
+        </div>
+    </section>
+</div>
+
+<!-- Notifications modal -->
+<div class="modalback" id="notificationsModal">
+    <section class="modal">
+        <h2>Notification preferences</h2>
+        <p>Notification preferences will be connected to account settings in a later update.</p>
+        <div class="actions">
+            <button class="primary" onclick="closeModals()">Done</button>
+        </div>
+    </section>
+</div>
+
+<!-- Logout modal -->
+<div class="modalback" id="logoutModal">
+    <section class="modal">
+        <h2>Log out?</h2>
+        <p>Are you sure you want to log out of your SY-DERA account?</p>
+        <div class="actions">
+            <button class="secondary" onclick="closeModals()">Cancel</button>
+            <button class="primary" onclick="handleLogout()">Log Out</button>
+        </div>
+    </section>
+</div>
+
+<script>
+'use strict';
+
+/* API CONFIGURATION */
+const API_BASE = (
+    window.SY_DERA_API_BASE || 'http://127.0.0.1:8000'
+).replace(/\/+$/, '');
+
+/* SAFE STORAGE HELPERS */
+function getStorageValue(storage, key) {
+    try {
+        return storage.getItem(key) || '';
+    } catch (error) {
+        return '';
+    }
+}
+
+function setStorageValue(storage, key, value) {
+    try {
+        storage.setItem(key, value);
+    } catch (error) {
+        console.warn('Storage unavailable:', key);
+    }
+}
+
+function removeStorageValue(storage, key) {
+    try {
+        storage.removeItem(key);
+    } catch (error) {
+        console.warn('Could not remove storage key:', key);
+    }
+}
+
+function stored(key) {
+    const sessionValue = getStorageValue(sessionStorage, key);
+    if (sessionValue) return sessionValue;
+
+    const localValue = getStorageValue(localStorage, key);
+
+    if (localValue) {
+        setStorageValue(sessionStorage, key, localValue);
+        return localValue;
+    }
+
+    return '';
+}
+
+function saveProfileCache(user) {
+    const userJSON = JSON.stringify(user);
+
+    setStorageValue(sessionStorage, 'syderaUser', userJSON);
+
+    if (getStorageValue(localStorage, 'sydera_token')) {
+        setStorageValue(localStorage, 'syderaUser', userJSON);
+    }
+}
+
+/* PROFILE DISPLAY */
+function initials(name) {
+    const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+
+    if (!parts.length) return '?';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function showError(message) {
+    const error = document.getElementById('profileError');
+    error.textContent = message;
+    error.classList.add('show');
+}
+
+function clearError() {
+    const error = document.getElementById('profileError');
+    error.textContent = '';
+    error.classList.remove('show');
+}
+
+function setBadge(message) {
+    document.getElementById('accountBadge').textContent = message;
+}
+
+function applyUser(user, verified = false) {
+    const name =
+        user.full_name ||
+        user.name ||
+        user.username ||
+        stored('syderaName') ||
+        'Name not provided';
+
+    const email =
+        user.email ||
+        stored('syderaEmail') ||
+        'Email not available';
+
+    document.getElementById('displayName').textContent = name;
+    document.getElementById('displayEmail').textContent = email;
+    document.getElementById('avatarDisplay').textContent = initials(name);
+
+    document.getElementById('modalName').value = name;
+    document.getElementById('modalEmail').value = email;
+
+    document.getElementById('accountStatus').textContent =
+        verified ? 'Active' : 'Saved';
+
+    document.getElementById('verifiedBadge').style.display =
+        verified ? 'inline-flex' : 'none';
+
+    const created = user.created_at || user.createdAt;
+
+    if (created) {
+        const date = new Date(created);
+
+        if (!Number.isNaN(date.getTime())) {
+            document.getElementById('memberSince').textContent =
+                date.toLocaleDateString(undefined, {
+                    month: 'short',
+                    year: 'numeric'
+                });
+        }
+    }
+
+    setStorageValue(sessionStorage, 'syderaName', name);
+    setStorageValue(sessionStorage, 'syderaEmail', email);
+
+    if (getStorageValue(localStorage, 'sydera_token')) {
+        setStorageValue(localStorage, 'syderaName', name);
+        setStorageValue(localStorage, 'syderaEmail', email);
+    }
+
+    saveProfileCache(user);
+}
+
+function loadCachedProfile() {
+    try {
+        const cached = stored('syderaUser');
+
+        if (cached) {
+            const user = JSON.parse(cached);
+
+            if (user && typeof user === 'object') {
+                applyUser(user, false);
+                setBadge('Saved profile');
+                return true;
+            }
+        }
+
+        const name = stored('syderaName');
+        const email = stored('syderaEmail');
+
+        if (name || email) {
+            applyUser({ full_name: name, email: email }, false);
+            setBadge('Saved profile');
+            return true;
+        }
+    } catch (error) {
+        console.warn('Cached profile could not be loaded.');
+    }
+
+    return false;
+}
+
+/* LOAD AUTHENTICATED PROFILE */
+async function loadProfile() {
+    const token = stored('sydera_token');
+
+    if (!token) {
+        const hasCachedProfile = loadCachedProfile();
+
+        setBadge('Session unavailable');
+
+        showError(
+            hasCachedProfile
+                ? 'Showing saved profile information. Please log in again to refresh your account.'
+                : 'No login session found. Please log in to view your profile.'
+        );
+
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_BASE}/api/v1/auth/me`, {
+            method: 'GET',
+            headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: 'application/json'
+            }
+        });
+
+        if (response.status === 401) {
+            loadCachedProfile();
+            setBadge('Session verification failed');
+
+            showError(
+                'Your session could not be verified. Please log in again. Your saved profile information is still available.'
+            );
+
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(`Profile API returned HTTP ${response.status}`);
+        }
+
+        const payload = await response.json();
+
+        const user =
+            payload.user ||
+            payload.data?.user ||
+            payload.data ||
+            payload;
+
+        if (!user || typeof user !== 'object') {
+            throw new Error('Invalid profile response');
+        }
+
+        clearError();
+        applyUser(user, true);
+        setBadge('Account verified');
+
+        await loadAssessmentCount(token);
+
+    } catch (error) {
+        console.error('Profile loading error:', error);
+
+        const hasCachedProfile = loadCachedProfile();
+
+        setBadge(hasCachedProfile ? 'Saved profile' : 'Connection error');
+
+        showError(
+            'Could not refresh your profile. Check whether your FastAPI backend is running. ' +
+            error.message
+        );
+    }
+}
+
+/* ASSESSMENT COUNT */
+async function loadAssessmentCount(token) {
+    try {
+        const response = await fetch(
+            `${API_BASE}/api/v1/assessments?page=1&page_size=100`,
+            {
+                method: 'GET',
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: 'application/json'
+                }
+            }
+        );
+
+        if (!response.ok) {
+            console.warn('Assessment count API:', response.status);
+            return;
+        }
+
+        const data = await response.json();
+        const result = data.data || data;
+
+        let count;
+
+        if (Array.isArray(result)) {
+            count = result.length;
+        } else {
+            count =
+                result.total ??
+                result.items?.length ??
+                result.assessments?.length;
+        }
+
+        if (count !== undefined && count !== null) {
+            document.getElementById('logsCount').textContent = count;
+        }
+
+    } catch (error) {
+        console.warn('Assessment count could not be loaded.');
+    }
+}
+
+/* LOGOUT */
+function handleLogout() {
+    const keys = [
+        'sydera_token',
+        'syderaName',
+        'syderaEmail',
+        'syderaUser'
+    ];
+
+    keys.forEach(key => {
+        removeStorageValue(sessionStorage, key);
+        removeStorageValue(localStorage, key);
+    });
+
+    closeModals();
+    window.location.replace('../03_login/code.html');
+}
+
+/* MODALS */
+function openModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) modal.classList.add('open');
+}
+
+function closeModals() {
+    document.querySelectorAll('.modalback').forEach(modal => {
+        modal.classList.remove('open');
+    });
+}
+
+document.querySelectorAll('.modalback').forEach(modal => {
+    modal.addEventListener('click', event => {
+        if (event.target === modal) {
+            closeModals();
+        }
+    });
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeModals();
+});
+
+/* PAGE NAVIGATION */
+function go(page) {
+    const paths = {
+        history: '../14_assessment_history/code.html',
+        progress: '../15_progress_tracking/code.html'
+    };
+
+    if (paths[page]) {
+        window.location.href = paths[page];
+    }
+}
+
+/* START */
+document.addEventListener('DOMContentLoaded', loadProfile);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SY-DERA | Skin Diary</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="../assets/sy-dera-account.js"></script>
+
+<style>
+:root{
+ --ink:#123d31;--green:#216b4d;--mint:#e4f4eb;
+ --pale:#f4faf6;--muted:#71857b;--line:#e5eee8;
+ --white:#fff;--shadow:0 14px 40px rgba(24,75,53,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f7faf8;color:#183b30;font-family:'DM Sans',sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.layout{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:0 12px 34px}
+.brand img{width:53px;height:53px;object-fit:contain}
+.brand strong{font:800 20px Manrope;color:var(--ink)}
+.brand small{display:block;color:#7a9185;font-size:10px;letter-spacing:1.7px;margin-top:3px}
+.nav-label{font-size:10px;letter-spacing:1.7px;font-weight:700;color:#9aaba2;padding:0 13px;margin:8px 0 12px}
+.nav{display:grid;gap:6px}
+.nav a{display:flex;align-items:center;gap:13px;padding:13px 14px;text-decoration:none;color:#73877c;border-radius:13px;font-weight:600;font-size:14px}
+.nav a:hover,.nav a.active{background:#eaf6ef;color:var(--green)}
+.nav a.active{box-shadow:inset 3px 0 var(--green)}
+.ico{width:22px;text-align:center;font-size:18px}
+.sidebar-bottom{margin-top:auto;background:#f1f8f3;border-radius:18px;padding:16px}
+.sidebar-bottom b{font:700 13px Manrope}
+.sidebar-bottom p{font-size:12px;line-height:1.6;color:var(--muted)}
+.main{min-width:0;padding:0 38px 50px}
+.topbar{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:30px}
+.crumb{font-size:12px;color:#8a9a91}
+.crumb strong{color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:12px}
+.theme-toggle{border:1px solid var(--line);border-radius:14px;background:white;color:#416957;padding:12px;font-weight:700}
+.avatar{width:42px;height:42px;border-radius:50%;background:#d8eee1;color:var(--green);display:grid;place-items:center;font-weight:800}
+.welcome{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px;gap:15px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#52886a;font-weight:800}
+h1,h2,h3{font-family:Manrope,sans-serif;color:var(--ink)}
+h1{font-size:clamp(27px,3vw,36px);letter-spacing:-1px;margin:9px 0}
+.welcome p{color:var(--muted);font-size:14px;margin:0}
+.date-pill{background:white;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:12px;color:#627b6d;white-space:nowrap}
+.hero{background:linear-gradient(115deg,#e1f3e8,#f8fcf9);border:1px solid #e3f0e7;border-radius:23px;padding:27px 30px;margin-bottom:23px;box-shadow:var(--shadow)}
+.tag{display:inline-block;background:white;border-radius:30px;padding:7px 12px;color:#3e805b;font-size:10px;font-weight:800;letter-spacing:1px}
+.hero h2{font-size:27px;margin:14px 0 8px}
+.hero p{font-size:13px;line-height:1.7;color:#607c6d;max-width:650px;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:18px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 5px 22px rgba(24,75,53,.025);margin-bottom:18px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.panel-head h3{font-size:16px;margin:0}
+.subtext{font-size:12px;color:var(--muted);line-height:1.6;margin-top:5px}
+.field{margin-bottom:17px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:8px;color:#416957}
+input[type=text],input[type=date],select,textarea{
+ width:100%;border:1px solid var(--line);background:#fbfdfb;
+ border-radius:11px;padding:12px;color:var(--ink);outline:none;
+}
+textarea{min-height:85px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:#6ba984;box-shadow:0 0 0 3px #eaf6ef}
+.symptoms{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.symptom{background:#f8fbf9;border:1px solid var(--line);border-radius:13px;padding:12px}
+.symptom label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:10px}
+.symptom select{padding:9px;background:white}
+.photo-box{border:1.5px dashed #b7d4c1;border-radius:15px;padding:20px;text-align:center;background:#f8fcf9}
+.photo-box input{max-width:100%;font-size:12px}
+.photo-box p{font-size:11px;color:var(--muted)}
+.preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.preview img{width:75px;height:75px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.primary-btn{border:0;background:linear-gradient(135deg,#15563c,#2a8058);color:white;border-radius:12px;padding:13px 20px;font-size:13px;font-weight:700}
+.secondary-btn{border:1px solid var(--line);background:white;color:var(--green);border-radius:10px;padding:10px 14px;font-size:12px;font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.history-item{border-top:1px solid #edf2ee;padding:15px 0}
+.history-top{display:flex;justify-content:space-between;gap:10px}
+.history-top strong{font-size:13px}
+.history-top span{font-size:11px;color:var(--muted)}
+.history-item p{font-size:12px;color:#71857b;line-height:1.6}
+.history-actions{display:flex;gap:8px}
+.history-actions button{font-size:11px;border:0;background:#edf7f0;color:#28704c;padding:7px 10px;border-radius:8px}
+.empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:13px}
+.tip{background:#f1f8f3;padding:14px;border-radius:13px;font-size:12px;line-height:1.7;color:#5b7867}
+.mobile-nav{display:none}
+.toast{position:fixed;right:22px;bottom:22px;background:#143f30;color:white;padding:14px 18px;border-radius:12px;display:none;z-index:100;font-size:13px}
+.toast.show{display:block}
+body.dark-theme{background:#0a1610;color:#d8e6dc;--ink:#e6f2eb;--green:#75daa8;--line:#2b4034;--muted:#a2b7aa}
+body.dark-theme .sidebar,body.dark-theme .topbar,body.dark-theme .panel,body.dark-theme .theme-toggle,body.dark-theme .date-pill{background:#121e18;color:#d8e6dc;border-color:#2b4034}
+body.dark-theme .nav a{color:#a2b7aa}
+body.dark-theme .nav a.active{background:#1c3427;color:#75daa8}
+body.dark-theme .sidebar-bottom,body.dark-theme .tip{background:#17271e;color:#b8cabe}
+body.dark-theme .hero{background:linear-gradient(115deg,#183629,#101d16);border-color:#2b4034}
+body.dark-theme .hero p,body.dark-theme .welcome p,body.dark-theme .subtext{color:#b2c8ba}
+body.dark-theme input,body.dark-theme select,body.dark-theme textarea,body.dark-theme .symptom,body.dark-theme .photo-box{background:#17271e;color:#e6f2eb;border-color:#2b4034}
+body.dark-theme .symptom label,body.dark-theme .field label{color:#b8d9c3}
+body.dark-theme .history-item{border-color:#2b4034}
+body.dark-theme .history-item p{color:#a2b7aa}
+body.dark-theme .secondary-btn{background:#17271e;color:#8ce0b2;border-color:#2b4034}
+body.dark-theme .tag{background:#102117;color:#8ce0b2}
+@media(max-width:1050px){.layout{grid-template-columns:210px 1fr}.main{padding:0 24px 40px}.grid{grid-template-columns:1fr}}
+@media(max-width:720px){
+ .layout{display:block}.sidebar{display:none}.main{padding:0 16px 95px}
+ .topbar{height:72px;margin-bottom:22px}.welcome{align-items:flex-start;flex-direction:column}
+ .hero{padding:22px}.hero h2{font-size:23px}.panel{padding:17px}
+ .mobile-nav{display:flex;position:fixed;z-index:50;bottom:0;left:0;right:0;justify-content:space-around;padding:10px 8px;background:white;border-top:1px solid var(--line)}
+ .mobile-nav a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:#819188;font-size:10px;font-weight:700}
+ .mobile-nav a.active{color:var(--green)}.mobile-nav span:first-child{font-size:19px}
+}
+@media(max-width:400px){.symptoms{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+ <div class="brand">
+  <img src="../assets/sy-dera-logo.png" alt="SY-DERA">
+  <div><strong>SY-DERA</strong><small>SKIN HEALTH COMPANION</small></div>
+ </div>
+
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav">
+  <a href="../05_home_dashboard/code.html"><span class="ico">⌂</span>Dashboard</a>
+  <a href="../06_skin_analysis_capture/code.html"><span class="ico">◎</span>Skin Analysis</a>
+  <a class="active" href="code.html"><span class="ico">▤</span>Skin Diary</a>
+  <a href="../14_assessment_history/code.html"><span class="ico">▣</span>Assessment History</a>
+  <a href="../15_progress_tracking/code.html"><span class="ico">↗</span>Progress Tracking</a>
+  <a href="../17_profile/code.html"><span class="ico">♙</span>My Profile</a>
+ </nav>
+
+ <div class="nav-label" style="margin-top:28px">SUPPORT</div>
+ <nav class="nav">
+  <a href="../12_general_guidance/code.html"><span class="ico">✧</span>Skin Care Guidance</a>
+ </nav>
+
+ <div class="sidebar-bottom">
+  <b>Your skin story matters.</b>
+  <p>Small daily observations can help you notice patterns over time.</p>
+ </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+ <div class="crumb">Workspace / <strong>Skin Diary</strong></div>
+ <div class="top-actions">
+  <button class="theme-toggle" id="themeToggle">☾ Dark mode</button>
+  <div class="avatar" id="avatar">U</div>
+ </div>
+</header>
+
+<section class="welcome">
+ <div>
+  <div class="eyebrow">YOUR PERSONAL SKIN JOURNAL</div>
+  <h1>Skin Diary 🌿</h1>
+  <p>Notice your skin's changes, one day at a time.</p>
+ </div>
+ <div class="date-pill" id="todayDate"></div>
+</section>
+
+<section class="hero">
+ <span class="tag">✦ DAILY SKIN CHECK-IN</span>
+ <h2>Every little detail tells a story.</h2>
+ <p>Record your symptoms, observations, possible triggers and skin progress. Your diary is a personal tracking tool, not a medical diagnosis.</p>
+</section>
+
+<div class="grid">
+
+<section>
+ <form class="panel" id="diaryForm">
+  <div class="panel-head">
+   <div>
+    <h3 id="formTitle">Create today's entry</h3>
+    <div class="subtext">Tell us how your skin is feeling today.</div>
+   </div>
+  </div>
+
+  <div class="field">
+   <label for="entryDate">Date</label>
+   <input type="date" id="entryDate" required>
+  </div>
+
+  <div class="field">
+   <label for="bodyArea">Affected body area</label>
+   <select id="bodyArea" required>
+    <option value="">Select body area</option>
+    <option>Face</option><option>Neck</option>
+    <option>Hands</option><option>Arms</option>
+    <option>Elbows</option><option>Legs</option>
+    <option>Knees</option><option>Feet</option>
+    <option>Multiple areas</option><option>Other</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>Track your symptoms</label>
+   <div class="subtext">Choose a severity level for each symptom.</div>
+  </div>
+
+  <div class="symptoms">
+   <div class="symptom"><label>Redness</label>
+    <select id="redness"><option value="0">None</option><option value="1">Mild</option><option value="2">Moderate</option><option value="3">Severe</option></select>
+   </div>
+   <div class="symptom"><label>Dryness</label>
+    <select id="dryness"><option value="0">None</option><option value="1">Mild</option><option value="2">Moderate</option><option value="3">Severe</option></select>
+   </div>
+   <div class="symptom"><label>Itching</label>
+    <select id="itching"><option value="0">None</option><option value="1">Mild</option><option value="2">Moderate</option><option value="3">Severe</option></select>
+   </div>
+   <div class="symptom"><label>Irritation</label>
+    <select id="irritation"><option value="0">None</option><option value="1">Mild</option><option value="2">Moderate</option><option value="3">Severe</option></select>
+   </div>
+   <div class="symptom"><label>Inflammation</label>
+    <select id="inflammation"><option value="0">None</option><option value="1">Mild</option><option value="2">Moderate</option><option value="3">Severe</option></select>
+   </div>
+   <div class="symptom"><label>Overall discomfort</label>
+    <select id="discomfort"><option value="0">None</option><option value="1">Mild</option><option value="2">Moderate</option><option value="3">Severe</option></select>
+   </div>
+  </div>
+
+  <div class="field" style="margin-top:20px">
+   <label for="triggers">Possible triggers</label>
+   <textarea id="triggers" placeholder="For example: weather, sweat, dust, a new product..."></textarea>
+  </div>
+
+  <div class="field">
+   <label for="treatment">Products or treatments used</label>
+   <textarea id="treatment" placeholder="Record moisturisers, prescribed treatments or other products used."></textarea>
+  </div>
+
+  <div class="field">
+   <label for="observations">Daily observations</label>
+   <textarea id="observations" placeholder="How did your skin feel today? Any changes you noticed?"></textarea>
+  </div>
+
+  <div class="field">
+   <label for="photos">Skin progress photos</label>
+   <div class="photo-box">
+    <div style="font-size:25px">📷</div>
+    <p>Choose photos to attach to this diary entry.</p>
+    <input type="file" id="photos" accept="image/*" multiple>
+    <div class="preview" id="photoPreview"></div>
+   </div>
+   <div class="subtext">For privacy, choose photos carefully. This demo keeps photo previews in this browser only.</div>
+  </div>
+
+  <div class="actions">
+   <button type="submit" class="primary-btn" id="saveBtn">＋ Save diary entry</button>
+   <button type="button" class="secondary-btn" id="cancelEdit" style="display:none">Cancel edit</button>
+  </div>
+ </form>
+</section>
+
+<aside>
+ <section class="panel">
+  <div class="panel-head">
+   <div><h3>Your diary overview</h3><div class="subtext">Your saved check-ins</div></div>
+   <span style="font-size:23px">📖</span>
+  </div>
+  <div style="font:800 30px Manrope;color:var(--green)" id="entryCount">0</div>
+  <div class="subtext">Total diary entries</div>
+  <div style="border-top:1px solid var(--line);margin:17px 0"></div>
+  <div style="font-size:12px;font-weight:700">Latest check-in</div>
+  <p class="subtext" id="latestEntry">No entries yet. Start your diary today.</p>
+ </section>
+
+ <section class="panel">
+  <div class="panel-head"><h3>My diary history</h3><span>🗓️</span></div>
+  <div id="historyList"><div class="empty">Your saved entries will appear here.</div></div>
+ </section>
+
+ <div class="tip">
+  <strong>ⓘ A gentle reminder</strong><br>
+  Track what you notice without judging your skin. If symptoms persist, worsen or concern you, seek advice from a qualified healthcare professional.
+ </div>
+</aside>
+
+</div>
+</main>
+</div>
+
+<nav class="mobile-nav">
+ <a href="../05_home_dashboard/code.html"><span>⌂</span>Home</a>
+ <a href="../06_skin_analysis_capture/code.html"><span>◎</span>Analyze</a>
+ <a class="active" href="code.html"><span>▤</span>Diary</a>
+ <a href="../17_profile/code.html"><span>♙</span>Profile</a>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API='http://127.0.0.1:8000/api/v1/diary';
+const account=window.SYDeraAccount;
+const token=account?.getToken?.() || sessionStorage.getItem('sydera_token') || localStorage.getItem('sydera_token');
+if(!token) location.replace('../03_login/code.html');
+
+const $=id=>document.getElementById(id);
+const symptomNames=['redness','dryness','itching','irritation','inflammation','discomfort'];
+const levels=['None','Mild','Moderate','Severe'];
+let entries=[], editingId=null, selectedFile=null;
+
+const today=new Date().toLocaleDateString('en-CA');
+$('todayDate').textContent='◷  '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+$('entryDate').value=today;
+const user=account?.getUser?.()||{};
+const name=user.full_name||user.name||sessionStorage.getItem('syderaName')||'User';
+$('avatar').textContent=name.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+
+function toast(message){
+ const el=$('toast'); el.textContent=message; el.classList.add('show');
+ setTimeout(()=>el.classList.remove('show'),2500);
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function api(path='',options={}){
+ const headers={Authorization:'Bearer '+token,...(options.headers||{})};
+ const response=await fetch(API+path,{...options,headers});
+ if(response.status===401){location.replace('../03_login/code.html');throw new Error('Session expired. Please log in again.');}
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok) throw new Error(data.detail||'Request failed ('+response.status+').');
+ return data;
+}
+function splitList(value){return value.split(',').map(x=>x.trim()).filter(Boolean);}
+function symptomPayload(){
+ return symptomNames.filter(n=>Number($(n).value)>0).map(n=>n[0].toUpperCase()+n.slice(1)+': '+levels[Number($(n).value)]);
+}
+function symptomText(value){
+ if(Array.isArray(value)) return value.join(' · ');
+ if(typeof value==='string') return value;
+ return '';
+}
+function dateOf(entry){return entry.symptom_start_date||entry.date||entry.created_at?.slice(0,10)||today;}
+function areaOf(entry){return entry.affected_area||entry.bodyArea||'Skin';}
+function renderHistory(){
+ $('entryCount').textContent=entries.length;
+ $('latestEntry').textContent=entries.length
+  ?new Date(dateOf(entries[0])+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})
+  :'No entries yet. Start your diary today.';
+ if(!entries.length){$('historyList').innerHTML='<div class="empty">Your saved entries will appear here.</div>';return;}
+ $('historyList').innerHTML=entries.map(entry=>{
+  const symptoms=symptomText(entry.symptoms);
+  const notes=entry.notes||'';
+  return `<article class="history-item">
+   <div class="history-top"><strong>${esc(areaOf(entry))}</strong>
+   <span>${esc(new Date(dateOf(entry)+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}))}</span></div>
+   <p>${esc(symptoms||'No symptoms recorded')}</p>
+   ${entry.possible_triggers?.length?'<p>Possible triggers: '+esc(Array.isArray(entry.possible_triggers)?entry.possible_triggers.join(', '):entry.possible_triggers)+'</p>':''}
+   ${notes?'<p>'+esc(notes)+'</p>':''}
+   ${entry.image_filename||entry.image_url?'<p>📷 Photo attached</p>':''}
+   <div class="history-actions">
+    <button onclick="editEntry('${esc(entry.id)}')">Edit</button>
+    <button onclick="deleteEntry('${esc(entry.id)}')">Delete</button>
+   </div></article>`;
+ }).join('');
+}
+async function loadEntries(){
+ $('historyList').innerHTML='<div class="empty">Loading your diary...</div>';
+ try{
+  const result=await api('?page=1&page_size=100');
+  entries=(result.items||[]).sort((a,b)=>dateOf(b).localeCompare(dateOf(a)));
+  renderHistory();
+ }catch(error){$('historyList').innerHTML='<div class="empty">'+esc(error.message)+'</div>';toast(error.message);}
+}
+$('photos').addEventListener('change',()=>{
+ const file=$('photos').files[0]||null;
+ if($('photos').files.length>1) toast('The current backend supports one photo per entry. Using the first photo.');
+ selectedFile=file;
+ $('photoPreview').innerHTML='';
+ if(!file)return;
+ if(!file.type.startsWith('image/')){selectedFile=null;toast('Please choose an image file.');return;}
+ if(file.size>10*1024*1024){selectedFile=null;$('photos').value='';toast('Photo must be under 10 MB.');return;}
+ const img=document.createElement('img');img.alt='Skin diary photo';
+ img.src=URL.createObjectURL(file);$('photoPreview').appendChild(img);
+});
+$('diaryForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const save=$('saveBtn');save.disabled=true;save.textContent='Saving...';
+ try{
+  const payload={
+   symptom_start_date:$('entryDate').value,
+   affected_area:$('bodyArea').value,
+   symptoms:symptomPayload(),
+   possible_triggers:splitList($('triggers').value),
+   notes:[ $('treatment').value.trim()?'Treatments/products used: '+$('treatment').value.trim():'',
+           $('observations').value.trim()?'Observations: '+$('observations').value.trim():'' ].filter(Boolean).join('\n')||null
+  };
+  let saved;
+  if(editingId){
+   saved=await api('/'+encodeURIComponent(editingId),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  }else{
+   saved=await api('',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  }
+  if(selectedFile && saved.id){
+   const form=new FormData();form.append('file',selectedFile);
+   await api('/'+encodeURIComponent(saved.id)+'/image',{method:'POST',body:form});
+  }
+  toast(editingId?'Diary entry updated in MongoDB.':'Diary entry saved to MongoDB.');
+  resetForm();await loadEntries();
+ }catch(error){toast(error.message);}
+ finally{save.disabled=false;save.textContent=editingId?'Save changes':'＋ Save diary entry';}
+});
+function resetForm(){
+ editingId=null;$('diaryForm').reset();$('entryDate').value=today;
+ $('formTitle').textContent="Create today's entry";$('saveBtn').textContent='＋ Save diary entry';
+ $('cancelEdit').style.display='none';selectedFile=null;$('photoPreview').innerHTML='';
+}
+window.editEntry=function(id){
+ const entry=entries.find(x=>x.id===id);if(!entry)return;
+ editingId=id;$('entryDate').value=dateOf(entry);$('bodyArea').value=areaOf(entry);
+ symptomNames.forEach(n=>$(n).value='0');
+ const symptoms=Array.isArray(entry.symptoms)?entry.symptoms:[];
+ symptoms.forEach(s=>{
+  const match=String(s).match(/^([a-z]+)\s*:\s*(mild|moderate|severe)/i);
+  if(match){const n=match[1].toLowerCase();if(symptomNames.includes(n))$(n).value=String(levels.findIndex(x=>x.toLowerCase()===match[2].toLowerCase()));}
+ });
+ $('triggers').value=Array.isArray(entry.possible_triggers)?entry.possible_triggers.join(', '):(entry.possible_triggers||'');
+ const notes=entry.notes||'';
+ $('treatment').value=(notes.match(/Treatments\/products used: ([\s\S]*?)(?=\nObservations: |$)/)||[])[1]||'';
+ $('observations').value=(notes.match(/Observations: ([\s\S]*)/)||[])[1]||notes;
+ selectedFile=null;$('photos').value='';$('photoPreview').innerHTML='';
+ $('formTitle').textContent='Edit diary entry';$('saveBtn').textContent='Save changes';
+ $('cancelEdit').style.display='inline-block';$('diaryForm').scrollIntoView({behavior:'smooth'});
+};
+window.deleteEntry=async function(id){
+ if(!confirm('Delete this diary entry?'))return;
+ try{await api('/'+encodeURIComponent(id),{method:'DELETE'});toast('Diary entry deleted.');await loadEntries();}
+ catch(error){toast(error.message);}
+};
+$('cancelEdit').addEventListener('click',resetForm);
+$('themeToggle').addEventListener('click',()=>{
+ const dark=document.body.classList.toggle('dark-theme'),theme=dark?'dark':'light';
+ localStorage.setItem('syderaTheme',theme);
+ $('themeToggle').textContent=dark?'☀ Light mode':'☾ Dark mode';
+ if(account?.getToken?.())account.savePreferences({theme}).catch(()=>{});
+});
+(async()=>{
+ let theme=localStorage.getItem('syderaTheme')||'light';
+ if(account?.getToken?.()){try{const prefs=await account.loadPreferences();theme=prefs.theme||theme;}catch(e){}}
+ document.body.classList.toggle('dark-theme',theme==='dark');
+ $('themeToggle').textContent=theme==='dark'?'☀ Light mode':'☾ Dark mode';
+})();
+loadEntries();
+</script></body>
+</html>

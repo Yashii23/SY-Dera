@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SY-DERA | Skin Analysis</title>
+<style>
+:root{--green:#103b2b;--green2:#245a43;--mint:#eaf5ef;--pale:#f4faf6;--ink:#17251e;--muted:#66766d;--line:#dce8e0;--white:#fff}
+*{box-sizing:border-box}html{min-height:100%;background:var(--pale)}body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--pale);padding-bottom:88px}
+button{font:inherit;cursor:pointer}header{position:sticky;top:0;z-index:5;background:rgba(244,250,246,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar{max-width:760px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px}.brand img{width:48px;height:42px;object-fit:contain}.brandname{font-weight:800;letter-spacing:.03em;color:var(--green);font-size:17px}.brandlabel{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;margin-top:3px}.avatar{width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:700;border:1px solid var(--line)}
+main{max-width:760px;margin:auto;padding:22px 20px 30px}.toprow{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.back{border:0;background:transparent;color:var(--green);font-size:25px;padding:7px 10px;border-radius:12px}.back:hover{background:var(--mint)}.secure{font-size:12px;font-weight:700;color:var(--green2);background:#e1f1e7;padding:9px 12px;border-radius:99px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--green2);font-weight:800;margin-bottom:8px}h1{font-size:clamp(29px,5vw,38px);letter-spacing:-.04em;line-height:1.1;color:var(--green);margin:0 0 12px} .intro{color:var(--muted);font-size:15px;line-height:1.65;margin:0 0 24px;max-width:570px}
+.capture{height:290px;border:1px solid #d8e9de;border-radius:24px;background:radial-gradient(ellipse at center,#e2f4e9 0%,#eff8f2 58%,#e7f2eb 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.frame{position:absolute;inset:18px;border-radius:17px;pointer-events:none}.corner{position:absolute;width:27px;height:27px;border-color:#4d8c6c;border-style:solid;opacity:.85}.tl{top:0;left:0;border-width:3px 0 0 3px;border-radius:8px 0 0}.tr{top:0;right:0;border-width:3px 3px 0 0;border-radius:0 8px 0 0}.bl{bottom:0;left:0;border-width:0 0 3px 3px;border-radius:0 0 0 8px}.br{bottom:0;right:0;border-width:0 3px 3px 0;border-radius:0 0 8px 0}
+.empty{text-align:center;padding:24px;z-index:1}.cameraicon{width:68px;height:68px;border-radius:22px;background:white;display:grid;place-items:center;margin:0 auto 14px;color:var(--green);font-size:30px;box-shadow:0 5px 18px #204c3214}.empty strong{display:block;font-size:17px;color:var(--green);margin-bottom:7px}.empty p{font-size:13px;line-height:1.5;color:var(--muted);max-width:255px;margin:0 auto}
+#photo-preview{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#e2eae4}.photo-status{display:none;position:absolute;top:14px;left:14px;background:var(--green);color:#fff;border-radius:99px;padding:8px 12px;font-size:12px;font-weight:700}.remove{display:none;position:absolute;right:14px;bottom:14px;border:0;background:white;color:var(--green);border-radius:12px;padding:10px 13px;box-shadow:0 4px 15px #0002}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}.action{border:1px solid var(--line);border-radius:14px;min-height:54px;padding:12px 10px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:14px}.primary{background:var(--green);color:white;border-color:var(--green)}.secondary{background:white;color:var(--green)}.action:hover{filter:brightness(.97);transform:translateY(-1px)}.guidance{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:22px;box-shadow:0 7px 24px #244a3710}.guidehead{display:flex;gap:12px;align-items:center;margin-bottom:17px}.bulb{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#fff0d9;font-size:20px}.guidance h2{font-size:18px;color:var(--green);margin:0 0 4px}.guidance .sub{font-size:12px;color:var(--muted)}.tips{display:grid;gap:14px}.tip{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.55}.tipicon{flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;background:var(--mint);border-radius:9px;color:var(--green)}.tip p{margin:2px 0 0}.privacy{margin-top:18px;padding:12px;border-radius:12px;background:var(--pale);font-size:12px;line-height:1.5;color:var(--muted)}.continue{width:100%;height:54px;border:0;border-radius:14px;background:var(--green);color:white;font-weight:800;display:flex;justify-content:center;align-items:center;gap:10px;box-shadow:0 6px 16px #103b2b22}.continue:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}.hint{text-align:center;color:var(--muted);font-size:12px;margin:11px 0 0}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:clamp(18px,7vw,55px)}nav a{text-decoration:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:48px}nav a span{font-size:20px}nav a.active{color:var(--green);font-weight:800}
+@media(max-width:480px){main{padding:20px 16px 26px}.topbar{padding:12px 16px}.capture{height:260px}.actions{gap:9px}.action{font-size:13px}.guidance{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="topbar"><div class="brand"><img src="../assets/sy-dera-logo.png" alt="SY-DERA logo"><div><div class="brandname">SY-DERA</div><div class="brandlabel">Skin health, thoughtfully</div></div></div><div class="avatar" aria-label="Profile">Y</div></div></header>
+<main>
+<div class="toprow"><button class="back" type="button" id="back-btn" aria-label="Go back">←</button><span class="secure">🔒 Privacy-minded assessment</span></div>
+<div class="eyebrow">Your skin diary</div>
+<h1>Skin Analysis</h1>
+<p class="intro">Take or upload a clear photo of the affected skin area to help document changes and prepare for an assessment.</p>
+<section class="capture" aria-label="Photo preview area">
+<div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
+<div class="empty" id="empty-state"><div class="cameraicon">＋</div><strong>Focus target area</strong><p>Place the affected area inside the frame. Use clear, natural light for a sharper photo.</p></div>
+<img id="photo-preview" alt="Selected skin photo preview">
+<span class="photo-status" id="photo-status">✓ Photo selected</span>
+<button class="remove" type="button" id="remove-photo">Remove photo</button>
+</section>
+<input id="photo-input" type="file" accept="image/*" capture="environment" hidden>
+<div class="actions"><button class="action primary" type="button" id="camera-btn"><span>▣</span> Take Photo</button><button class="action secondary" type="button" id="gallery-btn"><span>▧</span> Upload Gallery</button></div>
+<section class="guidance"><div class="guidehead"><div class="bulb">✦</div><div><h2>Photo Guidance</h2><div class="sub">Tips for a useful skin photo</div></div></div><div class="tips"><div class="tip"><span class="tipicon">☼</span><p>Use soft natural lighting and keep the affected patch in focus.</p></div><div class="tip"><span class="tipicon">◉</span><p>Avoid flash glare, deep shadows, filters, and motion blur.</p></div><div class="tip"><span class="tipicon">↔</span><p>Hold the camera steady and include enough surrounding skin for context.</p></div></div><div class="privacy">🔐 Your photo stays in this browser preview in this demo. No image is sent to an AI service from this page.</div></section>
+<button class="continue" type="button" id="continue-btn" disabled>Continue to Assessment <span>→</span></button><p class="hint" id="hint">Choose a photo to continue.</p>
+</main>
+<nav><a href="../05_home_dashboard/code.html"><span>⌂</span>Home</a><a class="active" href="../06_skin_analysis_capture/code.html"><span>◎</span>Analyze</a><a href="../14_assessment_history/code.html"><span>▤</span>History</a><a href="../17_profile/code.html"><span>♙</span>Profile</a></nav>
+<script>
+(async function(){
+const DB_NAME = 'sydera_scan_db';
+const DB_VERSION = 1;
+const STORE_NAME = 'scans';
+const SCAN_KEY = 'current_scan';
+
+function openScanDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('IndexedDB not supported'));
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveScanFile(file) {
+  try {
+    const db = await openScanDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.put(file, SCAN_KEY);
+      req.onsuccess = () => resolve(true);
+      req.onerror = () => reject(req.error);
+    });
+  } catch (err) {
+    console.error('Failed to save scan file to IndexedDB', err);
+    return false;
+  }
+}
+
+async function getScanFile() {
+  try {
+    const db = await openScanDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.get(SCAN_KEY);
+      req.onsuccess = () => {
+        let val = req.result;
+        if (val && !(val instanceof File) && (val instanceof Blob)) {
+          val = new File([val], 'skin_scan.jpg', { type: val.type || 'image/jpeg' });
+        }
+        resolve(val || null);
+      };
+      req.onerror = () => reject(req.error);
+    });
+  } catch (err) {
+    console.error('Failed to get scan file from IndexedDB', err);
+    return null;
+  }
+}
+
+async function deleteScanFile() {
+  try {
+    const db = await openScanDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.delete(SCAN_KEY);
+      req.onsuccess = () => resolve(true);
+      req.onerror = () => reject(req.error);
+    });
+  } catch (err) {
+    console.error('Failed to delete scan file from IndexedDB', err);
+    return false;
+  }
+}
+
+// Avatar initials and session persistence
+const savedToken = sessionStorage.getItem('sydera_token') || localStorage.getItem('sydera_token');
+if (savedToken && !sessionStorage.getItem('sydera_token')) {
+  try { sessionStorage.setItem('sydera_token', savedToken); } catch (_) {}
+}
+const savedName = sessionStorage.getItem('syderaName') || localStorage.getItem('syderaName');
+if (savedName) {
+  const parts = savedName.trim().split(/\s+/).filter(Boolean);
+  const initials = parts.length > 1 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : (parts[0] ? parts[0].substring(0, 2).toUpperCase() : 'U');
+  const av = document.querySelector('.topbar .avatar');
+  if (av) av.textContent = initials;
+}
+
+const input=document.getElementById('photo-input'), preview=document.getElementById('photo-preview'), empty=document.getElementById('empty-state'), status=document.getElementById('photo-status'), remove=document.getElementById('remove-photo'), go=document.getElementById('continue-btn'), hint=document.getElementById('hint');
+let previewUrl=null;
+
+function showPhoto(file) {
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = URL.createObjectURL(file);
+  preview.src = previewUrl;
+  preview.style.display = 'block';
+  empty.style.display = 'none';
+  status.style.display = 'block';
+  remove.style.display = 'block';
+  go.disabled = false;
+  hint.textContent = 'Photo selected. Continue when you are ready.';
+}
+
+async function clearPhoto(){
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = null;
+  preview.removeAttribute('src');
+  preview.style.display = 'none';
+  empty.style.display = 'block';
+  status.style.display = 'none';
+  remove.style.display = 'none';
+  go.disabled = true;
+  input.value = '';
+  hint.textContent = 'Choose a photo to continue.';
+  await deleteScanFile();
+}
+
+// Restore existing photo if previously chosen
+const existing = await getScanFile();
+if (existing) {
+  showPhoto(existing);
+}
+
+document.getElementById('camera-btn').addEventListener('click', () => {
+  input.setAttribute('capture', 'environment');
+  input.click();
+});
+
+document.getElementById('gallery-btn').addEventListener('click', () => {
+  input.removeAttribute('capture');
+  input.click();
+});
+
+input.addEventListener('change', async () => {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    alert('Please select a valid image file (JPEG, PNG, or WebP).');
+    input.value = '';
+    return;
+  }
+  await saveScanFile(file);
+  showPhoto(file);
+});
+
+remove.addEventListener('click', clearPhoto);
+
+document.getElementById('back-btn').addEventListener('click', () => {
+  window.location.href = '../05_home_dashboard/code.html';
+});
+
+go.addEventListener('click', () => {
+  if (!go.disabled) {
+    sessionStorage.setItem('syderaPhotoSelected', 'true');
+    window.location.href = '../07_image_preview/code.html';
+  }
+});
+})();
+</script>
+</body>
+</html>

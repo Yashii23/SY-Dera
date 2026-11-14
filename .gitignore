@@ -1,0 +1,37 @@
+﻿# Environment secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+
+# Uploaded and private data
+**/uploads/
+Images_data/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Large archives
+*.zip
+
+# Research files and duplicate exports
+*.pdf
+*.zip
+launch.json
+stitch_sy_dera_eczema_analyzer_ui/
+
+# Test and generated data
+.pytest_cache/

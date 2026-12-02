@@ -7,9 +7,12 @@ from httpx import ASGITransport, AsyncClient
 from mongomock_motor import AsyncMongoMockClient
 from PIL import Image
 
+from app.config import settings
 from app.database import db_manager
 from app.main import app
 from app.services.auth_service import create_access_token, hash_password
+from app.services.model_service.factory import get_inference_service
+from app.services.model_service.mock_service import MockInferenceService
 
 
 @pytest.fixture(scope="session")
@@ -18,6 +21,19 @@ def event_loop():
     loop = asyncio.get_event_loop_policy().new_event_loop()
     yield loop
     loop.close()
+
+
+@pytest.fixture(autouse=True)
+def force_mock_inference(monkeypatch):
+    """
+    Pin every test to the development MockInferenceService, independent of the
+    AI_SERVICE_TYPE value in the local .env file. This keeps the suite runnable
+    without any ML framework or trained model weights installed.
+    """
+    monkeypatch.setattr(settings, "AI_SERVICE_TYPE", "mock")
+    app.dependency_overrides[get_inference_service] = MockInferenceService
+    yield
+    app.dependency_overrides.pop(get_inference_service, None)
 
 
 @pytest_asyncio.fixture(autouse=True)

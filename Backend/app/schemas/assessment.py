@@ -30,9 +30,12 @@ class AIAnalysisResult(BaseModel):
         default="MOCK RESULT - FOR PROTOTYPE DEMONSTRATION ONLY. NOT A CLINICAL OR MEDICAL DIAGNOSIS.",
         description="Prominent safety and clinical disclaimer",
     )
-    overall_severity: SeverityLevel = Field(
-        ...,
-        description="Assessed severity category (mild, moderate, severe)",
+    overall_severity: Optional[SeverityLevel] = Field(
+        default=None,
+        description=(
+            "Assessed severity category (mild, moderate, severe). "
+            "May be null when the inference service does not produce a severity grading."
+        ),
     )
     confidence_score: float = Field(
         ...,
@@ -97,7 +100,10 @@ class AssessmentSummaryItem(BaseModel):
     id: str
     created_at: datetime
     body_site: str
-    severity: SeverityLevel
+    severity: Optional[SeverityLevel] = Field(
+        default=None,
+        description="Severity category, or null when the assessment has no severity grading",
+    )
     symptoms: List[str]
     triggers: List[str]
     image_url: str

@@ -1,0 +1,2 @@
+# Place trained model files (*.keras) here. They are excluded from Git.
+# model_manifest.json in this directory is tracked.

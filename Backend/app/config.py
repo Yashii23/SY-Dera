@@ -24,6 +24,14 @@ class Settings(BaseSettings):
     # AI Model Strategy: "mock" (default) or "production"
     AI_SERVICE_TYPE: str = "mock"
 
+    # Trained model artefacts (used only when AI_SERVICE_TYPE=production).
+    # Paths are relative to the Backend working directory unless absolute.
+    # Production inference is refused unless the manifest declares a validated
+    # preprocessing configuration AND the validation report accepts it.
+    MODEL_DIR: str = "models"
+    MODEL_MANIFEST_PATH: str = "models/model_manifest.json"
+    MODEL_VALIDATION_REPORT_PATH: str = "validation/validation_report.json"
+
     # File uploads
     UPLOAD_DIR: str = "uploads"
     MAX_IMAGE_SIZE_MB: int = 10

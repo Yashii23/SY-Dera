@@ -278,3 +278,83 @@ async def test_null_severity_records_remain_user_isolated(
 async def test_history_requires_authentication(async_client: AsyncClient):
     response = await async_client.get("/api/v1/assessments")
     assert response.status_code in (401, 403)
+
+
+# ---------------------------------------------------------------------------
+# Phase 1: optional confidence and image-classifier fields
+# ---------------------------------------------------------------------------
+
+
+def test_ai_result_schema_accepts_missing_confidence():
+    payload = _ai_result_without_severity()
+    del payload["confidence_score"]
+    result = AIAnalysisResult(**payload)
+    assert result.confidence_score is None
+    for field in (
+        "prediction_label",
+        "model_raw_output",
+        "model_output_semantics",
+        "decision_threshold",
+        "model_name",
+        "model_version",
+        "preprocessing_id",
+    ):
+        assert getattr(result, field) is None
+
+
+def test_ai_result_schema_rejects_unknown_prediction_label():
+    payload = _ai_result_without_severity()
+    payload["prediction_label"] = "eczema"
+    with pytest.raises(Exception):
+        AIAnalysisResult(**payload)
+
+
+@pytest.mark.asyncio
+async def test_mock_results_are_unchanged_and_carry_no_classifier_fields(
+    async_client: AsyncClient,
+    auth_headers: dict,
+    sample_image_bytes: bytes,
+):
+    response = await async_client.post(
+        "/api/v1/assessments/analyze",
+        headers=auth_headers,
+        files={"file": ("scan.jpg", sample_image_bytes, "image/jpeg")},
+        data={"symptoms": "Itching, Dryness, Redness"},
+    )
+    assert response.status_code == 201
+    ai = response.json()["ai_result"]
+    assert ai["is_mock"] is True
+    assert ai["overall_severity"] == "moderate"
+    assert isinstance(ai["confidence_score"], float)
+    assert len(ai["indicators"]) == 5
+    assert ai["prediction_label"] is None
+    assert ai["model_raw_output"] is None
+
+    history = await async_client.get("/api/v1/assessments", headers=auth_headers)
+    assert history.json()["items"][0]["prediction_label"] is None
+
+
+@pytest.mark.asyncio
+async def test_history_exposes_stored_prediction_label(
+    async_client: AsyncClient,
+    auth_headers: dict,
+    test_user: dict,
+    mock_mongodb,
+):
+    """Schema round-trip only: the label is a stored fixture value, not a model output."""
+    ai_result = _ai_result_without_severity()
+    del ai_result["confidence_score"]
+    ai_result["is_mock"] = False
+    ai_result["prediction_label"] = "not_indicated"
+    assessment_id = await _seed_assessment(mock_mongodb, test_user["id"], "Wrist", ai_result)
+
+    history = await async_client.get("/api/v1/assessments", headers=auth_headers)
+    assert history.status_code == 200
+    item = history.json()["items"][0]
+    assert item["prediction_label"] == "not_indicated"
+    assert item["severity"] is None
+    assert item["is_mock"] is False
+
+    detail = await async_client.get(f"/api/v1/assessments/{assessment_id}", headers=auth_headers)
+    assert detail.status_code == 200
+    assert detail.json()["ai_result"]["confidence_score"] is None

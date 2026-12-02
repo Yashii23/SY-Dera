@@ -1,13 +1,26 @@
 from datetime import datetime
 from enum import Enum
 from typing import List, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class SeverityLevel(str, Enum):
     MILD = "mild"
     MODERATE = "moderate"
     SEVERE = "severe"
+
+
+class PredictionLabel(str, Enum):
+    """
+    Binary classifier decision for services that perform image classification.
+
+    `eczema_class_indicated` means the classifier's output fell on the side of the
+    decision threshold associated with its training "Eczema" class. It is not a
+    diagnosis.
+    """
+
+    ECZEMA_CLASS_INDICATED = "eczema_class_indicated"
+    NOT_INDICATED = "not_indicated"
 
 
 class IndicatorScore(BaseModel):
@@ -21,6 +34,9 @@ class IndicatorScore(BaseModel):
 
 class AIAnalysisResult(BaseModel):
     """Output from the AI inference service (Mock or real)."""
+
+    # Allow field names such as `model_name` / `model_version` without pydantic warnings.
+    model_config = ConfigDict(protected_namespaces=())
 
     is_mock: bool = Field(
         default=True,
@@ -37,11 +53,14 @@ class AIAnalysisResult(BaseModel):
             "May be null when the inference service does not produce a severity grading."
         ),
     )
-    confidence_score: float = Field(
-        ...,
+    confidence_score: Optional[float] = Field(
+        default=None,
         ge=0.0,
         le=1.0,
-        description="Model confidence level (0.0 to 1.0)",
+        description=(
+            "Model confidence level (0.0 to 1.0). "
+            "Null when the inference service does not provide a calibrated confidence."
+        ),
     )
     indicators: List[IndicatorScore] = Field(
         default_factory=list,
@@ -54,6 +73,34 @@ class AIAnalysisResult(BaseModel):
     suggested_general_guidance: List[str] = Field(
         default_factory=list,
         description="Standard non-medical comfort/skincare lifestyle suggestions",
+    )
+
+    # --- Optional image-classifier fields (null for the mock service and older records) ---
+    prediction_label: Optional[PredictionLabel] = Field(
+        default=None,
+        description="Binary classifier decision, when produced by an image classification model",
+    )
+    model_raw_output: Optional[float] = Field(
+        default=None,
+        ge=0.0,
+        le=1.0,
+        description="Unmodified model output value. Its meaning is given by model_output_semantics",
+    )
+    model_output_semantics: Optional[str] = Field(
+        default=None,
+        description="What model_raw_output represents, e.g. 'sigmoid P(non_eczema)'",
+    )
+    decision_threshold: Optional[float] = Field(
+        default=None,
+        ge=0.0,
+        le=1.0,
+        description="Threshold applied to model_raw_output to obtain prediction_label",
+    )
+    model_name: Optional[str] = Field(default=None, description="Identifier of the model used")
+    model_version: Optional[str] = Field(default=None, description="Version of the model used")
+    preprocessing_id: Optional[str] = Field(
+        default=None,
+        description="Identifier of the image preprocessing configuration used",
     )
 
 
@@ -108,6 +155,10 @@ class AssessmentSummaryItem(BaseModel):
     triggers: List[str]
     image_url: str
     is_mock: bool
+    prediction_label: Optional[PredictionLabel] = Field(
+        default=None,
+        description="Binary classifier decision, or null for mock and older records",
+    )
 
 
 class AssessmentListResponse(BaseModel):

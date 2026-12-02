@@ -178,6 +178,7 @@ async def list_assessments(
                 triggers=doc.get("triggers", []),
                 image_url=doc.get("image_url", ""),
                 is_mock=ai_res.get("is_mock", True),
+                prediction_label=ai_res.get("prediction_label"),
             )
         )
 

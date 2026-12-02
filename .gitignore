@@ -35,3 +35,15 @@ stitch_sy_dera_eczema_analyzer_ui/
 
 # Test and generated data
 .pytest_cache/
+
+# Model training artefacts (large and/or third-party data - never commit)
+Model/dataset/
+Model/models/
+Model/.git/
+*.keras
+*.h5
+*.tflite
+*.onnx
+
+# Office temporary lock files
+~$*

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 1,
+  "model_name": "weighted_mobilenetv2_best",
+  "model_version": "2026-10-14",
+  "model_file": "weighted_mobilenetv2_best.keras",
+  "model_sha256": "009d62d847df7d9cae9b5815cca97b8bbf4836b6d98be6cd1e947089e336c37f",
+  "source": "Teammate Google Drive export (Model/models/weighted_mobilenetv2_best.keras)",
+  "saved_with_keras_version": "3.13.2",
+  "architecture": "MobileNetV2 (ImageNet weights, base frozen) -> GlobalAveragePooling2D -> Dropout(0.3) -> Dense(1, sigmoid)",
+  "input_shape": [224, 224, 3],
+  "output": {
+    "type": "sigmoid",
+    "semantics": "sigmoid P(non_eczema)",
+    "class_index": {
+      "0": "eczema",
+      "1": "non_eczema"
+    },
+    "evidence": "Research progress report (class 0 = Eczema, class 1 = Non-eczema) and alphabetical dataset folder order; not confirmed by training code."
+  },
+  "decision_rule": {
+    "eczema_class_indicated_when": "raw_output < threshold",
+    "threshold": 0.6,
+    "threshold_status": "candidate",
+    "threshold_source": "Model/best_original_model_threshold.csv (validation set, original weighted model). The report describes 0.6 as a candidate requiring further validation."
+  },
+  "label_scope": "The training 'eczema' class contains only the SkinDisNet 'Eczema (EC)' diagnosis. Atopic dermatitis, contact dermatitis, scabies, seborrheic dermatitis and tinea corporis were labelled 'non_eczema'. No healthy-skin images were used.",
+  "preprocessing": null,
+  "preprocessing_status": "unvalidated",
+  "preprocessing_note": "The original training preprocessing is not recoverable from the available files. It must be selected by empirical validation (Phase 3) and is never to be described as the original method."
+}

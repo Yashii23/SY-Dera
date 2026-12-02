@@ -24,15 +24,22 @@ def get_inference_service() -> BaseInferenceService:
         return MockInferenceService()
 
     elif service_type == "production":
-        # Placeholder for teammate's real model implementation
-        # Example:
-        # from app.services.model_service.pytorch_service import PyTorchInferenceService
-        # return PyTorchInferenceService(model_weights_path="models/eczema_model.pth")
-        raise NotImplementedError(
-            "Production AI model service is not yet registered. "
-            "Set AI_SERVICE_TYPE=mock in .env to use the development mock service, "
-            "or register your model class in app/services/model_service/factory.py."
+        # Real model inference is only permitted through the production gate:
+        # validated preprocessing + matching model hash + accepted validation report.
+        # Any failure raises ModelGateError (no silent fallback to the mock service).
+        # Imports are local so that TensorFlow/Keras are never required in mock mode.
+        from app.services.model_service.model_gate import require_production_gate
+
+        decision = require_production_gate(
+            manifest_path=settings.MODEL_MANIFEST_PATH,
+            report_path=settings.MODEL_VALIDATION_REPORT_PATH,
+            model_dir=settings.MODEL_DIR,
         )
+
+        from app.services.model_service.keras_service import KerasInferenceService
+
+        logger.info("Production gate passed. Initializing KerasInferenceService.")
+        return KerasInferenceService.from_gate(decision)
 
     else:
         logger.warning(

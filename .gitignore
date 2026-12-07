@@ -39,6 +39,7 @@ stitch_sy_dera_eczema_analyzer_ui/
 # Model training artefacts (large and/or third-party data - never commit)
 Model/dataset/
 Model/models/
+Model/quality_dataset/
 Model/.git/
 *.keras
 *.h5

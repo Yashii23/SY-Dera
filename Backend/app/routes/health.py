@@ -5,6 +5,7 @@ from app.database import db_manager
 from app.services.model_service.factory import get_inference_service
 from app.services.model_service.model_gate import ModelGateError
 from app.services.model_service.preprocessing import MissingDependencyError
+from app.services.quality_service.service import model_file_present as quality_model_file_present
 
 router = APIRouter(prefix="/api/v1/health", tags=["Health"])
 
@@ -51,6 +52,11 @@ async def check_health():
             "type": settings.AI_SERVICE_TYPE,
             "is_mock": settings.AI_SERVICE_TYPE == "mock",
             "model": _model_status(),
+        },
+        "image_quality": {
+            "enabled": bool(settings.IMAGE_QUALITY_CHECK_ENABLED),
+            "model_file_present": quality_model_file_present(),
+            "experimental": True,
         },
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }

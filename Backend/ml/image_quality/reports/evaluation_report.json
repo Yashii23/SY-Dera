@@ -1,0 +1,584 @@
+{
+  "status": "experimental",
+  "threshold_source": {
+    "threshold": 0.1,
+    "val_poor_quality_recall": 0.9755,
+    "val_acceptable_retention": 0.9922,
+    "val_balanced_accuracy": 0.9839,
+    "rule": "accept iff P(acceptable) >= threshold; chosen on validation split (poor-quality recall >= 0.95, max balanced accuracy)"
+  },
+  "test_multiclass": {
+    "accuracy": 0.957,
+    "macro_f1": 0.9566,
+    "per_class": {
+      "acceptable": {
+        "precision": 0.9629,
+        "recall": 0.9565,
+        "f1": 0.9597,
+        "support": 759
+      },
+      "blurry": {
+        "precision": 0.9766,
+        "recall": 0.8814,
+        "f1": 0.9266,
+        "support": 759
+      },
+      "underexposed": {
+        "precision": 0.9004,
+        "recall": 1.0,
+        "f1": 0.9476,
+        "support": 253
+      },
+      "overexposed": {
+        "precision": 0.9941,
+        "recall": 0.996,
+        "f1": 0.9951,
+        "support": 506
+      },
+      "poor_lighting": {
+        "precision": 0.9596,
+        "recall": 0.9697,
+        "f1": 0.9646,
+        "support": 759
+      },
+      "low_resolution": {
+        "precision": 0.8931,
+        "recall": 0.9743,
+        "f1": 0.9319,
+        "support": 506
+      },
+      "obstructed": {
+        "precision": 0.9735,
+        "recall": 0.9684,
+        "f1": 0.9709,
+        "support": 759
+      }
+    },
+    "confusion_matrix": {
+      "rows_true_cols_pred": [
+        "acceptable",
+        "blurry",
+        "underexposed",
+        "overexposed",
+        "poor_lighting",
+        "low_resolution",
+        "obstructed"
+      ],
+      "matrix": [
+        [
+          726,
+          5,
+          8,
+          2,
+          9,
+          0,
+          9
+        ],
+        [
+          13,
+          669,
+          7,
+          1,
+          10,
+          59,
+          0
+        ],
+        [
+          0,
+          0,
+          253,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          504,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          5,
+          0,
+          736,
+          0,
+          11
+        ],
+        [
+          0,
+          7,
+          6,
+          0,
+          0,
+          493,
+          0
+        ],
+        [
+          9,
+          1,
+          2,
+          0,
+          12,
+          0,
+          735
+        ]
+      ]
+    }
+  },
+  "test_binary": {
+    "threshold": 0.1,
+    "accuracy": 0.9786,
+    "poor_quality_precision": 0.9997,
+    "poor_quality_recall": 0.9743,
+    "poor_quality_f1": 0.9868,
+    "acceptable_retention": 0.9987,
+    "confusion_matrix": {
+      "labels": [
+        "acceptable",
+        "rejected"
+      ],
+      "true_acceptable": [
+        758,
+        1
+      ],
+      "true_poor_quality": [
+        91,
+        3451
+      ]
+    },
+    "correct_reason_among_rejected_poor": 0.9649
+  },
+  "test_per_subtype": {
+    "acceptable/mild_variation": {
+      "n": 506,
+      "accepted_rate": 0.998
+    },
+    "acceptable/original": {
+      "n": 253,
+      "accepted_rate": 1.0
+    },
+    "blurry/defocus": {
+      "n": 253,
+      "rejected_rate": 0.9921,
+      "correct_reason_rate": 0.9447
+    },
+    "blurry/gaussian": {
+      "n": 253,
+      "rejected_rate": 1.0,
+      "correct_reason_rate": 0.9328
+    },
+    "blurry/motion": {
+      "n": 253,
+      "rejected_rate": 0.8261,
+      "correct_reason_rate": 0.6482
+    },
+    "low_resolution/low_res_compressed": {
+      "n": 253,
+      "rejected_rate": 1.0,
+      "correct_reason_rate": 0.9723
+    },
+    "low_resolution/pixelated": {
+      "n": 253,
+      "rejected_rate": 1.0,
+      "correct_reason_rate": 0.9763
+    },
+    "obstructed/finger": {
+      "n": 253,
+      "rejected_rate": 0.9881,
+      "correct_reason_rate": 0.9763
+    },
+    "obstructed/lens_cover": {
+      "n": 253,
+      "rejected_rate": 1.0,
+      "correct_reason_rate": 0.996
+    },
+    "obstructed/object": {
+      "n": 253,
+      "rejected_rate": 0.9486,
+      "correct_reason_rate": 0.9051
+    },
+    "overexposed/flash_glare": {
+      "n": 253,
+      "rejected_rate": 0.9921,
+      "correct_reason_rate": 0.9921
+    },
+    "overexposed/global": {
+      "n": 253,
+      "rejected_rate": 0.9644,
+      "correct_reason_rate": 0.9644
+    },
+    "poor_lighting/hard_shadow": {
+      "n": 253,
+      "rejected_rate": 0.9802,
+      "correct_reason_rate": 0.9289
+    },
+    "poor_lighting/low_contrast_haze": {
+      "n": 253,
+      "rejected_rate": 0.9605,
+      "correct_reason_rate": 0.9526
+    },
+    "poor_lighting/uneven_gradient": {
+      "n": 253,
+      "rejected_rate": 0.9881,
+      "correct_reason_rate": 0.9723
+    },
+    "underexposed/low_light": {
+      "n": 253,
+      "rejected_rate": 1.0,
+      "correct_reason_rate": 1.0
+    }
+  },
+  "eczema_test_derived_subset": {
+    "n": 1819,
+    "binary": {
+      "threshold": 0.1,
+      "accuracy": 0.9775,
+      "poor_quality_precision": 0.9993,
+      "poor_quality_recall": 0.9733,
+      "poor_quality_f1": 0.9861,
+      "acceptable_retention": 0.9969,
+      "confusion_matrix": {
+        "labels": [
+          "acceptable",
+          "rejected"
+        ],
+        "true_acceptable": [
+          320,
+          1
+        ],
+        "true_poor_quality": [
+          40,
+          1458
+        ]
+      },
+      "correct_reason_among_rejected_poor": 0.9643
+    }
+  },
+  "sweeps": {
+    "n_sources": 80,
+    "note": "rejection rate per strength level; level 0/1.0/224 is the unmodified image",
+    "results": {
+      "gaussian_blur_sigma_px_at_224": {
+        "0": {
+          "rejected_rate": 0.0,
+          "top_reason": null
+        },
+        "0.5": {
+          "rejected_rate": 0.0,
+          "top_reason": null
+        },
+        "1.0": {
+          "rejected_rate": 0.1,
+          "top_reason": "blurry"
+        },
+        "1.5": {
+          "rejected_rate": 1.0,
+          "top_reason": "blurry"
+        },
+        "2.0": {
+          "rejected_rate": 1.0,
+          "top_reason": "blurry"
+        },
+        "3.0": {
+          "rejected_rate": 1.0,
+          "top_reason": "blurry"
+        },
+        "4.5": {
+          "rejected_rate": 1.0,
+          "top_reason": "blurry"
+        }
+      },
+      "exposure_gain": {
+        "1.0": {
+          "rejected_rate": 0.0,
+          "top_reason": null
+        },
+        "0.7": {
+          "rejected_rate": 0.062,
+          "top_reason": "underexposed"
+        },
+        "0.5": {
+          "rejected_rate": 0.4,
+          "top_reason": "underexposed"
+        },
+        "0.35": {
+          "rejected_rate": 1.0,
+          "top_reason": "underexposed"
+        },
+        "0.25": {
+          "rejected_rate": 1.0,
+          "top_reason": "underexposed"
+        },
+        "0.15": {
+          "rejected_rate": 1.0,
+          "top_reason": "underexposed"
+        }
+      },
+      "overexposure_gain": {
+        "1.0": {
+          "rejected_rate": 0.0,
+          "top_reason": null
+        },
+        "1.3": {
+          "rejected_rate": 0.037,
+          "top_reason": "overexposed"
+        },
+        "1.6": {
+          "rejected_rate": 0.2,
+          "top_reason": "overexposed"
+        },
+        "2.0": {
+          "rejected_rate": 0.512,
+          "top_reason": "overexposed"
+        },
+        "2.5": {
+          "rejected_rate": 0.8,
+          "top_reason": "overexposed"
+        },
+        "3.0": {
+          "rejected_rate": 0.912,
+          "top_reason": "overexposed"
+        }
+      },
+      "effective_resolution_px": {
+        "224": {
+          "rejected_rate": 0.0,
+          "top_reason": null
+        },
+        "160": {
+          "rejected_rate": 0.0,
+          "top_reason": null
+        },
+        "112": {
+          "rejected_rate": 0.0,
+          "top_reason": null
+        },
+        "80": {
+          "rejected_rate": 0.075,
+          "top_reason": "low_resolution"
+        },
+        "64": {
+          "rejected_rate": 0.175,
+          "top_reason": "blurry"
+        },
+        "48": {
+          "rejected_rate": 0.95,
+          "top_reason": "low_resolution"
+        },
+        "32": {
+          "rejected_rate": 0.988,
+          "top_reason": "low_resolution"
+        }
+      },
+      "finger_obstruction": {
+        "random": {
+          "rejected_rate": 0.988,
+          "top_reason": "obstructed"
+        }
+      }
+    }
+  },
+  "natural": {
+    "n": 26,
+    "correct_decisions": 21,
+    "per_image": [
+      {
+        "image": "AD_34",
+        "reviewed_label": "blurry",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.577
+      },
+      {
+        "image": "AD_35",
+        "reviewed_label": "acceptable",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.717
+      },
+      {
+        "image": "CD_167",
+        "reviewed_label": "acceptable",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.89
+      },
+      {
+        "image": "CD_299",
+        "reviewed_label": "acceptable",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.264
+      },
+      {
+        "image": "CD_300",
+        "reviewed_label": "acceptable",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.898
+      },
+      {
+        "image": "CD_313",
+        "reviewed_label": "acceptable",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.491
+      },
+      {
+        "image": "CD_343",
+        "reviewed_label": "acceptable",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.775
+      },
+      {
+        "image": "CD_354",
+        "reviewed_label": "underexposed",
+        "decision": "REJECTED",
+        "reason": "underexposed",
+        "p_acceptable": 0.004
+      },
+      {
+        "image": "CD_355",
+        "reviewed_label": "underexposed",
+        "decision": "REJECTED",
+        "reason": "underexposed",
+        "p_acceptable": 0.006
+      },
+      {
+        "image": "CD_356",
+        "reviewed_label": "underexposed",
+        "decision": "REJECTED",
+        "reason": "underexposed",
+        "p_acceptable": 0.005
+      },
+      {
+        "image": "CD_365",
+        "reviewed_label": "acceptable",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.506
+      },
+      {
+        "image": "CD_425",
+        "reviewed_label": "acceptable",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.32
+      },
+      {
+        "image": "EC_171",
+        "reviewed_label": "acceptable",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.911
+      },
+      {
+        "image": "EC_174",
+        "reviewed_label": "blurry",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.126
+      },
+      {
+        "image": "EC_451",
+        "reviewed_label": "blurry",
+        "decision": "REJECTED",
+        "reason": "poor_lighting",
+        "p_acceptable": 0.032
+      },
+      {
+        "image": "EC_452",
+        "reviewed_label": "blurry",
+        "decision": "REJECTED",
+        "reason": "poor_lighting",
+        "p_acceptable": 0.011
+      },
+      {
+        "image": "EC_454",
+        "reviewed_label": "blurry",
+        "decision": "REJECTED",
+        "reason": "poor_lighting",
+        "p_acceptable": 0.051
+      },
+      {
+        "image": "SC_271",
+        "reviewed_label": "acceptable",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.108
+      },
+      {
+        "image": "SC_272",
+        "reviewed_label": "acceptable",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.121
+      },
+      {
+        "image": "SC_91",
+        "reviewed_label": "acceptable",
+        "decision": "REJECTED",
+        "reason": "poor_lighting",
+        "p_acceptable": 0.007
+      },
+      {
+        "image": "SD_15",
+        "reviewed_label": "acceptable",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.812
+      },
+      {
+        "image": "SD_23",
+        "reviewed_label": "blurry",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.116
+      },
+      {
+        "image": "TC_200",
+        "reviewed_label": "acceptable",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.653
+      },
+      {
+        "image": "TC_211",
+        "reviewed_label": "acceptable",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.724
+      },
+      {
+        "image": "TC_212",
+        "reviewed_label": "blurry",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.77
+      },
+      {
+        "image": "TC_26",
+        "reviewed_label": "acceptable",
+        "decision": "ACCEPTABLE",
+        "reason": null,
+        "p_acceptable": 0.301
+      }
+    ],
+    "multiclass_accuracy": 0.5769
+  },
+  "limitations": [
+    "Poor-quality test images are synthetic degradations; real-world performance on blurry or badly lit phone photos is unknown.",
+    "No labelled real-world poor-quality skin photographs were available; the 26 'natural' images were labelled by one non-expert reviewer.",
+    "Source images come from one dataset (SkinDisNet, clinic smartphone photos from Bangladesh); other devices, skin tones and settings are under-represented.",
+    "Patient identifiers were unavailable; near-duplicate clustering only approximates patient-level separation.",
+    "Probabilities are uncalibrated model outputs, not quality scores.",
+    "Not clinically validated. For experimental use only."
+  ]
+}

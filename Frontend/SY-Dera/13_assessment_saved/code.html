@@ -1,20 +1,146 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assessment Saved | SY-DERA</title>
 <style>
-:root{--bg:#f1fcf7;--card:#fff;--soft:#ebf6f1;--green:#0b3322;--green2:#356758;--mint:#b8eeda;--text:#141e1b;--muted:#59665f;--line:#dce9e2;--amber:#f8e3ca}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}.wrap{max-width:560px;margin:auto;padding:16px 20px 32px}.top{height:48px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:9px;color:var(--green2);font-size:13px;font-weight:700}.brand img{width:30px;height:30px;object-fit:contain}.iconbtn{border:0;background:var(--soft);width:40px;height:40px;border-radius:50%;font-size:21px;cursor:pointer;color:var(--green)}.card{position:relative;overflow:hidden;background:var(--card);border-radius:28px;padding:28px 22px 24px;text-align:center;box-shadow:0 8px 28px #0b33220d;border:1px solid #e6f0ea}.badge{width:84px;height:84px;margin:6px auto 22px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--green);font-size:43px;box-shadow:0 0 0 12px #b8eeda55}.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green2);font-weight:700;margin:0 0 10px}h1{font-size:30px;letter-spacing:-.8px;color:var(--green);margin:0 0 10px}.sub{margin:0 auto;max-width:330px;line-height:1.6;color:var(--muted);font-size:15px}.summary{margin-top:25px;background:var(--soft);border-radius:18px;padding:16px;text-align:left}.line{display:flex;justify-content:space-between;align-items:center;gap:10px}.date{font-weight:700;font-size:14px}.pill{border-radius:999px;background:var(--amber);color:#754414;font-size:11px;font-weight:700;padding:7px 10px;white-space:nowrap}.detail{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-top:15px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.tag{font-size:11px;background:#dce9e2;color:#3e5549;padding:6px 9px;border-radius:999px}.note{font-size:13px;color:var(--green2);text-align:left;line-height:1.5;margin:18px 0 0;display:flex;gap:8px}.streak{margin-top:16px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;align-items:center;gap:13px}.streak-icon{width:42px;height:42px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:22px}.streak-main{flex:1}.streak-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700}.bar{height:7px;background:#dce9e2;border-radius:99px;margin-top:9px;overflow:hidden}.bar span{display:block;width:72%;height:100%;background:var(--green2);border-radius:99px}.actions{display:grid;gap:11px;margin-top:22px}.btn{height:51px;border:0;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none}.primary{background:var(--green);color:#fff}.secondary{background:var(--soft);color:var(--green)}.fine{font-size:11px;color:#68776e;text-align:center;margin-top:17px;line-height:1.5}@media(min-width:600px){.wrap{padding-top:26px}.card{padding:32px}}
-</style></head><body><main class="wrap"><header class="top"><div class="brand"><img src="../assets/sy-dera-logo.png" alt="SY-DERA logo"><span>SY-DERA · SKIN HEALTH</span></div><button class="iconbtn" id="close" aria-label="Back to home">×</button></header>
-<section class="card"><div class="badge" aria-hidden="true">✓</div><p class="eyebrow">Assessment complete</p><h1>Assessment Saved</h1><p class="sub">Your assessment demo has been marked as complete. You can review your skin history or return to your dashboard.</p>
-<div class="summary"><div class="line"><span class="date" id="saved-date">Today's assessment</span><span class="pill">Demo summary</span></div><div class="detail">◉ <span>Symptoms and observations recorded in this demo</span></div><div class="tags"><span class="tag">Redness</span><span class="tag">Itching</span><span class="tag">Dryness</span></div></div><p class="note"><span>✦</span><span>Consistency can help you notice changes over time. Seek professional advice if symptoms persist or worsen.</span></p></section>
-<section class="streak"><div class="streak-icon">↗</div><div class="streak-main"><div class="streak-head"><span>Skin tracking</span><span>Demo preview</span></div><div class="bar"><span></span></div></div></section>
-<div class="actions"><button class="btn primary" id="history">View History <span>→</span></button><button class="btn secondary" id="home"><span>⌂</span> Back to Home</button></div><p class="fine">This is a frontend demonstration. No medical record is saved or encrypted until backend storage is implemented.</p></main>
-<script>
-const savedToken = sessionStorage.getItem('sydera_token') || localStorage.getItem('sydera_token');
-if (savedToken && !sessionStorage.getItem('sydera_token')) {
-  try { sessionStorage.setItem('sydera_token', savedToken); } catch (_) {}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--bg:#faf8f3;--card:#fff;--soft:#ebf6f1;--green:#0b3322;--green2:#356758;--mint:#d6e8dc;--text:#141e1b;--muted:#59665f;--line:#dce9e2;--amber:#f8e3ca}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}.wrap{max-width:560px;margin:auto;padding:16px 20px 32px}.top{height:48px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:9px;color:var(--green2);font-size:13px;font-weight:700}.brand img{width:30px;height:30px;object-fit:contain}.iconbtn{border:0;background:var(--soft);width:40px;height:40px;border-radius:50%;font-size:21px;cursor:pointer;color:var(--green)}.card{position:relative;overflow:hidden;background:var(--card);border-radius:28px;padding:28px 22px 24px;text-align:center;box-shadow:0 8px 28px #0b33220d;border:1px solid #e6f0ea}.badge{width:84px;height:84px;margin:6px auto 22px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--green);font-size:43px;box-shadow:0 0 0 12px #d6e8dc55}.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green2);font-weight:700;margin:0 0 10px}h1{font-size:30px;letter-spacing:-.8px;color:var(--green);margin:0 0 10px}.sub{margin:0 auto;max-width:330px;line-height:1.6;color:var(--muted);font-size:15px}.summary{margin-top:25px;background:var(--soft);border-radius:18px;padding:16px;text-align:left}.line{display:flex;justify-content:space-between;align-items:center;gap:10px}.date{font-weight:700;font-size:14px}.pill{border-radius:999px;background:var(--amber);color:#754414;font-size:11px;font-weight:700;padding:7px 10px;white-space:nowrap}.detail{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-top:15px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.tag{font-size:11px;background:#dce9e2;color:#3e5549;padding:6px 9px;border-radius:999px}.note{font-size:13px;color:var(--green2);text-align:left;line-height:1.5;margin:18px 0 0;display:flex;gap:8px}.streak{margin-top:16px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;align-items:center;gap:13px}.streak-icon{width:42px;height:42px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:22px}.streak-main{flex:1}.streak-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700}.bar{height:7px;background:#dce9e2;border-radius:99px;margin-top:9px;overflow:hidden}.bar span{display:block;width:72%;height:100%;background:var(--green2);border-radius:99px}.actions{display:grid;gap:11px;margin-top:22px}.btn{height:51px;border:0;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none}.primary{background:var(--green);color:#fff}.secondary{background:var(--soft);color:var(--green)}.fine{font-size:11px;color:#68776e;text-align:center;margin-top:17px;line-height:1.5}[hidden]{display:none!important}@media(min-width:600px){.wrap{padding-top:26px}.card{padding:32px}}
+/* SY-DERA design system (CSS only) */
+button,input,select,textarea{font-family:inherit}:where(a,button,select,input,textarea,[tabindex]):focus-visible{outline:3px solid #8fb59f;outline-offset:2px}h1,h2,h3{text-wrap:balance}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}body{font-family:'DM Sans',Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}h1,h2,h3{font-family:Manrope,'DM Sans',Arial,sans-serif}.top{margin-bottom:16px}
+:root{--sd-forest:#1d4535;--sd-forest-2:#2a5a45;--sd-sage:#6f957f;--sd-mint:#e3efe6;--sd-mint-2:#eef5ef;--sd-ivory:#faf8f3;--sd-ink:#26302b;--sd-ink-2:#627068;--sd-line:#e6e2d8;--sd-ring:0 0 0 4px rgba(111,149,127,.22);--sd-shadow-1:0 1px 2px rgba(38,48,43,.04),0 8px 24px rgba(38,48,43,.06);--sd-shadow-2:0 2px 6px rgba(38,48,43,.06),0 16px 34px rgba(38,48,43,.10);--sd-ease:cubic-bezier(.2,.7,.2,1)}::selection{background:#d6e8dc;color:#1d4535}:where(h1){letter-spacing:-.02em;line-height:1.16}:where(h2,h3){letter-spacing:-.01em;line-height:1.3}:where(p){line-height:1.6}:where(button,[role=button],a,input,select,textarea){transition:background-color .2s var(--sd-ease),color .2s var(--sd-ease),border-color .2s var(--sd-ease),box-shadow .25s var(--sd-ease),transform .2s var(--sd-ease),opacity .2s var(--sd-ease),filter .2s var(--sd-ease)}:where(button:not(:disabled):active,[role=button]:active){transform:translateY(1px) scale(.985)}:where(button:disabled,button[aria-disabled=true]){cursor:not-allowed;opacity:.55;box-shadow:none;filter:grayscale(.3)}:where(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]),select,textarea):focus-visible{outline:none;border-color:var(--sd-sage);box-shadow:var(--sd-ring)}:is(input,select,textarea):disabled{background-color:#f3f0e8;color:#8a948e;cursor:not-allowed}:is(input,select,textarea)[aria-invalid=true]{border-color:#b5533f;box-shadow:0 0 0 3px rgba(181,83,63,.12)}
+:root{--soft:#edf2ec;--green:#1d4535;--green2:#45705d;--text:#26302b;--muted:#627068;--line:#e6e2d8}
+.card{box-shadow:0 0 0 1px rgba(38,48,43,.05),var(--sd-shadow-1)}@media (hover:hover){.btn.primary:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(29,69,53,.20)}.btn.secondary:not(:disabled):hover{filter:brightness(.97)}.iconbtn:not(:disabled):hover{filter:brightness(.95)}}.btn.primary:not(:disabled):active{transform:translateY(0) scale(.99);box-shadow:none}
+/* SY-DERA interactions (CSS only) */
+@keyframes sd-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes sd-pop{0%{transform:scale(.55);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}@keyframes sd-sheen{from{transform:translateX(-160%) skewX(-20deg)}to{transform:translateX(360%) skewX(-20deg)}}@keyframes sd-breathe{0%,100%{opacity:.55}50%{opacity:1}}@keyframes sd-glow{0%,100%{box-shadow:0 0 0 0 rgba(111,149,127,.38)}60%{box-shadow:0 0 0 8px rgba(111,149,127,0)}}@keyframes sd-region{0%{transform:scale(.94)}100%{transform:scale(1)}}main > *{animation:sd-rise .6s cubic-bezier(.2,.7,.2,1) backwards}main > *:nth-child(2){animation-delay:0.06s}main > *:nth-child(3){animation-delay:0.12s}main > *:nth-child(4){animation-delay:0.18s}main > *:nth-child(5){animation-delay:0.24s}main > *:nth-child(6){animation-delay:0.30s}main > *:nth-child(7){animation-delay:0.36s}main > *:nth-child(8){animation-delay:0.42s}main > *:nth-child(9){animation-delay:0.48s}.btn.primary{position:relative;overflow:hidden;isolation:isolate}.btn.primary::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;z-index:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.24),transparent);transform:translateX(-160%) skewX(-20deg)}@media (hover:hover){.btn.primary:not(:disabled):hover::after{animation:sd-sheen .85s cubic-bezier(.2,.7,.2,1)}}
+@media (prefers-reduced-motion:reduce){.corner,.step.active{animation:none!important}}
+/* SY-DERA layout & consistency (CSS only) */
+[aria-busy=true]{cursor:progress;opacity:.75}button:disabled{box-shadow:none!important;transform:none!important}@media (hover:hover){button:disabled:hover{filter:none!important}}@media (max-width:600px){main.wrap{padding-left:20px;padding-right:20px}}.btn{height:auto;min-height:52px;border-radius:14px;font-weight:700;letter-spacing:.005em}.btn:disabled{cursor:not-allowed}.card{border-radius:24px}
+
+
+/* ===== SY-DERA VISIBLE REDESIGN V2: CSS ONLY ===== */
+:root {
+  --ink:#183b2d !important;
+  --green:#1d6547 !important;
+  --mint:#e3f1e8 !important;
+  --pale:#f3f7f1 !important;
+  --muted:#66796d !important;
+  --line:#d9e5dc !important;
+  --shadow:0 14px 38px rgba(24,75,53,.10) !important;
 }
-const paths={home:'../05_home_dashboard/code.html',history:'../14_assessment_history/code.html'};
-document.getElementById('saved-date').textContent=new Date().toLocaleDateString(undefined,{day:'2-digit',month:'short',year:'numeric'});
-document.getElementById('history').addEventListener('click',()=>location.href=paths.history);
-document.getElementById('home').addEventListener('click',()=>location.href=paths.home);
-document.getElementById('close').addEventListener('click',()=>location.href=paths.home);
-</script></body></html>
+body { background:#f4f6ef !important; color:#20382c !important; }
+main, .main, .wrap, .shell, .form-side { background:transparent; }
+h1,h2,h3 { color:#183b2d; letter-spacing:-.035em; }
+p { line-height:1.7; }
+button, .btn, .primary, .primary-btn, .action, .analyze, .save {
+  border-radius:14px !important;
+  font-weight:700 !important;
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease !important;
+}
+button:not(:disabled):hover, .btn:hover, .primary:hover, .primary-btn:hover,
+.action:hover, .analyze:hover, .save:hover {
+  transform:translateY(-2px);
+  box-shadow:0 12px 24px rgba(29,101,71,.20) !important;
+}
+button:active, .btn:active { transform:scale(.985); }
+input:not([type=checkbox]):not([type=radio]), select, textarea, .field, .input-wrap {
+  border-radius:14px !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline:0 !important; border-color:#6f9b7e !important;
+  box-shadow:0 0 0 4px rgba(111,155,126,.18) !important;
+}
+.card, .panel, .stat, .insight-card, .section, .step, .item, .accordion,
+.quality-row, .notice, .summary, .progresscard, .tip, .advisory {
+  border-radius:20px !important;
+  border-color:#dce8df !important;
+  box-shadow:0 8px 26px rgba(29,67,47,.065) !important;
+}
+.card, .panel, .stat, .insight-card, .section, .item, .accordion {
+  background:#fff !important;
+}
+.card:hover, .panel:hover, .stat:hover, .item:hover, .accordion:hover {
+  box-shadow:0 16px 34px rgba(29,67,47,.12) !important;
+  transform:translateY(-2px);
+}
+.topbar, .top, .top-inner, .topin, header {
+  border-color:#dce8df !important;
+}
+nav a, .nav a, .mobile-nav a, .tab, .filter, .chip {
+  transition:all .2s ease !important;
+}
+nav a:hover, .nav a:hover, .mobile-nav a:hover, .tab:hover, .filter:hover, .chip:hover {
+  color:#1d6547 !important;
+  background:#e5f1e8 !important;
+}
+.active, .selected, .chip.active, .tab.active, .filter.active {
+  background:#dceee2 !important;
+  color:#18583d !important;
+  border-color:#b9d4c1 !important;
+}
+.primary, .primary-btn, .analyze, .save, .btn.primary {
+  background:linear-gradient(135deg,#174d36,#287a53) !important;
+  color:#fff !important;
+  border:0 !important;
+  box-shadow:0 8px 20px rgba(29,101,71,.18) !important;
+}
+.secondary, .btn.secondary, .back {
+  background:#edf4ee !important;
+  color:#245b40 !important;
+  border:1px solid #d5e5d9 !important;
+}
+.tag, .pill, .badge, .step, .chip {
+  border-radius:999px !important;
+}
+img { max-width:100%; }
+:focus-visible { outline:3px solid rgba(62,130,88,.55) !important; outline-offset:3px; }
+@media(max-width:720px) {
+  body { font-size:15px; }
+  .wrap, .main, main { padding-left:18px !important; padding-right:18px !important; }
+  .card, .panel, .section { border-radius:18px !important; }
+  button, .btn, .primary, .primary-btn { min-height:46px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+/* ===== END SY-DERA VISIBLE REDESIGN V2 ===== */
+
+</style></head><body><main class="wrap"><header class="top"><div class="brand"><img src="../assets/sy-dera-logo.png" alt="SY-DERA logo"><span>SY-DERA · SKIN HEALTH</span></div><button class="iconbtn" id="close" aria-label="Back to home">×</button></header>
+<section class="card"><div class="badge" aria-hidden="true" id="badge">✓</div><p class="eyebrow" id="eyebrow">Assessment complete</p><h1 id="title">Assessment Saved</h1><p class="sub" id="sub">Loading your saved assessment…</p>
+<div class="summary" id="summary" hidden><div class="line"><span class="date" id="saved-date">—</span><span class="pill" id="sevPill">—</span></div><div class="detail">◉ <span id="detailText"></span></div><div class="tags" id="tags"></div></div><p class="note"><span>✦</span><span>Consistency can help you notice changes over time. Seek professional advice if symptoms persist or worsen.</span></p></section>
+<div class="actions"><button class="btn primary" id="report" hidden>View full report <span>→</span></button><button class="btn secondary" id="history">View History <span>→</span></button><button class="btn secondary" id="home"><span>⌂</span> Back to Home</button></div><p class="fine" id="fine">SY-DERA results are not a medical diagnosis.</p></main>
+<script src="../assets/sy-dera-account.js"></script>
+<script src="../assets/sy-dera-assessment.js"></script>
+<script>
+const paths = { home: '../05_home_dashboard/code.html', history: '../14_assessment_history/code.html' };
+document.getElementById('history').addEventListener('click', () => location.href = paths.history);
+document.getElementById('home').addEventListener('click', () => location.href = paths.home);
+document.getElementById('close').addEventListener('click', () => location.href = paths.home);
+(async function () {
+  const A = window.SYDeraAssessment;
+  const $ = id => document.getElementById(id);
+  if (!A || !A.getToken()) { location.replace('../03_login/code.html'); return; }
+  const id = A.resolveAssessmentId(location.search);
+  if (!id) {
+    $('badge').textContent = '◌'; $('eyebrow').textContent = 'No assessment'; $('title').textContent = 'Nothing to show yet';
+    $('sub').textContent = 'Complete a skin check to save your first assessment.';
+    return;
+  }
+  const res = await A.loadAssessment(id);
+  if (!res.assessment) {
+    if (res.status === 401) { location.replace('../03_login/code.html'); return; }
+    $('badge').textContent = '!'; $('eyebrow').textContent = 'Could not load'; $('title').textContent = 'Assessment unavailable';
+    $('sub').textContent = res.error || 'Please try again from your history.';
+    return;
+  }
+  const a = res.assessment;
+  $('sub').textContent = 'Your assessment has been saved to your account. You can review the full report or your skin history at any time.';
+  $('saved-date').textContent = A.formatDateTime(a.createdAt);
+  $('sevPill').textContent = A.severityLabel(a.severity) + (a.isMock ? ' · Mock' : '');
+  $('detailText').textContent = a.bodySite + (a.notes ? ' · ' + a.notes.slice(0, 80) + (a.notes.length > 80 ? '…' : '') : '');
+  const tags = a.symptoms.concat(a.triggers).slice(0, 8);
+  $('tags').innerHTML = tags.length ? tags.map(t => '<span class="tag">' + A.escapeHTML(t) + '</span>').join('') : '<span class="tag">No symptoms recorded</span>';
+  $('summary').hidden = false;
+  if (a.isMock) $('fine').textContent = 'Results marked "Mock" come from the development mock service and are not a clinical result. SY-DERA results are not a medical diagnosis.';
+  $('report').hidden = false;
+  $('report').addEventListener('click', () => { location.href = A.pageUrl('16_assessment_details', a.id); });
+})();
+</script>
+</body></html>

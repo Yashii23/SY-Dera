@@ -3,6 +3,8 @@ from enum import Enum
 from typing import List, Optional
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.schemas.image_quality import ImageQualityResult
+
 
 class SeverityLevel(str, Enum):
     MILD = "mild"
@@ -139,6 +141,10 @@ class AssessmentResponse(BaseModel):
     image_filename: str = Field(..., description="Stored image filename")
     image_url: str = Field(..., description="Relative URL to retrieve the stored scan image")
     ai_result: AIAnalysisResult = Field(..., description="AI inference result details")
+    image_quality: Optional[ImageQualityResult] = Field(
+        default=None,
+        description="Experimental image-quality check result (present only when the check was enabled)",
+    )
 
 
 class AssessmentSummaryItem(BaseModel):

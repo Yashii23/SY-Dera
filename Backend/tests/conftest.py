@@ -31,6 +31,10 @@ def force_mock_inference(monkeypatch):
     without any ML framework or trained model weights installed.
     """
     monkeypatch.setattr(settings, "AI_SERVICE_TYPE", "mock")
+    # Experimental preview is off unless a test enables it explicitly.
+    monkeypatch.setattr(settings, "EXPERIMENTAL_MODEL_PREVIEW_ENABLED", False)
+    # Image-quality check is off unless a test enables it explicitly.
+    monkeypatch.setattr(settings, "IMAGE_QUALITY_CHECK_ENABLED", False)
     app.dependency_overrides[get_inference_service] = MockInferenceService
     yield
     app.dependency_overrides.pop(get_inference_service, None)

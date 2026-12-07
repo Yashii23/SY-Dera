@@ -50,6 +50,7 @@ uploads/*
 models/*
 !models/.gitkeep
 !models/model_manifest.json
+!models/image_quality_manifest.json
 
 # Preprocessing validation outputs: per-image results stay local;
 # the summary validation_report.json is tracked once produced.

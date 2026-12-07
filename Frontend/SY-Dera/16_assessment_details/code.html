@@ -1,22 +1,181 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f1fcf7"><title>SY-DERA | Assessment Details</title>
 <style>
-:root{--bg:#f1fcf7;--ink:#141e1b;--muted:#59665f;--green:#0b3322;--green2:#356758;--pale:#ebf6f1;--line:#dce8e1;--white:#fff;--amber:#8a4b17;--amberbg:#ffedda}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Segoe UI',Arial,sans-serif}button{font:inherit;cursor:pointer}header{position:sticky;top:0;z-index:5;background:#f1fcf7ed;backdrop-filter:blur(14px);border-bottom:1px solid #dce8e177}.top{max-width:760px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px}.back{border:0;background:var(--pale);color:var(--green);width:42px;height:42px;border-radius:50%;font-size:22px}.logo{width:42px;height:34px;object-fit:contain}.brand{font-weight:800;color:var(--green);letter-spacing:.03em}.subbrand{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}main{max-width:760px;margin:auto;padding:20px 18px 38px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:700}.title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}h1{font-size:25px;line-height:1.2;margin:4px 0 6px;color:var(--green)}.date{color:var(--muted);font-size:13px}.pill{white-space:nowrap;background:var(--amberbg);color:var(--amber);padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700}.card{background:var(--white);border:1px solid #e5eee8;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 5px 18px #2c5e4309}.photo-wrap{position:relative;border-radius:15px;overflow:hidden;background:var(--pale)}.photo{display:block;width:100%;max-height:340px;min-height:200px;object-fit:cover;cursor:zoom-in}.photo-tag{position:absolute;left:12px;bottom:12px;border-radius:99px;background:#fffE;padding:6px 10px;font-size:12px;color:var(--green);font-weight:700}.zoom{position:absolute;right:12px;bottom:12px;border:0;border-radius:50%;height:38px;width:38px;background:#fffE;color:var(--green);font-size:20px}.photo-caption{font-size:12px;color:var(--muted);margin:10px 2px 0}.summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:15px}.summary strong{display:block;color:var(--green);font-size:17px}.score{font-size:25px;font-weight:800;color:var(--green)}h2{font-size:17px;margin:0 0 15px;color:var(--green)}.heading{display:flex;align-items:center;gap:9px}.heading .ico{display:grid;place-items:center;background:#d9f1e5;color:var(--green);width:36px;height:36px;border-radius:12px;font-size:18px}.metric{margin:16px 0}.metric-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:7px}.metric-top b{color:var(--green)}.track{height:8px;background:#e6eee9;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:#6fa88b}.fill.amber{background:#e6ad72}.fill.red{background:#c97d6b}.taglist{display:flex;flex-wrap:wrap;gap:8px}.tag{background:var(--pale);color:var(--green);border-radius:99px;padding:7px 11px;font-size:12px;font-weight:600}.tag.trigger{background:#f3eee4;color:#725329}.context-label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:16px 0 8px}.guidance{display:flex;gap:12px;align-items:flex-start;background:#e1f4e9;border-radius:16px;padding:15px}.guidance-icon{font-size:23px}.guidance p{margin:4px 0 0;color:#46584e;font-size:13px}.note{font-size:12px;color:var(--muted);margin:14px 2px}.actions{display:flex;gap:10px;margin-top:18px}.primary,.secondary{border-radius:13px;padding:13px 16px;font-weight:700;flex:1}.primary{background:var(--green);border:1px solid var(--green);color:white}.secondary{background:transparent;border:1px solid #9eb9aa;color:var(--green)}.modal{display:none;position:fixed;inset:0;z-index:20;background:#07130de8;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:10px}.close{position:absolute;right:20px;top:20px;border:0;background:#fff;color:#10251a;border-radius:50%;width:42px;height:42px;font-size:24px}@media(min-width:620px){main{padding-top:28px}.details-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.details-grid .card{margin:0}.wide{grid-column:1/-1}}@media(max-width:420px){.title-row{flex-direction:column}.pill{align-self:flex-start}.card{padding:15px}.actions{flex-direction:column}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--bg:#faf8f3;--ink:#141e1b;--muted:#59665f;--green:#0b3322;--green2:#356758;--pale:#ebf6f1;--line:#dce8e1;--white:#fff;--amber:#8a4b17;--amberbg:#ffedda}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Segoe UI',Arial,sans-serif}button{font:inherit;cursor:pointer}header{position:sticky;top:0;z-index:5;background:#faf8f3ed;backdrop-filter:blur(14px);border-bottom:1px solid #dce8e177}.top{max-width:760px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px}.back{border:0;background:var(--pale);color:var(--green);width:42px;height:42px;border-radius:50%;font-size:22px}.logo{width:42px;height:34px;object-fit:contain}.brand{font-weight:800;color:var(--green);letter-spacing:.03em}.subbrand{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}main{max-width:760px;margin:auto;padding:20px 18px 38px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:700}.title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}h1{font-size:25px;line-height:1.2;margin:4px 0 6px;color:var(--green)}.date{color:var(--muted);font-size:13px}.pill{white-space:nowrap;background:var(--amberbg);color:var(--amber);padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700}.card{background:var(--white);border:1px solid #e5eee8;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 5px 18px #2c5e4309}.photo-wrap{position:relative;border-radius:15px;overflow:hidden;background:var(--pale)}.photo{display:block;width:100%;max-height:340px;min-height:200px;object-fit:cover;cursor:zoom-in}.photo-tag{position:absolute;left:12px;bottom:12px;border-radius:99px;background:#fffE;padding:6px 10px;font-size:12px;color:var(--green);font-weight:700}.zoom{position:absolute;right:12px;bottom:12px;border:0;border-radius:50%;height:38px;width:38px;background:#fffE;color:var(--green);font-size:20px}.photo-caption{font-size:12px;color:var(--muted);margin:10px 2px 0}.summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:15px}.summary strong{display:block;color:var(--green);font-size:17px}.score{font-size:25px;font-weight:800;color:var(--green)}h2{font-size:17px;margin:0 0 15px;color:var(--green)}.heading{display:flex;align-items:center;gap:9px}.heading .ico{display:grid;place-items:center;background:#d9f1e5;color:var(--green);width:36px;height:36px;border-radius:12px;font-size:18px}.metric{margin:16px 0}.metric-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:7px}.metric-top b{color:var(--green)}.track{height:8px;background:#e6eee9;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:#6fa88b}.fill.amber{background:#e6ad72}.fill.red{background:#c97d6b}.taglist{display:flex;flex-wrap:wrap;gap:8px}.tag{background:var(--pale);color:var(--green);border-radius:99px;padding:7px 11px;font-size:12px;font-weight:600}.tag.trigger{background:#f3eee4;color:#725329}.context-label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:16px 0 8px}.guidance{display:flex;gap:12px;align-items:flex-start;background:#e1f4e9;border-radius:16px;padding:15px}.guidance-icon{font-size:23px}.guidance p{margin:4px 0 0;color:#46584e;font-size:13px}.note{font-size:12px;color:var(--muted);margin:14px 2px}.actions{display:flex;gap:10px;margin-top:18px}.primary,.secondary{border-radius:13px;padding:13px 16px;font-weight:700;flex:1}.primary{background:var(--green);border:1px solid var(--green);color:white}.secondary{background:transparent;border:1px solid #9eb9aa;color:var(--green)}.modal{display:none;position:fixed;inset:0;z-index:20;background:#07130de8;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:10px}.close{position:absolute;right:20px;top:20px;border:0;background:#fff;color:#10251a;border-radius:50%;width:42px;height:42px;font-size:24px}[hidden]{display:none!important}@media(min-width:620px){main{padding-top:28px}.details-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.details-grid .card{margin:0}.wide{grid-column:1/-1}}@media(max-width:420px){.title-row{flex-direction:column}.pill{align-self:flex-start}.card{padding:15px}.actions{flex-direction:column}}
+/* SY-DERA design system (CSS only) */
+button,input,select,textarea{font-family:inherit}:where(a,button,select,input,textarea,[tabindex]):focus-visible{outline:3px solid #8fb59f;outline-offset:2px}h1,h2,h3{text-wrap:balance}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}body{font-family:'DM Sans',Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}h1,h2,h3{font-family:Manrope,'DM Sans',Arial,sans-serif}
+:root{--sd-forest:#1d4535;--sd-forest-2:#2a5a45;--sd-sage:#6f957f;--sd-mint:#e3efe6;--sd-mint-2:#eef5ef;--sd-ivory:#faf8f3;--sd-ink:#26302b;--sd-ink-2:#627068;--sd-line:#e6e2d8;--sd-ring:0 0 0 4px rgba(111,149,127,.22);--sd-shadow-1:0 1px 2px rgba(38,48,43,.04),0 8px 24px rgba(38,48,43,.06);--sd-shadow-2:0 2px 6px rgba(38,48,43,.06),0 16px 34px rgba(38,48,43,.10);--sd-ease:cubic-bezier(.2,.7,.2,1)}::selection{background:#d6e8dc;color:#1d4535}:where(h1){letter-spacing:-.02em;line-height:1.16}:where(h2,h3){letter-spacing:-.01em;line-height:1.3}:where(p){line-height:1.6}:where(button,[role=button],a,input,select,textarea){transition:background-color .2s var(--sd-ease),color .2s var(--sd-ease),border-color .2s var(--sd-ease),box-shadow .25s var(--sd-ease),transform .2s var(--sd-ease),opacity .2s var(--sd-ease),filter .2s var(--sd-ease)}:where(button:not(:disabled):active,[role=button]:active){transform:translateY(1px) scale(.985)}:where(button:disabled,button[aria-disabled=true]){cursor:not-allowed;opacity:.55;box-shadow:none;filter:grayscale(.3)}:where(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]),select,textarea):focus-visible{outline:none;border-color:var(--sd-sage);box-shadow:var(--sd-ring)}:is(input,select,textarea):disabled{background-color:#f3f0e8;color:#8a948e;cursor:not-allowed}:is(input,select,textarea)[aria-invalid=true]{border-color:#b5533f;box-shadow:0 0 0 3px rgba(181,83,63,.12)}
+:root{--ink:#26302b;--muted:#627068;--green:#1d4535;--green2:#45705d;--pale:#f2f5ef;--line:#e6e2d8}
+.card{box-shadow:0 0 0 1px rgba(38,48,43,.05),var(--sd-shadow-1)}@media (hover:hover){.primary:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(29,69,53,.20)}.secondary:not(:disabled):hover{filter:brightness(.97)}.back:not(:disabled):hover,.zoom:not(:disabled):hover,.close:not(:disabled):hover{filter:brightness(.95)}}.primary:not(:disabled):active{transform:translateY(0) scale(.99);box-shadow:none}
+/* SY-DERA interactions (CSS only) */
+@keyframes sd-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes sd-pop{0%{transform:scale(.55);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}@keyframes sd-sheen{from{transform:translateX(-160%) skewX(-20deg)}to{transform:translateX(360%) skewX(-20deg)}}@keyframes sd-breathe{0%,100%{opacity:.55}50%{opacity:1}}@keyframes sd-glow{0%,100%{box-shadow:0 0 0 0 rgba(111,149,127,.38)}60%{box-shadow:0 0 0 8px rgba(111,149,127,0)}}@keyframes sd-region{0%{transform:scale(.94)}100%{transform:scale(1)}}main > *{animation:sd-rise .6s cubic-bezier(.2,.7,.2,1) backwards}main > *:nth-child(2){animation-delay:0.06s}main > *:nth-child(3){animation-delay:0.12s}main > *:nth-child(4){animation-delay:0.18s}main > *:nth-child(5){animation-delay:0.24s}main > *:nth-child(6){animation-delay:0.30s}main > *:nth-child(7){animation-delay:0.36s}main > *:nth-child(8){animation-delay:0.42s}main > *:nth-child(9){animation-delay:0.48s}.primary{position:relative;overflow:hidden;isolation:isolate}.primary::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;z-index:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.24),transparent);transform:translateX(-160%) skewX(-20deg)}@media (hover:hover){.primary:not(:disabled):hover::after{animation:sd-sheen .85s cubic-bezier(.2,.7,.2,1)}}
+@media (prefers-reduced-motion:reduce){.corner,.step.active{animation:none!important}}
+/* SY-DERA layout & consistency (CSS only) */
+[aria-busy=true]{cursor:progress;opacity:.75}button:disabled{box-shadow:none!important;transform:none!important}@media (hover:hover){button:disabled:hover{filter:none!important}}@media (max-width:600px){html main{padding-left:20px;padding-right:20px}}body{font-size:16px}.primary,.secondary{height:auto;min-height:52px;border-radius:14px;font-weight:700;letter-spacing:.005em}.primary:disabled,.secondary:disabled{cursor:not-allowed}.card{border-radius:20px}main h1{font-size:clamp(26px,7vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:800}main h1 + p{margin-top:8px}
+
+
+/* ===== SY-DERA VISIBLE REDESIGN V2: CSS ONLY ===== */
+:root {
+  --ink:#183b2d !important;
+  --green:#1d6547 !important;
+  --mint:#e3f1e8 !important;
+  --pale:#f3f7f1 !important;
+  --muted:#66796d !important;
+  --line:#d9e5dc !important;
+  --shadow:0 14px 38px rgba(24,75,53,.10) !important;
+}
+body { background:#f4f6ef !important; color:#20382c !important; }
+main, .main, .wrap, .shell, .form-side { background:transparent; }
+h1,h2,h3 { color:#183b2d; letter-spacing:-.035em; }
+p { line-height:1.7; }
+button, .btn, .primary, .primary-btn, .action, .analyze, .save {
+  border-radius:14px !important;
+  font-weight:700 !important;
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease !important;
+}
+button:not(:disabled):hover, .btn:hover, .primary:hover, .primary-btn:hover,
+.action:hover, .analyze:hover, .save:hover {
+  transform:translateY(-2px);
+  box-shadow:0 12px 24px rgba(29,101,71,.20) !important;
+}
+button:active, .btn:active { transform:scale(.985); }
+input:not([type=checkbox]):not([type=radio]), select, textarea, .field, .input-wrap {
+  border-radius:14px !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline:0 !important; border-color:#6f9b7e !important;
+  box-shadow:0 0 0 4px rgba(111,155,126,.18) !important;
+}
+.card, .panel, .stat, .insight-card, .section, .step, .item, .accordion,
+.quality-row, .notice, .summary, .progresscard, .tip, .advisory {
+  border-radius:20px !important;
+  border-color:#dce8df !important;
+  box-shadow:0 8px 26px rgba(29,67,47,.065) !important;
+}
+.card, .panel, .stat, .insight-card, .section, .item, .accordion {
+  background:#fff !important;
+}
+.card:hover, .panel:hover, .stat:hover, .item:hover, .accordion:hover {
+  box-shadow:0 16px 34px rgba(29,67,47,.12) !important;
+  transform:translateY(-2px);
+}
+.topbar, .top, .top-inner, .topin, header {
+  border-color:#dce8df !important;
+}
+nav a, .nav a, .mobile-nav a, .tab, .filter, .chip {
+  transition:all .2s ease !important;
+}
+nav a:hover, .nav a:hover, .mobile-nav a:hover, .tab:hover, .filter:hover, .chip:hover {
+  color:#1d6547 !important;
+  background:#e5f1e8 !important;
+}
+.active, .selected, .chip.active, .tab.active, .filter.active {
+  background:#dceee2 !important;
+  color:#18583d !important;
+  border-color:#b9d4c1 !important;
+}
+.primary, .primary-btn, .analyze, .save, .btn.primary {
+  background:linear-gradient(135deg,#174d36,#287a53) !important;
+  color:#fff !important;
+  border:0 !important;
+  box-shadow:0 8px 20px rgba(29,101,71,.18) !important;
+}
+.secondary, .btn.secondary, .back {
+  background:#edf4ee !important;
+  color:#245b40 !important;
+  border:1px solid #d5e5d9 !important;
+}
+.tag, .pill, .badge, .step, .chip {
+  border-radius:999px !important;
+}
+img { max-width:100%; }
+:focus-visible { outline:3px solid rgba(62,130,88,.55) !important; outline-offset:3px; }
+@media(max-width:720px) {
+  body { font-size:15px; }
+  .wrap, .main, main { padding-left:18px !important; padding-right:18px !important; }
+  .card, .panel, .section { border-radius:18px !important; }
+  button, .btn, .primary, .primary-btn { min-height:46px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+/* ===== END SY-DERA VISIBLE REDESIGN V2 ===== */
+
 </style></head><body>
 <header><div class="top"><button class="back" aria-label="Back to history" onclick="goHistory()">‹</button><img class="logo" src="../assets/sy-dera-logo.jpg" alt="SY-DERA logo"><div><div class="brand">SY-DERA</div><div class="subbrand">Assessment details</div></div></div></header>
-<main><div class="title-row"><div><div class="eyebrow">Archived assessment</div><h1>Scan Analysis Report</h1><div class="date">03 October 2026 · 09:30 AM</div></div><span class="pill">● Moderate · Demo</span></div>
-<section class="card"><div class="photo-wrap"><img id="scanPhoto" class="photo" src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=1000&q=80" alt="Illustrative skin-care image. No actual assessment photo is attached." onclick="openZoom()"><span class="photo-tag">Left forearm · sample</span><button class="zoom" aria-label="Zoom image" onclick="openZoom()">⌕</button></div><p class="photo-caption">Illustrative placeholder image for the interface. Replace with the user's uploaded photo when image storage is implemented.</p><div class="summary"><div><div class="eyebrow">Demo severity category</div><strong>Moderate indicators</strong></div><div class="score">6.0<span style="font-size:13px;font-weight:600"> / 10</span></div></div></section>
-<div class="details-grid"><section class="card"><div class="heading"><span class="ico">▥</span><h2>Indicators Breakdown</h2></div>
-<div class="metric"><div class="metric-top"><span>Redness</span><b>68% · Moderate</b></div><div class="track"><div class="fill amber" style="width:68%"></div></div></div>
-<div class="metric"><div class="metric-top"><span>Dryness</span><b>74% · High</b></div><div class="track"><div class="fill amber" style="width:74%"></div></div></div>
-<div class="metric"><div class="metric-top"><span>Inflammation</span><b>52% · Mild to moderate</b></div><div class="track"><div class="fill" style="width:52%"></div></div></div>
-<div class="metric"><div class="metric-top"><span>Irritation</span><b>61% · Moderate</b></div><div class="track"><div class="fill amber" style="width:61%"></div></div></div></section>
-<section class="card"><div class="heading"><span class="ico">☷</span><h2>Logged Context</h2></div><div class="context-label">Reported symptoms</div><div class="taglist"><span class="tag">Itching</span><span class="tag">Dryness</span><span class="tag">Redness</span></div><div class="context-label">Possible triggers selected</div><div class="taglist"><span class="tag trigger">Soap / detergent</span><span class="tag trigger">Weather</span></div><div class="context-label">Skin texture</div><div class="taglist"><span class="tag">Changes noted</span></div></section>
-<section class="card wide"><div class="heading"><span class="ico">✚</span><h2>Care Notes</h2></div><div class="guidance"><span class="guidance-icon">🌿</span><div><strong>Gentle skin-care reminder</strong><p>Use a gentle, fragrance-free cleanser and moisturize regularly if these suit your skin. Seek advice from a qualified clinician for persistent, worsening, painful, or infected-looking symptoms.</p></div></div><p class="note">This screen contains sample values for demonstration only. It is not a diagnosis, clinically verified AI output, or a substitute for medical advice.</p><div class="actions"><button class="secondary" onclick="window.print()">Print report</button><button class="primary" onclick="goHistory()">← Back to History</button></div></section></div>
-</main><div class="modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="Enlarged scan image" onclick="closeZoom()"><button class="close" aria-label="Close image">×</button><img id="zoomPhoto" alt="Enlarged illustrative placeholder" src=""></div>
+<main><div class="title-row"><div><div class="eyebrow">Saved assessment</div><h1>Scan Analysis Report</h1><div class="date" id="date">Loading…</div></div><span class="pill" id="sevPill">—</span></div>
+<section class="card" id="stateBox"><p id="stateMsg">Loading your assessment…</p><div class="actions" id="stateActions" hidden><button class="primary" id="stateBtn">Retry</button></div></section>
+<div id="report" hidden>
+<section class="card"><div class="photo-wrap"><img id="scanPhoto" class="photo" alt="Your uploaded skin photo"><span class="photo-tag" id="photoTag"></span><button class="zoom" aria-label="Zoom image" id="zoomBtn">⌕</button></div><p class="photo-caption" id="photoCaption"></p><div class="summary"><div><div class="eyebrow" id="sevEyebrow">Severity category</div><strong id="sevText">—</strong></div></div></section>
+<div class="details-grid"><section class="card"><div class="heading"><span class="ico">▥</span><h2>Indicators Breakdown</h2></div><div id="indicators"></div></section>
+<section class="card"><div class="heading"><span class="ico">☷</span><h2>Logged Context</h2></div><div class="context-label">Reported symptoms</div><div class="taglist" id="symptoms"></div><div class="context-label">Possible triggers selected</div><div class="taglist" id="triggers"></div><div class="context-label">Notes</div><p class="photo-caption" id="notes" style="margin-top:0"></p></section>
+<section class="card wide" id="classifierCard" hidden><div class="heading"><span class="ico">◇</span><h2>Image Classifier Output</h2></div><p class="note" id="classifierText"></p></section>
+<section class="card wide"><div class="heading"><span class="ico">✚</span><h2>Care Notes</h2></div><div class="guidance"><span class="guidance-icon">🌿</span><div><strong>Observations</strong><p id="observations"></p><ul id="guidance" style="margin:8px 0 0;padding-left:18px;color:#46584e;font-size:13px"></ul></div></div><p class="note" id="disclaimer"></p><div class="actions"><button class="secondary" onclick="window.print()">Print report</button><button class="primary" onclick="goHistory()">← Back to History</button></div></section></div>
+</div>
+</main><div class="modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="Enlarged scan image" onclick="closeZoom()"><button class="close" aria-label="Close image">×</button><img id="zoomPhoto" alt="Your uploaded skin photo, enlarged" src=""></div>
+<script src="../assets/sy-dera-account.js"></script>
+<script src="../assets/sy-dera-assessment.js"></script>
 <script>
-const savedToken = sessionStorage.getItem('sydera_token') || localStorage.getItem('sydera_token');
-if (savedToken && !sessionStorage.getItem('sydera_token')) {
-  try { sessionStorage.setItem('sydera_token', savedToken); } catch (_) {}
-}
-function goHistory(){window.location.href='../14_assessment_history/code.html'}function openZoom(){const p=document.getElementById('scanPhoto');document.getElementById('zoomPhoto').src=p.src;document.getElementById('zoomModal').classList.add('open')}function closeZoom(){document.getElementById('zoomModal').classList.remove('open')}document.addEventListener('keydown',e=>{if(e.key==='Escape')closeZoom()});</script></body></html>
+function goHistory(){window.location.href='../14_assessment_history/code.html'}
+function openZoom(){const p=document.getElementById('scanPhoto');if(!p.src)return;document.getElementById('zoomPhoto').src=p.src;document.getElementById('zoomModal').classList.add('open')}
+function closeZoom(){document.getElementById('zoomModal').classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeZoom()});
+(async function () {
+  const A = window.SYDeraAssessment;
+  const $ = id => document.getElementById(id);
+  function showState(msg, btn, fn) {
+    $('stateMsg').textContent = msg; $('stateBox').hidden = false; $('report').hidden = true;
+    if (btn) { $('stateActions').hidden = false; $('stateBtn').textContent = btn; $('stateBtn').onclick = fn; }
+  }
+  if (!A || !A.getToken()) { location.replace('../03_login/code.html'); return; }
+  const esc = A.escapeHTML;
+  const id = A.resolveAssessmentId(location.search);
+  if (!id) { $('date').textContent = ''; showState('No assessment selected. Open one from your history.', 'Go to history', goHistory); return; }
+  const res = await A.loadAssessment(id);
+  if (!res.assessment) {
+    if (res.status === 401) { location.replace('../03_login/code.html'); return; }
+    $('date').textContent = '';
+    showState(res.error || 'Could not load this assessment.', res.status === 404 ? 'Go to history' : 'Retry', res.status === 404 ? goHistory : () => location.reload());
+    return;
+  }
+  const a = res.assessment;
+  $('date').textContent = A.formatDateTime(a.createdAt);
+  $('sevPill').textContent = '● ' + A.severityLabel(a.severity) + (a.isMock ? ' · Mock' : '');
+  $('sevEyebrow').textContent = a.isMock ? 'Simulated severity category (mock)' : 'Severity category';
+  $('sevText').textContent = a.severity ? A.severityLabel(a.severity) : 'No severity grading produced';
+
+  $('photoTag').textContent = a.bodySite;
+  if (a.imageUrl) {
+    $('scanPhoto').src = A.resolveImageUrl(a.imageUrl);
+    $('scanPhoto').onclick = openZoom; $('zoomBtn').onclick = openZoom;
+    $('scanPhoto').onerror = () => { $('photoCaption').textContent = 'The stored image could not be loaded.'; $('zoomBtn').hidden = true; };
+    $('photoCaption').textContent = 'Your uploaded photo.';
+  } else { $('zoomBtn').hidden = true; $('photoCaption').textContent = 'No image stored for this assessment.'; }
+
+  $('indicators').innerHTML = a.indicators.length ? a.indicators.map(i => {
+    const cls = i.score == null ? '' : (i.score > 70 ? ' red' : i.score > 50 ? ' amber' : '');
+    return '<div class="metric"><div class="metric-top"><span>' + esc(i.name) + '</span><b>' +
+      (i.score == null ? '' : i.score + '% · ') + esc(i.level || 'Recorded') + '</b></div>' +
+      (i.score == null ? '' : '<div class="track"><div class="fill' + cls + '" style="width:' + i.score + '%"></div></div>') + '</div>';
+  }).join('') + (a.isMock ? '<p class="note">Simulated values from the development mock service.</p>' : '')
+    : '<p class="note">No indicator scores were produced for this assessment.</p>';
+
+  const tagList = (items, extra) => items.length ? items.map(t => '<span class="tag' + extra + '">' + esc(t) + '</span>').join('') : '<span class="tag' + extra + '">None recorded</span>';
+  $('symptoms').innerHTML = tagList(a.symptoms, '');
+  $('triggers').innerHTML = tagList(a.triggers, ' trigger');
+  $('notes').textContent = a.notes || 'No notes.';
+
+  const clsText = A.predictionLabelText(a.predictionLabel);
+  if (clsText) {
+    $('classifierCard').hidden = false;
+    $('classifierText').textContent = clsText + '. Raw output ' + (a.modelRawOutput == null ? 'not available' : a.modelRawOutput.toFixed(4)) +
+      (a.modelOutputSemantics ? ' (' + a.modelOutputSemantics + ')' : '') + (a.decisionThreshold == null ? '' : ', threshold ' + a.decisionThreshold) + '. Not a diagnosis.';
+  }
+  $('observations').textContent = a.observations || 'No observations were recorded.';
+  $('guidance').innerHTML = a.guidance.map(g => '<li>' + esc(g) + '</li>').join('');
+  $('disclaimer').textContent = a.disclaimer + ' It is not a substitute for medical advice.';
+  $('stateBox').hidden = true; $('report').hidden = false;
+})();
+</script>
+</body></html>

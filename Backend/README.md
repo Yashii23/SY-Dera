@@ -250,6 +250,58 @@ There is no silent fallback to the mock service. Check the gate status at `GET /
 
 Configuration keys (see `.env.example`): `MODEL_DIR`, `MODEL_MANIFEST_PATH`, `MODEL_VALIDATION_REPORT_PATH`.
 
+### 7.5 Development-only experimental model preview
+
+> [!WARNING]
+> **Experimental result. Not clinically validated. Not a medical diagnosis.** For local developer testing only.
+
+`POST /api/v1/experimental/model-preview` runs `weighted_mobilenetv2_best.keras` on one uploaded image with the
+current **candidate** preprocessing (MobileNetV2 scaling to [-1, 1], TensorFlow bilinear resize to 224×224) and returns
+the raw sigmoid output (P(non_eczema)) and the provisional training-class indication (`raw_output < 0.6`).
+
+- Disabled by default (`404`). Enabled only with `EXPERIMENTAL_MODEL_PREVIEW_ENABLED=true`.
+- Always refused (`403`) when `APP_ENV=production` or `AI_SERVICE_TYPE=production`.
+- Requires a logged-in user. Nothing is saved: no file, no assessment record, no history entry.
+- Independent of the production gate: `POST /assessments/analyze` keeps using the configured service (mock by default).
+- No severity, confidence or indicator scores are produced.
+- Returns `503` with a safe message if TensorFlow/Keras are missing or the model file is missing or does not match the manifest SHA-256.
+- `GET /api/v1/experimental/status` reports whether it is enabled; the frontend shows the
+  "Experimental model preview" link (dashboard → `20_experimental_model_preview`) only when it is.
+
+Run it locally from the ML environment (PowerShell, in `Backend/`):
+
+```powershell
+$env:EXPERIMENTAL_MODEL_PREVIEW_ENABLED = "true"
+.\venv-ml\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+### 7.6 Experimental image-quality check (separate CNN)
+
+> [!WARNING]
+> Experimental. Trained on **synthetic** degradations of SkinDisNet images (CC BY-NC 4.0, non-commercial).
+> Real-world performance on genuinely blurry / badly lit phone photos is unknown. Not clinically validated.
+
+Upload flow when `IMAGE_QUALITY_CHECK_ENABLED=true`:
+`validate file → minimum-resolution rule → quality CNN → ACCEPTABLE: save + assessment | REJECTED: HTTP 422, nothing saved, eczema/mock model not called`.
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/v1/image-quality/status` | Whether the check is enabled (no model loading) |
+| `POST /api/v1/image-quality/check` (JWT) | Check one image; returns `status` (ACCEPTABLE/REJECTED), `issue`, `issue_label`, `guidance`, `method` (`rule`/`cnn`). Nothing is saved |
+| `POST /api/v1/assessments/analyze` | Unchanged when disabled. When enabled, REJECTED images return `422` with `detail.code = "image_quality_rejected"` and `detail.image_quality`; accepted assessments store `image_quality` |
+
+- Model: `models/image_quality_cnn.keras` (git-ignored), verified against `models/image_quality_manifest.json` (SHA-256, classes, threshold).
+- If enabled but the model/TensorFlow is unavailable: `503`, nothing saved.
+- Training pipeline and reports: `ml/image_quality/` (`screen_sources.py → build_dataset.py → train.py → evaluate.py → write_manifest.py`), reports in `ml/image_quality/reports/`.
+
+Reproduce (from `Backend/ml/image_quality`, using `..\..\venv-ml\Scripts\python.exe`): run the five scripts in that order.
+
+### 7.7 Frontend tests
+
+```powershell
+node --test "Frontend/SY-Dera/tests/*.test.js"
+```
+
 ---
 
 ## 8. Frontend Connection Guide (Without Modifying Frontend Files)

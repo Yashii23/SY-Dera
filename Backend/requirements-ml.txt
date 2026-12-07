@@ -1,12 +1,6 @@
-# ML dependencies for real model inference and preprocessing validation.
-#
-# NOT installed in the default development environment. Install only in a separate,
-# TensorFlow-compatible Python environment (e.g. Python 3.12), after `requirements.txt`:
-#
-#   pip install -r requirements.txt -r requirements-ml.txt
-#
-# The model files were saved with Keras 3.13.2. The exact TensorFlow version will be
-# pinned in Phase 2 once a version that loads both models has been verified.
+# ML dependencies for MobileNetV2 inference and preprocessing validation.
+# Verified with Python 3.12.10 and successful loading of both model files.
+
+tensorflow==2.22.0
 keras==3.13.2
-tensorflow
-numpy
+numpy==2.5.5

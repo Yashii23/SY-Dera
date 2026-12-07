@@ -11,7 +11,10 @@ from app.database import close_database_connection, connect_to_database
 from app.routes.assessments import router as assessments_router
 from app.routes.auth import router as auth_router
 from app.routes.diary import router as diary_router
+from app.routes.experimental import router as experimental_router
 from app.routes.health import router as health_router
+from app.routes.image_quality import router as image_quality_router
+from app.services.model_service.experimental_preview import production_block_reason
 from app.services.model_service.factory import get_inference_service
 from app.services.model_service.model_gate import ModelGateError
 from app.services.model_service.preprocessing import MissingDependencyError
@@ -35,6 +38,18 @@ async def lifespan(app: FastAPI):
         except (ModelGateError, MissingDependencyError) as exc:
             logger.error("Refusing to start in production AI mode: %s", exc)
             raise
+
+    if settings.EXPERIMENTAL_MODEL_PREVIEW_ENABLED:
+        if production_block_reason():
+            logger.warning(
+                "EXPERIMENTAL_MODEL_PREVIEW_ENABLED is set but ignored in production (%s).",
+                production_block_reason(),
+            )
+        else:
+            logger.warning(
+                "DEVELOPMENT ONLY: experimental model preview enabled at "
+                "POST /api/v1/experimental/model-preview (not clinically validated)."
+            )
 
     # Ensure upload directory exists
     upload_path = Path(settings.UPLOAD_DIR)
@@ -83,6 +98,12 @@ app.include_router(health_router)
 app.include_router(auth_router)
 app.include_router(assessments_router)
 app.include_router(diary_router)
+# Development-only experimental preview. Endpoint returns 404 unless explicitly enabled
+# and 403 in production; it never affects /assessments or the production gate.
+app.include_router(experimental_router)
+# Experimental image-quality check (separate CNN). Gates /assessments/analyze only when
+# IMAGE_QUALITY_CHECK_ENABLED=true.
+app.include_router(image_quality_router)
 
 
 @app.get("/", tags=["Root"])

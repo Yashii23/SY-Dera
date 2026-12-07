@@ -32,6 +32,23 @@ class Settings(BaseSettings):
     MODEL_MANIFEST_PATH: str = "models/model_manifest.json"
     MODEL_VALIDATION_REPORT_PATH: str = "validation/validation_report.json"
 
+    # DEVELOPMENT-ONLY experimental model preview (POST /api/v1/experimental/model-preview).
+    # Disabled by default. It is always refused when APP_ENV is production or
+    # AI_SERVICE_TYPE is production, and it never creates assessment records.
+    # It does NOT use or affect the production model gate.
+    EXPERIMENTAL_MODEL_PREVIEW_ENABLED: bool = True
+    EXPERIMENTAL_MODEL_PATH: str = "../Model/models/weighted_mobilenetv2_best.keras"
+
+    # EXPERIMENTAL image-quality check (separate CNN, see Backend/ml/image_quality).
+    # When enabled, uploads to /assessments/analyze and the experimental preview are
+    # quality-checked first; REJECTED images are not saved and never reach the eczema model.
+    # Requires the ML environment (venv-ml). If the model is unavailable while enabled,
+    # requests fail safely with HTTP 503 and nothing is saved.
+    IMAGE_QUALITY_CHECK_ENABLED: bool = False
+    IMAGE_QUALITY_MODEL_PATH: str = "models/image_quality_cnn.keras"
+    IMAGE_QUALITY_MANIFEST_PATH: str = "models/image_quality_manifest.json"
+    IMAGE_QUALITY_MIN_SIDE_PX: int = 224
+
     # File uploads
     UPLOAD_DIR: str = "uploads"
     MAX_IMAGE_SIZE_MB: int = 10

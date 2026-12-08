@@ -16,7 +16,7 @@
 })(typeof window !== 'undefined' ? window : globalThis, function (root) {
   'use strict';
 
-  const DEFAULT_API_BASE = 'http://127.0.0.1:8000';
+  const DEFAULT_API_BASE = 'https://sy-dera.onrender.com';
   const LATEST_KEY = 'syderaLatestAssessment';
   const LATEST_ID_KEY = 'syderaLatestAssessmentId';
   const BODY_MAP_KEY = 'sydera_body_map_v1';

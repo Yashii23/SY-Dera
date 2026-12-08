@@ -283,7 +283,7 @@ document.getElementById('forgotBtn').addEventListener('click', () => {
   notice.classList.add('show');
 });
 
-const API_BASE = window.SY_DERA_API_BASE || 'http://127.0.0.1:8000';
+const API_BASE = window.SY_DERA_API_BASE || 'https://sy-dera.onrender.com';
 const emailInput = document.getElementById('emailInput');
 const rememberMe = document.getElementById('rememberMe');
 
@@ -372,7 +372,7 @@ form.addEventListener('submit', async (event) => {
   } catch (netErr) {
     submit.disabled = false;
     submit.innerHTML = originalBtnHtml;
-    notice.textContent = 'Cannot connect to SY-Dera server. Please ensure the backend is running at http://127.0.0.1:8000.';
+    notice.textContent = 'Cannot connect to SY-Dera server. Please ensure the backend is running at https://sy-dera.onrender.com.';
     notice.classList.add('show');
   }
 });

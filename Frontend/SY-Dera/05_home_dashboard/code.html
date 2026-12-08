@@ -172,7 +172,7 @@ img { max-width:100%; }
 <script>
 const go = path => window.location.href = path;
 const account = window.SYDeraAccount;
-const API_BASE = (account ? account.getApiBase() : (window.SY_DERA_API_BASE || 'http://127.0.0.1:8000')).replace(/\/+$/, '');
+const API_BASE = (account ? account.getApiBase() : (window.SY_DERA_API_BASE || 'https://sy-dera.onrender.com')).replace(/\/+$/, '');
 const token = account ? account.getToken() : (sessionStorage.getItem('sydera_token') || localStorage.getItem('sydera_token'));
 
 const themeToggle=document.getElementById('themeToggle');

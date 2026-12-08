@@ -16,7 +16,7 @@
   };
 
   function getApiBase() {
-    return (window.SY_DERA_API_BASE || 'http://127.0.0.1:8000').replace(/\/+$/, '');
+    return (window.SY_DERA_API_BASE || 'https://sy-dera.onrender.com').replace(/\/+$/, '');
   }
 
   function cleanString(val) {

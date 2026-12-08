@@ -396,7 +396,7 @@ img { max-width:100%; }
 <div class="toast" id="toast"></div>
 
 <script>
-const API='http://127.0.0.1:8000/api/v1/diary';
+const API='https://sy-dera.onrender.com/api/v1/diary';
 const account=window.SYDeraAccount;
 const token=account?.getToken?.() || sessionStorage.getItem('sydera_token') || localStorage.getItem('sydera_token');
 if(!token) location.replace('../03_login/code.html');

@@ -1,0 +1,6 @@
+# ML dependencies for MobileNetV2 inference and preprocessing validation.
+# Verified with Python 3.12.10 and successful loading of both model files.
+
+tensorflow==2.22.0
+keras==3.13.2
+numpy==2.5.5

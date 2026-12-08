@@ -19,7 +19,8 @@ from app.schemas.assessment import (
     AssessmentSummaryItem,
     SeverityLevel,
 )
-from app.services.image_service import delete_image_file, validate_and_save_image
+from app.routes.image_quality import enforce_image_quality
+from app.services.image_service import delete_image_file, save_validated_image, validate_image_upload
 from app.services.model_service.base import BaseInferenceService
 from app.services.model_service.factory import get_inference_service
 from app.utils.dependencies import get_current_user
@@ -74,8 +75,16 @@ async def analyze_and_create_assessment(
     current_user: Dict[str, Any] = Depends(get_current_user),
     model_service: BaseInferenceService = Depends(get_inference_service),
 ):
-    # 1. Validate image and save securely
-    safe_filename, image_bytes = await validate_and_save_image(file)
+    # 1. Validate the image (nothing is written yet)
+    image_bytes = await validate_image_upload(file)
+
+    # 2. Optional experimental image-quality gate (IMAGE_QUALITY_CHECK_ENABLED).
+    #    A REJECTED image raises HTTP 422 here: it is not saved, no assessment is created,
+    #    and the inference service (mock or eczema model) is never called.
+    quality_result = await enforce_image_quality(image_bytes)
+
+    # 3. Save the accepted / unchecked image securely
+    safe_filename = save_validated_image(image_bytes, file.content_type)
 
     parsed_symptoms = _parse_list_field(symptoms)
     parsed_triggers = _parse_list_field(triggers)
@@ -117,6 +126,8 @@ async def analyze_and_create_assessment(
         "image_url": image_url,
         "ai_result": ai_result.model_dump(),
     }
+    if quality_result is not None:
+        assessment_doc["image_quality"] = quality_result.model_dump(mode="json")
 
     result = await db.assessments.insert_one(assessment_doc)
 
@@ -131,6 +142,7 @@ async def analyze_and_create_assessment(
         image_filename=safe_filename,
         image_url=image_url,
         ai_result=ai_result,
+        image_quality=quality_result,
     )
 
 
@@ -178,6 +190,7 @@ async def list_assessments(
                 triggers=doc.get("triggers", []),
                 image_url=doc.get("image_url", ""),
                 is_mock=ai_res.get("is_mock", True),
+                prediction_label=ai_res.get("prediction_label"),
             )
         )
 
@@ -227,6 +240,7 @@ async def get_assessment_by_id(
         image_filename=doc.get("image_filename", ""),
         image_url=doc.get("image_url", ""),
         ai_result=doc.get("ai_result", {}),
+        image_quality=doc.get("image_quality"),
     )
 
 

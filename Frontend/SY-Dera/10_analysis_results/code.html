@@ -4,31 +4,224 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SY-DERA | Scan Analysis Report</title>
 <style>
-:root{--bg:#f1fcf7;--ink:#17251e;--muted:#64746b;--green:#0b3322;--green2:#356758;--pale:#e5f0eb;--card:#fff;--amber:#f8e6c9;--line:#dce8e1}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",Arial,sans-serif}button{font:inherit;cursor:pointer}header{position:sticky;top:0;background:#f1fcf7f2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}.top{max-width:850px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px}.back{border:0;background:var(--pale);border-radius:50%;width:40px;height:40px;color:var(--green);font-size:22px}.logo{width:42px;height:42px;object-fit:contain}.brand{font-weight:800;color:var(--green);font-size:18px;line-height:1.2}.brand small{display:block;font-size:11px;letter-spacing:1.3px;color:var(--muted);font-weight:600;margin-top:3px}main{max-width:850px;margin:auto;padding:24px 18px 42px}.intro{margin-bottom:18px}.intro h1{font-size:27px;line-height:1.2;margin:0 0 8px;color:var(--green)}p{margin:0;color:var(--muted)}.notice{display:inline-flex;gap:8px;align-items:center;margin-top:13px;padding:8px 12px;border-radius:999px;background:#d9f0e5;color:#285845;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}.card{background:var(--card);border:1px solid #e8f0eb;border-radius:20px;box-shadow:0 6px 22px #193b2410;margin:18px 0;overflow:hidden}.scan{position:relative;min-height:190px;background:linear-gradient(135deg,#d7e8df,#eef8f2);display:flex;align-items:center;justify-content:center;padding:25px}.scan-placeholder{width:100%;max-width:470px;height:190px;border-radius:16px;background:linear-gradient(135deg,#c9d9ce,#e8eee8);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.scan-placeholder:before{content:"";width:100px;height:170px;border-radius:60px;background:#bd947d;transform:rotate(22deg);box-shadow:inset -12px 0 16px #8d685c55}.roi{position:absolute;width:43%;height:58%;border:2px solid #43836a;border-radius:18px;box-shadow:0 0 0 999px #dcece366}.scan-tag{position:absolute;top:12px;left:12px;background:#fffE;padding:6px 10px;border-radius:30px;font-size:12px;font-weight:700;color:var(--green)}.inspect{position:absolute;right:12px;bottom:12px;border:0;border-radius:30px;background:white;color:var(--green);padding:8px 12px;font-weight:700}.section{padding:20px}.section h2{font-size:19px;color:var(--green);margin:0 0 4px}.section-sub{font-size:13px;margin-bottom:16px}.indicator{padding:15px 0;border-bottom:1px solid var(--line)}.indicator:last-child{border-bottom:0;padding-bottom:0}.ind-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.ind-name{font-weight:750}.ind-desc{font-size:12px;color:var(--muted);margin-top:2px}.pill{font-size:12px;font-weight:800;padding:5px 9px;border-radius:20px;white-space:nowrap;background:var(--amber);color:#774c20}.pill.mild{background:#d9f0e5;color:#285845}.bar{height:8px;border-radius:9px;background:#e5eee8;margin-top:12px;overflow:hidden}.fill{height:100%;border-radius:9px;background:linear-gradient(90deg,#4a8b70,#ba8952)}.callout{background:#e8f5ee;padding:17px;border-radius:16px;display:flex;gap:12px;margin-top:18px}.callout strong{display:block;color:var(--green);margin-bottom:3px}.actions{margin-top:20px;display:grid;gap:10px}.primary,.secondary{width:100%;padding:15px 18px;border-radius:14px;border:0;font-weight:800}.primary{background:var(--green);color:white}.secondary{background:#e1eee7;color:var(--green)}.foot{font-size:12px;text-align:center;margin-top:14px}.modal{display:none;position:fixed;inset:0;background:#12251dcc;z-index:20;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{max-width:600px;width:100%;background:white;border-radius:20px;padding:20px}.modal-box button{float:right;border:0;border-radius:10px;padding:7px 12px;background:var(--pale)}@media(max-width:520px){main{padding:20px 13px 32px}.top{padding:10px 13px}.intro h1{font-size:24px}.ind-top{align-items:flex-start;flex-direction:column;gap:7px}.scan{padding:14px}.scan-placeholder{height:165px}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--bg:#faf8f3;--ink:#17251e;--muted:#64746b;--green:#0b3322;--green2:#356758;--pale:#e5f0eb;--card:#fff;--amber:#f8e6c9;--line:#dce8e1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",Arial,sans-serif}button{font:inherit;cursor:pointer}header{position:sticky;top:0;background:#faf8f3f2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}.top{max-width:850px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px}.back{border:0;background:var(--pale);border-radius:50%;width:40px;height:40px;color:var(--green);font-size:22px}.logo{width:42px;height:42px;object-fit:contain}.brand{font-weight:800;color:var(--green);font-size:18px;line-height:1.2}.brand small{display:block;font-size:11px;letter-spacing:1.3px;color:var(--muted);font-weight:600;margin-top:3px}main{max-width:850px;margin:auto;padding:24px 18px 42px}.intro{margin-bottom:18px}.intro h1{font-size:27px;line-height:1.2;margin:0 0 8px;color:var(--green)}p{margin:0;color:var(--muted)}.notice{display:inline-flex;gap:8px;align-items:center;margin-top:13px;padding:8px 12px;border-radius:999px;background:#d9f0e5;color:#285845;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}.card{background:var(--card);border:1px solid #e8f0eb;border-radius:20px;box-shadow:0 6px 22px #193b2410;margin:18px 0;overflow:hidden}.scan{position:relative;min-height:190px;background:linear-gradient(135deg,#d7e8df,#eef8f2);display:flex;align-items:center;justify-content:center;padding:25px}.scan-placeholder{width:100%;max-width:470px;height:190px;border-radius:16px;background:linear-gradient(135deg,#c9d9ce,#e8eee8);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.scan-placeholder:before{content:"";width:100px;height:170px;border-radius:60px;background:#bd947d;transform:rotate(22deg);box-shadow:inset -12px 0 16px #8d685c55}.roi{position:absolute;width:43%;height:58%;border:2px solid #43836a;border-radius:18px;box-shadow:0 0 0 999px #dcece366}.scan-tag{position:absolute;top:12px;left:12px;background:#fffE;padding:6px 10px;border-radius:30px;font-size:12px;font-weight:700;color:var(--green)}.inspect{position:absolute;right:12px;bottom:12px;border:0;border-radius:30px;background:white;color:var(--green);padding:8px 12px;font-weight:700}.section{padding:20px}.section h2{font-size:19px;color:var(--green);margin:0 0 4px}.section-sub{font-size:13px;margin-bottom:16px}.indicator{padding:15px 0;border-bottom:1px solid var(--line)}.indicator:last-child{border-bottom:0;padding-bottom:0}.ind-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.ind-name{font-weight:750}.ind-desc{font-size:12px;color:var(--muted);margin-top:2px}.pill{font-size:12px;font-weight:800;padding:5px 9px;border-radius:20px;white-space:nowrap;background:var(--amber);color:#774c20}.pill.mild{background:#d9f0e5;color:#285845}.bar{height:8px;border-radius:9px;background:#e5eee8;margin-top:12px;overflow:hidden}.fill{height:100%;border-radius:9px;background:linear-gradient(90deg,#4a8b70,#ba8952)}.callout{background:#e8f5ee;padding:17px;border-radius:16px;display:flex;gap:12px;margin-top:18px}.callout strong{display:block;color:var(--green);margin-bottom:3px}.actions{margin-top:20px;display:grid;gap:10px}.primary,.secondary{width:100%;padding:15px 18px;border-radius:14px;border:0;font-weight:800}.primary{background:var(--green);color:white}.secondary{background:#e1eee7;color:var(--green)}.foot{font-size:12px;text-align:center;margin-top:14px}.modal{display:none;position:fixed;inset:0;background:#12251dcc;z-index:20;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{max-width:600px;width:100%;background:white;border-radius:20px;padding:20px}.modal-box button{float:right;border:0;border-radius:10px;padding:7px 12px;background:var(--pale)}.scan-photo{display:block;max-width:100%;max-height:320px;border-radius:16px;object-fit:contain;background:#fff}.mock-banner{background:#fff4e2;border:1px solid #f1d6a8;color:#6d4a17;border-radius:16px;padding:14px 16px;margin:16px 0;font-size:13px}.mock-banner strong{display:block;color:#5a3a0c;margin-bottom:2px}.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin-top:10px}.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:700;color:var(--green)}.empty-note{font-size:13px;color:var(--muted);background:#f4f9f6;border-radius:12px;padding:12px}.guide-list{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}.guide-list li{margin:4px 0}.state{text-align:center;padding:30px 10px}[hidden]{display:none!important}@media(max-width:520px){main{padding:20px 13px 32px}.top{padding:10px 13px}.intro h1{font-size:24px}.ind-top{align-items:flex-start;flex-direction:column;gap:7px}.scan{padding:14px}.scan-placeholder{height:165px}}
+/* SY-DERA design system (CSS only) */
+button,input,select,textarea{font-family:inherit}:where(a,button,select,input,textarea,[tabindex]):focus-visible{outline:3px solid #8fb59f;outline-offset:2px}h1,h2,h3{text-wrap:balance}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}body{font-family:'DM Sans',Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}h1,h2,h3{font-family:Manrope,'DM Sans',Arial,sans-serif}
+:root{--sd-forest:#1d4535;--sd-forest-2:#2a5a45;--sd-sage:#6f957f;--sd-mint:#e3efe6;--sd-mint-2:#eef5ef;--sd-ivory:#faf8f3;--sd-ink:#26302b;--sd-ink-2:#627068;--sd-line:#e6e2d8;--sd-ring:0 0 0 4px rgba(111,149,127,.22);--sd-shadow-1:0 1px 2px rgba(38,48,43,.04),0 8px 24px rgba(38,48,43,.06);--sd-shadow-2:0 2px 6px rgba(38,48,43,.06),0 16px 34px rgba(38,48,43,.10);--sd-ease:cubic-bezier(.2,.7,.2,1)}::selection{background:#d6e8dc;color:#1d4535}:where(h1){letter-spacing:-.02em;line-height:1.16}:where(h2,h3){letter-spacing:-.01em;line-height:1.3}:where(p){line-height:1.6}:where(button,[role=button],a,input,select,textarea){transition:background-color .2s var(--sd-ease),color .2s var(--sd-ease),border-color .2s var(--sd-ease),box-shadow .25s var(--sd-ease),transform .2s var(--sd-ease),opacity .2s var(--sd-ease),filter .2s var(--sd-ease)}:where(button:not(:disabled):active,[role=button]:active){transform:translateY(1px) scale(.985)}:where(button:disabled,button[aria-disabled=true]){cursor:not-allowed;opacity:.55;box-shadow:none;filter:grayscale(.3)}:where(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]),select,textarea):focus-visible{outline:none;border-color:var(--sd-sage);box-shadow:var(--sd-ring)}:is(input,select,textarea):disabled{background-color:#f3f0e8;color:#8a948e;cursor:not-allowed}:is(input,select,textarea)[aria-invalid=true]{border-color:#b5533f;box-shadow:0 0 0 3px rgba(181,83,63,.12)}
+:root{--ink:#26302b;--muted:#627068;--green:#1d4535;--green2:#45705d;--pale:#f2f5ef;--line:#e6e2d8}
+.card{box-shadow:0 0 0 1px rgba(38,48,43,.05),var(--sd-shadow-1)}@media (hover:hover){.primary:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(29,69,53,.20)}.secondary:not(:disabled):hover,.inspect:not(:disabled):hover{filter:brightness(.97)}.back:not(:disabled):hover{filter:brightness(.95)}}.primary:not(:disabled):active{transform:translateY(0) scale(.99);box-shadow:none}
+/* SY-DERA interactions (CSS only) */
+@keyframes sd-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes sd-pop{0%{transform:scale(.55);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}@keyframes sd-sheen{from{transform:translateX(-160%) skewX(-20deg)}to{transform:translateX(360%) skewX(-20deg)}}@keyframes sd-breathe{0%,100%{opacity:.55}50%{opacity:1}}@keyframes sd-glow{0%,100%{box-shadow:0 0 0 0 rgba(111,149,127,.38)}60%{box-shadow:0 0 0 8px rgba(111,149,127,0)}}@keyframes sd-region{0%{transform:scale(.94)}100%{transform:scale(1)}}main > *{animation:sd-rise .6s cubic-bezier(.2,.7,.2,1) backwards}main > *:nth-child(2){animation-delay:0.06s}main > *:nth-child(3){animation-delay:0.12s}main > *:nth-child(4){animation-delay:0.18s}main > *:nth-child(5){animation-delay:0.24s}main > *:nth-child(6){animation-delay:0.30s}main > *:nth-child(7){animation-delay:0.36s}main > *:nth-child(8){animation-delay:0.42s}main > *:nth-child(9){animation-delay:0.48s}.primary{position:relative;overflow:hidden;isolation:isolate}.primary::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;z-index:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.24),transparent);transform:translateX(-160%) skewX(-20deg)}@media (hover:hover){.primary:not(:disabled):hover::after{animation:sd-sheen .85s cubic-bezier(.2,.7,.2,1)}}
+@media (prefers-reduced-motion:reduce){.corner,.step.active{animation:none!important}}
+/* SY-DERA layout & consistency (CSS only) */
+[aria-busy=true]{cursor:progress;opacity:.75}button:disabled{box-shadow:none!important;transform:none!important}@media (hover:hover){button:disabled:hover{filter:none!important}}@media (max-width:600px){html main{padding-left:20px;padding-right:20px}}body{font-size:16px}.primary,.secondary{height:auto;min-height:52px;border-radius:14px;font-weight:700;letter-spacing:.005em}.primary:disabled,.secondary:disabled{cursor:not-allowed}.card{border-radius:20px}@media (max-width:600px){.card{padding:18px}}main h1{font-size:clamp(26px,7vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:800}main h1 + p{margin-top:8px}
+
+
+/* ===== SY-DERA VISIBLE REDESIGN V2: CSS ONLY ===== */
+:root {
+  --ink:#183b2d !important;
+  --green:#1d6547 !important;
+  --mint:#e3f1e8 !important;
+  --pale:#f3f7f1 !important;
+  --muted:#66796d !important;
+  --line:#d9e5dc !important;
+  --shadow:0 14px 38px rgba(24,75,53,.10) !important;
+}
+body { background:#f4f6ef !important; color:#20382c !important; }
+main, .main, .wrap, .shell, .form-side { background:transparent; }
+h1,h2,h3 { color:#183b2d; letter-spacing:-.035em; }
+p { line-height:1.7; }
+button, .btn, .primary, .primary-btn, .action, .analyze, .save {
+  border-radius:14px !important;
+  font-weight:700 !important;
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease !important;
+}
+button:not(:disabled):hover, .btn:hover, .primary:hover, .primary-btn:hover,
+.action:hover, .analyze:hover, .save:hover {
+  transform:translateY(-2px);
+  box-shadow:0 12px 24px rgba(29,101,71,.20) !important;
+}
+button:active, .btn:active { transform:scale(.985); }
+input:not([type=checkbox]):not([type=radio]), select, textarea, .field, .input-wrap {
+  border-radius:14px !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline:0 !important; border-color:#6f9b7e !important;
+  box-shadow:0 0 0 4px rgba(111,155,126,.18) !important;
+}
+.card, .panel, .stat, .insight-card, .section, .step, .item, .accordion,
+.quality-row, .notice, .summary, .progresscard, .tip, .advisory {
+  border-radius:20px !important;
+  border-color:#dce8df !important;
+  box-shadow:0 8px 26px rgba(29,67,47,.065) !important;
+}
+.card, .panel, .stat, .insight-card, .section, .item, .accordion {
+  background:#fff !important;
+}
+.card:hover, .panel:hover, .stat:hover, .item:hover, .accordion:hover {
+  box-shadow:0 16px 34px rgba(29,67,47,.12) !important;
+  transform:translateY(-2px);
+}
+.topbar, .top, .top-inner, .topin, header {
+  border-color:#dce8df !important;
+}
+nav a, .nav a, .mobile-nav a, .tab, .filter, .chip {
+  transition:all .2s ease !important;
+}
+nav a:hover, .nav a:hover, .mobile-nav a:hover, .tab:hover, .filter:hover, .chip:hover {
+  color:#1d6547 !important;
+  background:#e5f1e8 !important;
+}
+.active, .selected, .chip.active, .tab.active, .filter.active {
+  background:#dceee2 !important;
+  color:#18583d !important;
+  border-color:#b9d4c1 !important;
+}
+.primary, .primary-btn, .analyze, .save, .btn.primary {
+  background:linear-gradient(135deg,#174d36,#287a53) !important;
+  color:#fff !important;
+  border:0 !important;
+  box-shadow:0 8px 20px rgba(29,101,71,.18) !important;
+}
+.secondary, .btn.secondary, .back {
+  background:#edf4ee !important;
+  color:#245b40 !important;
+  border:1px solid #d5e5d9 !important;
+}
+.tag, .pill, .badge, .step, .chip {
+  border-radius:999px !important;
+}
+img { max-width:100%; }
+:focus-visible { outline:3px solid rgba(62,130,88,.55) !important; outline-offset:3px; }
+@media(max-width:720px) {
+  body { font-size:15px; }
+  .wrap, .main, main { padding-left:18px !important; padding-right:18px !important; }
+  .card, .panel, .section { border-radius:18px !important; }
+  button, .btn, .primary, .primary-btn { min-height:46px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+/* ===== END SY-DERA VISIBLE REDESIGN V2 ===== */
+
 </style></head>
 <body>
 <header><div class="top"><button class="back" aria-label="Go back" onclick="history.back()">‹</button><img class="logo" src="../assets/sy-dera-logo.png" alt="SY-DERA logo"><div class="brand">SY-DERA<small>SCAN ANALYSIS REPORT</small></div></div></header>
 <main>
-<section class="intro"><h1>Your Skin Scan Report</h1><p>AI-assisted observations from your skin scan.</p><div class="notice">ⓘ Informational screening · Not a medical diagnosis</div></section>
+<section class="intro"><h1>Your Skin Scan Report</h1><p id="introSub">Loading your saved assessment…</p><div class="notice">ⓘ Informational screening · Not a medical diagnosis</div></section>
+<section class="card state" id="stateBox"><p id="stateMsg">Loading…</p><div class="actions" id="stateActions" hidden><button class="primary" id="stateBtn">Retry</button></div></section>
+<div id="report" hidden>
+<div class="mock-banner" id="mockBanner" hidden><strong>Mock AI result (development)</strong>These values come from the development mock service. They are simulated, not generated from your image, and are not a clinical score.</div>
 <section class="card">
-<div class="scan"><div class="scan-placeholder" role="img" aria-label="Illustrative scan area"><div class="roi"></div></div><span class="scan-tag">Illustrative scan preview</span><button class="inspect" onclick="openInspect()">⌕ Inspect area</button></div>
-<div class="section"><h2>Eczema-related indicators</h2><p class="section-sub">Example indicators shown for interface demonstration</p>
-<div class="indicator"><div class="ind-top"><div><div class="ind-name">Redness</div><div class="ind-desc">Visible redness in the selected area</div></div><span class="pill">Moderate · 68%</span></div><div class="bar"><div class="fill" style="width:68%"></div></div></div>
-<div class="indicator"><div class="ind-top"><div><div class="ind-name">Dryness &amp; scaling</div><div class="ind-desc">Possible dry or flaky skin texture</div></div><span class="pill">High · 74%</span></div><div class="bar"><div class="fill" style="width:74%"></div></div></div>
-<div class="indicator"><div class="ind-top"><div><div class="ind-name">Inflammation appearance</div><div class="ind-desc">Visual signs that may be associated with irritation</div></div><span class="pill mild">Mild to moderate · 52%</span></div><div class="bar"><div class="fill" style="width:52%"></div></div></div>
-<div class="indicator"><div class="ind-top"><div><div class="ind-name">Irritation indicators</div><div class="ind-desc">Visual patterns that may accompany itchy skin</div></div><span class="pill">Moderate · 61%</span></div><div class="bar"><div class="fill" style="width:61%"></div></div></div>
-<div class="indicator"><div class="ind-top"><div><div class="ind-name">Texture changes</div><div class="ind-desc">Roughness or uneven skin texture</div></div><span class="pill mild">Example detected</span></div><div class="bar"><div class="fill" style="width:75%"></div></div></div>
-</div></section>
-<div class="callout"><div style="font-size:24px">✚</div><div><strong>Ready for the next step</strong><p>Review the example indicators, then continue to the severity assessment. These demo values are not generated from your image and are not a clinical score.</p></div></div>
-<div class="actions"><button class="primary" onclick="location.href='../11_severity_result_dark_mode/code.html'">Continue to Severity Assessment →</button><button class="secondary" onclick="location.href='../12_general_guidance/code.html'">View general guidance</button><button class="secondary" onclick="location.href='../05_home_dashboard/code.html'">Back to Home</button></div>
+<div class="scan"><img class="scan-photo" id="scanImg" alt="Your uploaded skin photo" hidden><div class="scan-placeholder" id="scanPlaceholder" role="img" aria-label="No image available"></div><span class="scan-tag" id="scanTag">Uploaded image</span><button class="inspect" id="inspectBtn" type="button">⌕ Inspect image</button></div>
+<div class="section"><h2>Eczema-related indicators</h2><p class="section-sub" id="indSub"></p><div id="indicators"></div></div>
+</section>
+<section class="card" id="classifierCard" hidden><div class="section"><h2>Image classifier output</h2><p class="section-sub">Raw output of the configured image model and its decision rule. This is not a diagnosis.</p><dl class="kv"><dt>Result</dt><dd id="clsLabel"></dd><dt>Raw model output</dt><dd id="clsRaw"></dd><dt>Decision threshold</dt><dd id="clsThreshold"></dd></dl></div></section>
+<section class="card"><div class="section"><h2>Observations</h2><p id="observations"></p><ul class="guide-list" id="guidance" hidden></ul><p class="foot" id="disclaimer" style="text-align:left;margin-top:14px"></p></div></section>
+<div class="callout"><div style="font-size:24px">✚</div><div><strong>Next steps</strong><p>Review the summary, then continue to the severity view or general guidance. SY-DERA results do not replace advice from a qualified healthcare professional.</p></div></div>
+<div class="actions"><button class="primary" id="toSeverity">Continue to Severity Summary →</button><button class="secondary" id="toGuidance">View general guidance</button><button class="secondary" id="toHistory">View assessment history</button><button class="secondary" id="toHome">Back to Home</button></div>
+</div>
 <p class="foot">SY-DERA is a support tool and does not replace advice from a qualified healthcare professional.</p>
 </main>
-<div class="modal" id="inspectModal" role="dialog" aria-modal="true" aria-label="Scan preview details"><div class="modal-box"><button onclick="closeInspect()">Close ✕</button><h2 style="color:#0b3322">Scan preview</h2><p style="margin-top:8px">This is an illustrative placeholder, not an uploaded skin image. Connect the actual image and analysis model to display image-specific findings.</p></div></div>
+<div class="modal" id="inspectModal" role="dialog" aria-modal="true" aria-label="Uploaded image"><div class="modal-box"><button type="button" id="closeInspect">Close ✕</button><h2 style="color:#0b3322">Uploaded image</h2><img id="inspectImg" alt="Your uploaded skin photo, enlarged" style="width:100%;max-height:70vh;object-fit:contain;margin-top:10px;border-radius:12px"></div></div>
+<script src="../assets/sy-dera-account.js"></script>
+<script src="../assets/sy-dera-assessment.js"></script>
 <script>
-const savedToken = sessionStorage.getItem('sydera_token') || localStorage.getItem('sydera_token');
-if (savedToken && !sessionStorage.getItem('sydera_token')) {
-  try { sessionStorage.setItem('sydera_token', savedToken); } catch (_) {}
-}
-function openInspect(){document.getElementById('inspectModal').classList.add('open')}function closeInspect(){document.getElementById('inspectModal').classList.remove('open')}document.getElementById('inspectModal').addEventListener('click',e=>{if(e.target.id==='inspectModal')closeInspect()});</script>
+(async function () {
+  const A = window.SYDeraAssessment;
+  const $ = id => document.getElementById(id);
+  $('toHome').onclick = () => { location.href = '../05_home_dashboard/code.html'; };
+
+  function showState(message, buttonText, onClick) {
+    $('stateMsg').textContent = message;
+    $('stateBox').hidden = false;
+    $('report').hidden = true;
+    if (buttonText) { $('stateActions').hidden = false; $('stateBtn').textContent = buttonText; $('stateBtn').onclick = onClick; }
+  }
+
+  if (!A || !A.getToken()) { location.replace('../03_login/code.html'); return; }
+  const esc = A.escapeHTML;
+  const id = A.resolveAssessmentId(location.search);
+  if (!id) {
+    showState('No assessment selected. Start a skin check to create one.', 'Start a skin check →', () => { location.href = '../06_skin_analysis_capture/code.html'; });
+    return;
+  }
+
+  const res = await A.loadAssessment(id);
+  if (!res.assessment) {
+    if (res.status === 401) { location.replace('../03_login/code.html'); return; }
+    showState(res.error || 'Could not load this assessment.', 'Retry', () => location.reload());
+    return;
+  }
+  const a = res.assessment;
+
+  $('introSub').textContent = a.bodySite + ' · ' + A.formatDateTime(a.createdAt) + (res.fromCache ? ' (offline copy)' : '');
+  $('mockBanner').hidden = !a.isMock;
+
+  // Uploaded image
+  if (a.imageUrl) {
+    const src = A.resolveImageUrl(a.imageUrl);
+    $('scanImg').src = src;
+    $('inspectImg').src = src;
+    $('scanImg').hidden = false;
+    $('scanPlaceholder').hidden = true;
+    $('scanTag').textContent = a.bodySite;
+    $('scanImg').onerror = () => {
+      $('scanImg').hidden = true; $('scanPlaceholder').hidden = false;
+      $('scanTag').textContent = 'Image unavailable'; $('inspectBtn').hidden = true;
+    };
+  } else {
+    $('inspectBtn').hidden = true;
+    $('scanTag').textContent = 'No image stored';
+  }
+  $('inspectBtn').onclick = () => $('inspectModal').classList.add('open');
+  $('closeInspect').onclick = () => $('inspectModal').classList.remove('open');
+  $('inspectModal').addEventListener('click', e => { if (e.target.id === 'inspectModal') $('inspectModal').classList.remove('open'); });
+
+  // Indicators: only what the service actually returned
+  if (a.indicators.length) {
+    $('indSub').textContent = a.isMock
+      ? 'Simulated indicator values from the development mock service'
+      : 'Indicators returned by the analysis service';
+    $('indicators').innerHTML = a.indicators.map(i => {
+      const pct = i.score == null ? '' : ' · ' + i.score + '%';
+      const mild = /mild/i.test(i.level) ? ' mild' : '';
+      return '<div class="indicator"><div class="ind-top"><div><div class="ind-name">' + esc(i.name) +
+        '</div><div class="ind-desc">' + esc(i.description) + '</div></div>' +
+        '<span class="pill' + mild + '">' + esc(i.level || 'Recorded') + pct + '</span></div>' +
+        (i.score == null ? '' : '<div class="bar"><div class="fill" style="width:' + i.score + '%"></div></div>') + '</div>';
+    }).join('');
+  } else {
+    $('indSub').textContent = '';
+    $('indicators').innerHTML = '<p class="empty-note">No indicator scores were produced for this assessment.</p>';
+  }
+
+  // Classifier output: only present when a real image model produced this assessment
+  const clsText = A.predictionLabelText(a.predictionLabel);
+  if (clsText) {
+    $('classifierCard').hidden = false;
+    $('clsLabel').textContent = clsText;
+    $('clsRaw').textContent = a.modelRawOutput == null
+      ? 'Not available'
+      : a.modelRawOutput.toFixed(4) + (a.modelOutputSemantics ? ' (' + a.modelOutputSemantics + ')' : '');
+    $('clsThreshold').textContent = a.decisionThreshold == null ? 'Not available' : String(a.decisionThreshold);
+  }
+
+  $('observations').textContent = a.observations || 'No observations were recorded.';
+  if (a.guidance.length) {
+    $('guidance').hidden = false;
+    $('guidance').innerHTML = a.guidance.map(g => '<li>' + esc(g) + '</li>').join('');
+  }
+  $('disclaimer').textContent = a.disclaimer;
+
+  $('toSeverity').onclick = () => { location.href = A.pageUrl('11_severity_result_dark_mode', a.id); };
+  $('toGuidance').onclick = () => { location.href = A.pageUrl('12_general_guidance', a.id); };
+  $('toHistory').onclick = () => { location.href = '../14_assessment_history/code.html'; };
+
+  $('stateBox').hidden = true;
+  $('report').hidden = false;
+})();
+</script>
 </body></html>

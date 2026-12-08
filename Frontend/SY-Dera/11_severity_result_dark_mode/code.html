@@ -1,8 +1,168 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SY-DERA | Severity Report</title><style>
-:root{color-scheme:dark;--bg:#0a1610;--card:#121e18;--card2:#182620;--border:#263e32;--text:#f0f7f4;--muted:#bdcac0;--green:#52b788;--orange:#f4a261}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Manrope,Arial,sans-serif}button{font:inherit;cursor:pointer}.top{position:sticky;top:0;z-index:3;background:#0a1610ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px max(18px,calc((100% - 760px)/2));display:flex;align-items:center;gap:12px}.top img{width:38px;height:38px;object-fit:contain;border-radius:8px}.back{border:0;border-radius:50%;background:var(--card2);color:var(--text);width:38px;height:38px;font-size:22px}.top h1{font-size:18px;margin:0;flex:1}.wrap{max-width:760px;margin:auto;padding:22px 18px 40px}.eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--green);font-weight:800}.muted{color:var(--muted)}.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;margin:18px 0}.hero{background:radial-gradient(circle at 100% 0,#214f4133,transparent 45%),var(--card)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{font-size:11px;font-weight:800;border:1px solid var(--border);background:var(--card2);border-radius:30px;padding:5px 10px}.level{font-size:34px;font-weight:800;color:var(--orange);margin:8px 0 0}.notice{background:var(--card2);border:1px solid var(--border);padding:14px;border-radius:13px;margin:16px 0}.thumb{display:flex;align-items:center;gap:12px;background:#16221c;border:1px solid var(--border);border-radius:13px;padding:10px}.thumb img{width:54px;height:54px;object-fit:cover;border-radius:8px}.thumb div{flex:1}.scale{height:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;background:#05110b;padding:3px;border-radius:20px;margin-top:40px}.scale span{border-radius:20px}.scale span:nth-child(1){background:#356758}.scale span:nth-child(2){background:var(--orange);box-shadow:0 0 12px #e2935366}.scale span:nth-child(3){background:#93000a}.legend{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:10px;font-size:13px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.metric{background:var(--card2);border:1px solid var(--border);border-radius:13px;padding:12px}.metric small{display:block;color:var(--muted)}.note{display:flex;gap:12px;background:#14231c;border:1px solid var(--border);border-radius:18px;padding:16px;margin:18px 0}.trend{display:flex;align-items:center;gap:12px}.trend button{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:50%;width:38px;height:38px}.primary{display:block;width:100%;border:0;border-radius:13px;padding:15px;background:var(--green);color:#003823;font-weight:800;margin-top:18px}.fine{text-align:center;font-size:11px;color:#88948b;margin-top:12px}.tag{color:var(--green);font-weight:700}@media(max-width:440px){.card{padding:16px}.level{font-size:30px}.top h1{font-size:16px}.metrics{grid-template-columns:1fr 1fr}}
-</style></head><body><header class="top"><button class="back" onclick="history.back()" aria-label="Go back">‹</button><img src="../assets/sy-dera-logo.jpg" alt="SY-DERA logo"><h1>Scan Analysis Report</h1><button class="back" onclick="location.href='../17_profile/code.html'" aria-label="Profile">☻</button></header><main class="wrap"><div class="eyebrow">✦ SY-DERA NEURAL SCAN REPORT</div><p class="muted">Summary of eczema-related indicators. This demo report contains illustrative values only.</p><section class="card hero"><div class="row"><span class="pill">OVERALL SEVERITY</span><span class="muted" style="font-size:12px">● Demo result</span></div><h2 class="level">MODERATE</h2><div class="muted">✦ Redness and localized dryness indicators</div><div class="notice">This sample summary demonstrates how scan observations may be displayed. It is not generated from your image and cannot confirm eczema or its severity.</div><div class="thumb"><img src="../assets/sy-dera-logo.jpg" alt="SY-DERA"><div><strong>Uploaded skin image</strong><br><small class="muted">Image details appear here when connected</small></div><span class="tag">DEMO</span></div></section><section class="card"><div class="row"><h3 style="margin:0">Severity Spectrum</h3><span class="muted" style="font-size:11px">Illustrative scale</span></div><div class="scale"><span></span><span></span><span></span></div><div class="legend"><div>Mild<br><span class="muted">Low</span></div><div style="color:var(--orange);font-weight:800">Moderate<br><span>Demo selection</span></div><div>Severe<br><span class="muted">High</span></div></div><div class="metrics"><div class="metric">💧 <small>Dryness indicator</small><strong>Example only</strong></div><div class="metric">♨ <small>Irritation indicator</small><strong>Example only</strong></div></div></section><section class="note"><div style="font-size:24px">ⓘ</div><div><strong class="tag">Clinical screening note</strong><div class="muted">This tool is intended for screening and tracking support, not diagnosis. Consult a qualified healthcare professional for medical concerns.</div></div></section><section class="card trend"><div style="font-size:24px;color:var(--green)">↗</div><div style="flex:1"><strong>Progress &amp; history</strong><div class="muted" style="font-size:13px">Review saved assessments in the demo history page.</div></div><button onclick="go('history')" aria-label="View history">→</button></section><button class="primary" onclick="go('guidance')">View General Guidance&nbsp; →</button><p class="fine">Demo interface • No real AI analysis or encrypted medical journal is connected.</p></main><script>
-const savedToken = sessionStorage.getItem('sydera_token') || localStorage.getItem('sydera_token');
-if (savedToken && !sessionStorage.getItem('sydera_token')) {
-  try { sessionStorage.setItem('sydera_token', savedToken); } catch (_) {}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#0a1610;--card:#121e18;--card2:#182620;--border:#263e32;--text:#f0f7f4;--muted:#bdcac0;--green:#52b788;--orange:#f4a261}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Manrope,Arial,sans-serif}button{font:inherit;cursor:pointer}.top{position:sticky;top:0;z-index:3;background:#0a1610ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px max(18px,calc((100% - 760px)/2));display:flex;align-items:center;gap:12px}.top img{width:38px;height:38px;object-fit:contain;border-radius:8px}.back{border:0;border-radius:50%;background:var(--card2);color:var(--text);width:38px;height:38px;font-size:22px}.top h1{font-size:18px;margin:0;flex:1}.wrap{max-width:760px;margin:auto;padding:22px 18px 40px}.eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--green);font-weight:800}.muted{color:var(--muted)}.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;margin:18px 0}.hero{background:radial-gradient(circle at 100% 0,#214f4133,transparent 45%),var(--card)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{font-size:11px;font-weight:800;border:1px solid var(--border);background:var(--card2);border-radius:30px;padding:5px 10px}.level{font-size:34px;font-weight:800;color:var(--orange);margin:8px 0 0}.notice{background:var(--card2);border:1px solid var(--border);padding:14px;border-radius:13px;margin:16px 0}.thumb{display:flex;align-items:center;gap:12px;background:#16221c;border:1px solid var(--border);border-radius:13px;padding:10px}.thumb img{width:54px;height:54px;object-fit:cover;border-radius:8px}.thumb div{flex:1}.scale{height:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;background:#05110b;padding:3px;border-radius:20px;margin-top:40px}.scale span{border-radius:20px}.scale span:nth-child(1){background:#356758}.scale span:nth-child(2){background:var(--orange);box-shadow:0 0 12px #e2935366}.scale span:nth-child(3){background:#93000a}.legend{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:10px;font-size:13px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.metric{background:var(--card2);border:1px solid var(--border);border-radius:13px;padding:12px}.metric small{display:block;color:var(--muted)}.note{display:flex;gap:12px;background:#14231c;border:1px solid var(--border);border-radius:18px;padding:16px;margin:18px 0}.trend{display:flex;align-items:center;gap:12px}.trend button{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:50%;width:38px;height:38px}.primary{display:block;width:100%;border:0;border-radius:13px;padding:15px;background:var(--green);color:#003823;font-weight:800;margin-top:18px}.fine{text-align:center;font-size:11px;color:#88948b;margin-top:12px}.tag{color:var(--green);font-weight:700}.scale span{opacity:.3}.scale span.on{opacity:1;box-shadow:0 0 12px #e2935366}.legend .on{color:var(--orange);font-weight:800}[hidden]{display:none!important}@media(max-width:440px){.card{padding:16px}.level{font-size:30px}.top h1{font-size:16px}.metrics{grid-template-columns:1fr 1fr}}
+/* SY-DERA design system (CSS only) */
+button,input,select,textarea{font-family:inherit}:where(a,button,select,input,textarea,[tabindex]):focus-visible{outline:3px solid #8fb59f;outline-offset:2px}h1,h2,h3{text-wrap:balance}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}h1,h2,h3{font-family:Manrope,'DM Sans',Arial,sans-serif}
+:root{--sd-forest:#1d4535;--sd-forest-2:#2a5a45;--sd-sage:#6f957f;--sd-mint:#e3efe6;--sd-mint-2:#eef5ef;--sd-ivory:#faf8f3;--sd-ink:#26302b;--sd-ink-2:#627068;--sd-line:#e6e2d8;--sd-ring:0 0 0 4px rgba(111,149,127,.22);--sd-shadow-1:0 1px 2px rgba(38,48,43,.04),0 8px 24px rgba(38,48,43,.06);--sd-shadow-2:0 2px 6px rgba(38,48,43,.06),0 16px 34px rgba(38,48,43,.10);--sd-ease:cubic-bezier(.2,.7,.2,1)}::selection{background:#d6e8dc;color:#1d4535}:where(h1){letter-spacing:-.02em;line-height:1.16}:where(h2,h3){letter-spacing:-.01em;line-height:1.3}:where(p){line-height:1.6}:where(button,[role=button],a,input,select,textarea){transition:background-color .2s var(--sd-ease),color .2s var(--sd-ease),border-color .2s var(--sd-ease),box-shadow .25s var(--sd-ease),transform .2s var(--sd-ease),opacity .2s var(--sd-ease),filter .2s var(--sd-ease)}:where(button:not(:disabled):active,[role=button]:active){transform:translateY(1px) scale(.985)}:where(button:disabled,button[aria-disabled=true]){cursor:not-allowed;opacity:.55;box-shadow:none;filter:grayscale(.3)}:where(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]),select,textarea):focus-visible{outline:none;border-color:var(--sd-sage);box-shadow:var(--sd-ring)}:is(input,select,textarea):disabled{background-color:#f3f0e8;color:#8a948e;cursor:not-allowed}:is(input,select,textarea)[aria-invalid=true]{border-color:#b5533f;box-shadow:0 0 0 3px rgba(181,83,63,.12)}
+@media (hover:hover){.primary:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(0,0,0,.35)}.back:not(:disabled):hover{filter:brightness(.95)}}.primary:not(:disabled):active{transform:translateY(0) scale(.99);box-shadow:none}
+/* SY-DERA interactions (CSS only) */
+@keyframes sd-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes sd-pop{0%{transform:scale(.55);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}@keyframes sd-sheen{from{transform:translateX(-160%) skewX(-20deg)}to{transform:translateX(360%) skewX(-20deg)}}@keyframes sd-breathe{0%,100%{opacity:.55}50%{opacity:1}}@keyframes sd-glow{0%,100%{box-shadow:0 0 0 0 rgba(111,149,127,.38)}60%{box-shadow:0 0 0 8px rgba(111,149,127,0)}}@keyframes sd-region{0%{transform:scale(.94)}100%{transform:scale(1)}}main > *{animation:sd-rise .6s cubic-bezier(.2,.7,.2,1) backwards}main > *:nth-child(2){animation-delay:0.06s}main > *:nth-child(3){animation-delay:0.12s}main > *:nth-child(4){animation-delay:0.18s}main > *:nth-child(5){animation-delay:0.24s}main > *:nth-child(6){animation-delay:0.30s}main > *:nth-child(7){animation-delay:0.36s}main > *:nth-child(8){animation-delay:0.42s}main > *:nth-child(9){animation-delay:0.48s}.primary{position:relative;overflow:hidden;isolation:isolate}.primary::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;z-index:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);transform:translateX(-160%) skewX(-20deg)}@media (hover:hover){.primary:not(:disabled):hover::after{animation:sd-sheen .85s cubic-bezier(.2,.7,.2,1)}}
+@media (prefers-reduced-motion:reduce){.corner,.step.active{animation:none!important}}
+/* SY-DERA layout & consistency (CSS only) */
+[aria-busy=true]{cursor:progress;opacity:.75}button:disabled{box-shadow:none!important;transform:none!important}@media (hover:hover){button:disabled:hover{filter:none!important}}@media (max-width:600px){main.wrap{padding-left:20px;padding-right:20px}}body{font-size:16px}.primary{height:auto;min-height:52px;border-radius:14px;font-weight:700;letter-spacing:.005em}.primary:disabled{cursor:not-allowed}.card{border-radius:20px}.back{width:44px;height:44px}
+
+
+/* ===== SY-DERA VISIBLE REDESIGN V2: CSS ONLY ===== */
+:root {
+  --ink:#183b2d !important;
+  --green:#1d6547 !important;
+  --mint:#e3f1e8 !important;
+  --pale:#f3f7f1 !important;
+  --muted:#66796d !important;
+  --line:#d9e5dc !important;
+  --shadow:0 14px 38px rgba(24,75,53,.10) !important;
 }
-function go(p){const paths={guidance:'12_general_guidance',history:'14_assessment_history',home:'05_home_dashboard'};location.href='../'+paths[p]+'/code.html'}</script></body></html>
+body { background:#f4f6ef !important; color:#20382c !important; }
+main, .main, .wrap, .shell, .form-side { background:transparent; }
+h1,h2,h3 { color:#183b2d; letter-spacing:-.035em; }
+p { line-height:1.7; }
+button, .btn, .primary, .primary-btn, .action, .analyze, .save {
+  border-radius:14px !important;
+  font-weight:700 !important;
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease !important;
+}
+button:not(:disabled):hover, .btn:hover, .primary:hover, .primary-btn:hover,
+.action:hover, .analyze:hover, .save:hover {
+  transform:translateY(-2px);
+  box-shadow:0 12px 24px rgba(29,101,71,.20) !important;
+}
+button:active, .btn:active { transform:scale(.985); }
+input:not([type=checkbox]):not([type=radio]), select, textarea, .field, .input-wrap {
+  border-radius:14px !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline:0 !important; border-color:#6f9b7e !important;
+  box-shadow:0 0 0 4px rgba(111,155,126,.18) !important;
+}
+.card, .panel, .stat, .insight-card, .section, .step, .item, .accordion,
+.quality-row, .notice, .summary, .progresscard, .tip, .advisory {
+  border-radius:20px !important;
+  border-color:#dce8df !important;
+  box-shadow:0 8px 26px rgba(29,67,47,.065) !important;
+}
+.card, .panel, .stat, .insight-card, .section, .item, .accordion {
+  background:#fff !important;
+}
+.card:hover, .panel:hover, .stat:hover, .item:hover, .accordion:hover {
+  box-shadow:0 16px 34px rgba(29,67,47,.12) !important;
+  transform:translateY(-2px);
+}
+.topbar, .top, .top-inner, .topin, header {
+  border-color:#dce8df !important;
+}
+nav a, .nav a, .mobile-nav a, .tab, .filter, .chip {
+  transition:all .2s ease !important;
+}
+nav a:hover, .nav a:hover, .mobile-nav a:hover, .tab:hover, .filter:hover, .chip:hover {
+  color:#1d6547 !important;
+  background:#e5f1e8 !important;
+}
+.active, .selected, .chip.active, .tab.active, .filter.active {
+  background:#dceee2 !important;
+  color:#18583d !important;
+  border-color:#b9d4c1 !important;
+}
+.primary, .primary-btn, .analyze, .save, .btn.primary {
+  background:linear-gradient(135deg,#174d36,#287a53) !important;
+  color:#fff !important;
+  border:0 !important;
+  box-shadow:0 8px 20px rgba(29,101,71,.18) !important;
+}
+.secondary, .btn.secondary, .back {
+  background:#edf4ee !important;
+  color:#245b40 !important;
+  border:1px solid #d5e5d9 !important;
+}
+.tag, .pill, .badge, .step, .chip {
+  border-radius:999px !important;
+}
+img { max-width:100%; }
+:focus-visible { outline:3px solid rgba(62,130,88,.55) !important; outline-offset:3px; }
+@media(max-width:720px) {
+  body { font-size:15px; }
+  .wrap, .main, main { padding-left:18px !important; padding-right:18px !important; }
+  .card, .panel, .section { border-radius:18px !important; }
+  button, .btn, .primary, .primary-btn { min-height:46px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+/* ===== END SY-DERA VISIBLE REDESIGN V2 ===== */
+
+</style></head><body><header class="top"><button class="back" onclick="history.back()" aria-label="Go back">‹</button><img src="../assets/sy-dera-logo.jpg" alt="SY-DERA logo"><h1>Scan Analysis Report</h1><button class="back" onclick="location.href='../17_profile/code.html'" aria-label="Profile">☻</button></header><main class="wrap"><div class="eyebrow">✦ SY-DERA SCAN REPORT</div><p class="muted" id="introSub">Loading your saved assessment…</p>
+<section class="card" id="stateBox"><p id="stateMsg">Loading…</p><button class="primary" id="stateBtn" hidden>Retry</button></section>
+<div id="report" hidden>
+<section class="card hero"><div class="row"><span class="pill">OVERALL SEVERITY</span><span class="muted" style="font-size:12px" id="sourceTag">● Saved result</span></div><h2 class="level" id="level">—</h2><div class="muted" id="levelSub"></div><div class="notice" id="levelNotice"></div><div class="thumb"><img id="thumbImg" src="../assets/sy-dera-logo.png" alt="Uploaded skin image"><div><strong>Uploaded skin image</strong><br><small class="muted" id="thumbSub"></small></div><span class="tag" id="thumbTag"></span></div></section>
+<section class="card" id="spectrumCard"><div class="row"><h3 style="margin:0">Severity Spectrum</h3><span class="muted" style="font-size:11px" id="spectrumNote"></span></div><div class="scale"><span id="seg-mild"></span><span id="seg-moderate"></span><span id="seg-severe"></span></div><div class="legend"><div id="leg-mild">Mild<br><span class="muted">Low</span></div><div id="leg-moderate">Moderate<br><span class="muted">Middle</span></div><div id="leg-severe">Severe<br><span class="muted">High</span></div></div><div class="metrics" id="metrics"></div></section>
+<section class="note"><div style="font-size:24px">ⓘ</div><div><strong class="tag">Clinical screening note</strong><div class="muted" id="disclaimer">This tool is intended for screening and tracking support, not diagnosis. Consult a qualified healthcare professional for medical concerns.</div></div></section>
+<section class="card trend"><div style="font-size:24px;color:var(--green)">↗</div><div style="flex:1"><strong>Progress &amp; history</strong><div class="muted" style="font-size:13px">Review all of your saved assessments.</div></div><button id="toHistory" aria-label="View history">→</button></section>
+<button class="primary" id="toGuidance">View General Guidance&nbsp; →</button>
+</div>
+<p class="fine">SY-DERA is a support tool, not a medical diagnosis.</p></main>
+<script src="../assets/sy-dera-account.js"></script>
+<script src="../assets/sy-dera-assessment.js"></script>
+<script>
+(async function () {
+  const A = window.SYDeraAssessment;
+  const $ = id => document.getElementById(id);
+  function showState(msg, btn, fn) {
+    $('stateMsg').textContent = msg; $('stateBox').hidden = false; $('report').hidden = true;
+    if (btn) { $('stateBtn').hidden = false; $('stateBtn').textContent = btn; $('stateBtn').onclick = fn; }
+  }
+  if (!A || !A.getToken()) { location.replace('../03_login/code.html'); return; }
+  const id = A.resolveAssessmentId(location.search);
+  if (!id) { showState('No assessment selected.', 'Start a skin check →', () => { location.href = '../06_skin_analysis_capture/code.html'; }); return; }
+  const res = await A.loadAssessment(id);
+  if (!res.assessment) {
+    if (res.status === 401) { location.replace('../03_login/code.html'); return; }
+    showState(res.error || 'Could not load this assessment.', 'Retry', () => location.reload());
+    return;
+  }
+  const a = res.assessment;
+  $('introSub').textContent = a.bodySite + ' · ' + A.formatDateTime(a.createdAt);
+  $('sourceTag').textContent = a.isMock ? '● Mock AI result (development)' : '● Saved result';
+  $('thumbTag').textContent = a.isMock ? 'MOCK' : '';
+  $('thumbSub').textContent = a.bodySite;
+  if (a.imageUrl) { $('thumbImg').src = A.resolveImageUrl(a.imageUrl); }
+
+  if (a.severity) {
+    $('level').textContent = A.severityLabel(a.severity).toUpperCase();
+    $('levelSub').textContent = a.isMock ? 'Simulated severity category from the development mock service' : 'Severity category returned by the analysis service';
+    $('levelNotice').textContent = a.isMock
+      ? 'This is a simulated development result. It is not generated from your image and cannot confirm eczema or its severity.'
+      : 'This category is informational only and cannot confirm eczema or its severity.';
+    ['mild', 'moderate', 'severe'].forEach(s => {
+      $('seg-' + s).classList.toggle('on', s === a.severity);
+      $('leg-' + s).classList.toggle('on', s === a.severity);
+    });
+    $('spectrumNote').textContent = a.isMock ? 'Simulated' : 'Informational';
+  } else {
+    $('level').textContent = 'NOT GRADED';
+    $('levelSub').textContent = 'No severity grading was produced for this assessment.';
+    $('levelNotice').textContent = 'The analysis service did not return a severity category, so none is shown.';
+    $('spectrumCard').hidden = true;
+  }
+
+  const metrics = a.indicators.slice(0, 4);
+  $('metrics').innerHTML = metrics.map(i =>
+    '<div class="metric"><small>' + A.escapeHTML(i.name) + '</small><strong>' +
+    A.escapeHTML(i.level || 'Recorded') + (i.score == null ? '' : ' · ' + i.score + '%') + '</strong></div>'
+  ).join('');
+  if (a.disclaimer) $('disclaimer').textContent = a.disclaimer + ' Consult a qualified healthcare professional for medical concerns.';
+
+  $('toHistory').onclick = () => { location.href = '../14_assessment_history/code.html'; };
+  $('toGuidance').onclick = () => { location.href = A.pageUrl('12_general_guidance', a.id); };
+  $('stateBox').hidden = true; $('report').hidden = false;
+})();
+</script>
+</body></html>

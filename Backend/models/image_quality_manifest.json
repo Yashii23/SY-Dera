@@ -1,0 +1,77 @@
+{
+  "manifest_version": 1,
+  "model_name": "sydera_image_quality_cnn",
+  "model_version": "2026-12-02",
+  "model_file": "image_quality_cnn.keras",
+  "model_sha256": "49cdc8f344486faa25e6d20386583dd2acec1f17f0ecfa14ed8107a59a514cb9",
+  "status": "experimental",
+  "purpose": "Image-quality gate before eczema assessment. Not an eczema model. Not clinically validated.",
+  "classes": [
+    "acceptable",
+    "blurry",
+    "underexposed",
+    "overexposed",
+    "poor_lighting",
+    "low_resolution",
+    "obstructed"
+  ],
+  "input": {
+    "shape": [
+      224,
+      224,
+      3
+    ],
+    "pixel_range": "0-255 (scaling to 0-1 inside the model)",
+    "preprocessing": "app/services/quality_service/preprocessing.py (EXIF transpose, RGB, Lanczos resize of the whole image to 224x224)"
+  },
+  "decision_threshold": 0.1,
+  "decision_rule": "ACCEPTABLE iff P(acceptable) >= decision_threshold; otherwise REJECTED with the most probable poor-quality class as the reason",
+  "threshold_selection": {
+    "threshold": 0.1,
+    "val_poor_quality_recall": 0.9755,
+    "val_acceptable_retention": 0.9922,
+    "val_balanced_accuracy": 0.9839,
+    "rule": "accept iff P(acceptable) >= threshold; chosen on validation split (poor-quality recall >= 0.95, max balanced accuracy)"
+  },
+  "rule_based_checks": {
+    "min_side_px": "IMAGE_QUALITY_MIN_SIDE_PX (default 224) -> REJECTED low_resolution before the CNN"
+  },
+  "training_data": {
+    "source": "SkinDisNet (Mendeley Data, DOI 10.17632/yj3md44hxg.2), local partial copy",
+    "licence": "CC BY-NC 4.0 (non-commercial use, attribution required)",
+    "labels": "synthetic degradations of screened source images; 26 natural images reviewed by one non-expert",
+    "acceptable_sources": 976,
+    "sources_per_split": {
+      "train": 594,
+      "val": 129,
+      "test": 253,
+      "natural": 26
+    },
+    "eczema_test_split_images_used_for_training": 0
+  },
+  "synthetic_test_metrics": {
+    "multiclass_accuracy": 0.957,
+    "multiclass_macro_f1": 0.9566,
+    "binary": {
+      "accuracy": 0.9786,
+      "poor_quality_precision": 0.9997,
+      "poor_quality_recall": 0.9743,
+      "poor_quality_f1": 0.9868,
+      "acceptable_retention": 0.9987
+    },
+    "note": "Synthetic degradations only. Real-world performance is unknown."
+  },
+  "natural_image_check": {
+    "n": 26,
+    "correct_accept_reject_decisions": 21,
+    "naturally_blurry_rejected": 3,
+    "naturally_blurry_total": 7,
+    "note": "Tiny set labelled by one non-expert reviewer. Real blur was often missed or given the wrong reason."
+  },
+  "framework": {
+    "tensorflow": "2.22.0",
+    "keras": "3.13.2"
+  },
+  "parameters": 165303,
+  "reports": "Backend/ml/image_quality/reports/"
+}

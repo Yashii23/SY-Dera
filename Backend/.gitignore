@@ -45,3 +45,18 @@ htmlcov/
 # Uploaded scan images
 uploads/*
 !uploads/.gitkeep
+
+# Trained model files (large binaries). Only the manifest is tracked.
+models/*
+!models/.gitkeep
+!models/model_manifest.json
+!models/image_quality_manifest.json
+
+# Preprocessing validation outputs: per-image results stay local;
+# the summary validation_report.json is tracked once produced.
+validation/*
+!validation/.gitkeep
+!validation/validation_report.json
+
+# ML virtual environment
+venv-ml/

@@ -1,0 +1,2 @@
+Model,Candidate_Threshold,Eczema_Precision,Eczema_Recall,Eczema_F1,Evaluation_Set
+Original Weighted MobileNetV2,0.6,0.461,0.586,0.516,Validation

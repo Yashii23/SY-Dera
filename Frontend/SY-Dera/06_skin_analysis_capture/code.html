@@ -1,46 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SY-DERA | Skin Analysis</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SY-DERA | Scan Preview</title>
 <style>
-:root{--green:#103b2b;--green2:#245a43;--mint:#eaf5ef;--pale:#f4faf6;--ink:#17251e;--muted:#66766d;--line:#dce8e0;--white:#fff}
-*{box-sizing:border-box}html{min-height:100%;background:var(--pale)}body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--pale);padding-bottom:88px}
-button{font:inherit;cursor:pointer}header{position:sticky;top:0;z-index:5;background:rgba(244,250,246,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.topbar{max-width:760px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px}.brand img{width:48px;height:42px;object-fit:contain}.brandname{font-weight:800;letter-spacing:.03em;color:var(--green);font-size:17px}.brandlabel{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;margin-top:3px}.avatar{width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:700;border:1px solid var(--line)}
-main{max-width:760px;margin:auto;padding:22px 20px 30px}.toprow{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.back{border:0;background:transparent;color:var(--green);font-size:25px;padding:7px 10px;border-radius:12px}.back:hover{background:var(--mint)}.secure{font-size:12px;font-weight:700;color:var(--green2);background:#e1f1e7;padding:9px 12px;border-radius:99px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--green2);font-weight:800;margin-bottom:8px}h1{font-size:clamp(29px,5vw,38px);letter-spacing:-.04em;line-height:1.1;color:var(--green);margin:0 0 12px} .intro{color:var(--muted);font-size:15px;line-height:1.65;margin:0 0 24px;max-width:570px}
-.capture{height:290px;border:1px solid #d8e9de;border-radius:24px;background:radial-gradient(ellipse at center,#e2f4e9 0%,#eff8f2 58%,#e7f2eb 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-.frame{position:absolute;inset:18px;border-radius:17px;pointer-events:none}.corner{position:absolute;width:27px;height:27px;border-color:#4d8c6c;border-style:solid;opacity:.85}.tl{top:0;left:0;border-width:3px 0 0 3px;border-radius:8px 0 0}.tr{top:0;right:0;border-width:3px 3px 0 0;border-radius:0 8px 0 0}.bl{bottom:0;left:0;border-width:0 0 3px 3px;border-radius:0 0 0 8px}.br{bottom:0;right:0;border-width:0 3px 3px 0;border-radius:0 0 8px 0}
-.empty{text-align:center;padding:24px;z-index:1}.cameraicon{width:68px;height:68px;border-radius:22px;background:white;display:grid;place-items:center;margin:0 auto 14px;color:var(--green);font-size:30px;box-shadow:0 5px 18px #204c3214}.empty strong{display:block;font-size:17px;color:var(--green);margin-bottom:7px}.empty p{font-size:13px;line-height:1.5;color:var(--muted);max-width:255px;margin:0 auto}
-#photo-preview{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#e2eae4}.photo-status{display:none;position:absolute;top:14px;left:14px;background:var(--green);color:#fff;border-radius:99px;padding:8px 12px;font-size:12px;font-weight:700}.remove{display:none;position:absolute;right:14px;bottom:14px;border:0;background:white;color:var(--green);border-radius:12px;padding:10px 13px;box-shadow:0 4px 15px #0002}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}.action{border:1px solid var(--line);border-radius:14px;min-height:54px;padding:12px 10px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:14px}.primary{background:var(--green);color:white;border-color:var(--green)}.secondary{background:white;color:var(--green)}.action:hover{filter:brightness(.97);transform:translateY(-1px)}.guidance{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:22px;box-shadow:0 7px 24px #244a3710}.guidehead{display:flex;gap:12px;align-items:center;margin-bottom:17px}.bulb{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#fff0d9;font-size:20px}.guidance h2{font-size:18px;color:var(--green);margin:0 0 4px}.guidance .sub{font-size:12px;color:var(--muted)}.tips{display:grid;gap:14px}.tip{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.55}.tipicon{flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;background:var(--mint);border-radius:9px;color:var(--green)}.tip p{margin:2px 0 0}.privacy{margin-top:18px;padding:12px;border-radius:12px;background:var(--pale);font-size:12px;line-height:1.5;color:var(--muted)}.continue{width:100%;height:54px;border:0;border-radius:14px;background:var(--green);color:white;font-weight:800;display:flex;justify-content:center;align-items:center;gap:10px;box-shadow:0 6px 16px #103b2b22}.continue:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}.hint{text-align:center;color:var(--muted);font-size:12px;margin:11px 0 0}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:clamp(18px,7vw,55px)}nav a{text-decoration:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:48px}nav a span{font-size:20px}nav a.active{color:var(--green);font-weight:800}
-@media(max-width:480px){main{padding:20px 16px 26px}.topbar{padding:12px 16px}.capture{height:260px}.actions{gap:9px}.action{font-size:13px}.guidance{padding:17px}}
-</style>
-</head>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--bg:#faf8f3;--ink:#141e1b;--muted:#596760;--green:#0b3322;--green2:#244a37;--soft:#e5f0eb;--white:#fff;--line:#d9e6df;--mint:#d6e8dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer;border:0} .top{height:76px;background:rgba(250,248,243,.96);display:flex;align-items:center;justify-content:space-between;padding:12px max(20px,calc((100vw - 680px)/2));gap:12px;position:sticky;top:0;z-index:5;border-bottom:1px solid #e1eee7}.brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:42px;height:42px;object-fit:contain}.brand h1{font-size:16px;margin:0;color:var(--green)}.brand p{margin:3px 0 0;font-size:10px;letter-spacing:1.5px;color:var(--muted)}.back{width:42px;height:42px;border-radius:50%;background:transparent;color:var(--green);font-size:25px}.top-right{width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--green)}main{max-width:680px;margin:auto;padding:22px 20px 36px}.eyebrow{display:inline-flex;align-items:center;gap:7px;background:#d7f4e5;color:#225b45;padding:8px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.5px}.intro{color:var(--muted);font-size:14px;line-height:1.65;margin:13px 0 18px}.photo-frame{height:290px;position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#dfeee5,#c9e0d4);box-shadow:0 8px 24px #204e3510}.photo-frame img{width:100%;height:100%;object-fit:cover;display:block}.photo-frame .fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#315b48;text-align:center;padding:25px;background:radial-gradient(circle,#f6fff9 0,#d6eee1 68%,#c6e2d3 100%)}.fallback .symbol{font-size:45px;margin-bottom:12px}.fallback strong{font-size:16px}.fallback span{font-size:12px;line-height:1.5;max-width:260px;margin-top:7px}.shade{position:absolute;inset:0;background:linear-gradient(0deg,#0b332233,transparent 40%,#0b332211);pointer-events:none}.corner{position:absolute;width:24px;height:24px;border-color:#fff;border-style:solid;filter:drop-shadow(0 1px 2px #0004)}.tl{top:16px;left:16px;border-width:3px 0 0 3px;border-radius:5px 0 0}.tr{top:16px;right:16px;border-width:3px 3px 0 0;border-radius:0 5px 0 0}.bl{bottom:16px;left:16px;border-width:0 0 3px 3px;border-radius:0 0 0 5px}.br{bottom:16px;right:16px;border-width:0 3px 3px 0;border-radius:0 0 5px 0}.status{position:absolute;top:13px;right:48px;background:#172d25d9;color:white;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:700}.zoom{position:absolute;bottom:14px;right:14px;background:white;color:var(--green);border-radius:50%;width:42px;height:42px;font-size:22px;box-shadow:0 3px 12px #0002}.card{background:white;border-radius:18px;padding:17px;margin-top:16px;box-shadow:0 5px 18px #244a370d}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.card-head strong{font-size:15px}.clarity{font-size:12px;color:#2d7556;font-weight:700;white-space:nowrap}.check{display:flex;gap:10px;margin-top:12px}.checkmark{width:22px;height:22px;flex:none;border-radius:50%;background:#d8f4e4;color:#18563a;display:grid;place-items:center;font-size:13px;font-weight:bold}.check strong{display:block;font-size:13px;line-height:1.4}.check p{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0 0}.notice{display:flex;gap:9px;align-items:center;padding:12px 14px;background:#e5f0eb;border-radius:12px;color:#4b5d53;font-size:12px;line-height:1.5;margin-top:13px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.secondary{height:50px;border-radius:13px;background:#e5f0eb;color:var(--green);font-size:14px;font-weight:700}.primary{height:52px;border-radius:14px;background:var(--green);color:white;width:100%;font-size:14px;font-weight:700;margin-top:10px;box-shadow:0 5px 14px #0b33221f}.primary:disabled{opacity:.7;cursor:wait}.modal{position:fixed;inset:0;background:#101c17ed;z-index:20;display:none;align-items:center;justify-content:center;padding:22px}.modal.open{display:flex}.modal img{max-width:100%;max-height:80vh;object-fit:contain;border-radius:12px}.close{position:absolute;top:20px;right:20px;background:white;color:var(--green);border-radius:50%;width:44px;height:44px;font-size:24px}.footnote{text-align:center;font-size:11px;color:var(--muted);line-height:1.5;margin:13px 5px 0}.file-input{display:none}.quality-row{display:flex;gap:10px;align-items:flex-start;margin-top:13px}.quality-icon{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#e8eee9;color:#52645a}.quality-icon.pass{background:#d8f4e4;color:#18563a}.quality-icon.warn{background:#fff0d9;color:#8a5700}.quality-icon.fail{background:#fde5e2;color:#a33128}.quality-copy strong{display:block;font-size:13px;line-height:1.4}.quality-copy p{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0 0}.quality-retry{margin-top:10px;padding:8px 12px;border-radius:9px;background:#e5f0eb;color:var(--green);font-weight:700}.quality-help{font-size:12px;line-height:1.5;color:var(--muted);margin:13px 0 0;padding:10px 12px;background:#faf8f3;border-radius:10px}.primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}.primary.ready{opacity:1;cursor:pointer}.primary.checking{opacity:.65;cursor:wait}@media(max-width:420px){main{padding:18px 15px 30px}.photo-frame{height:260px}.top{padding-left:14px;padding-right:14px}.status{font-size:9px;right:45px}.card{padding:15px}}
+/* SY-DERA design system (CSS only) */
+button,input,select,textarea{font-family:inherit}:where(a,button,select,input,textarea,[tabindex]):focus-visible{outline:3px solid #8fb59f;outline-offset:2px}h1,h2,h3{text-wrap:balance}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}body{font-family:'DM Sans',Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}h1,h2,h3{font-family:Manrope,'DM Sans',Arial,sans-serif}
+:root{--sd-forest:#1d4535;--sd-forest-2:#2a5a45;--sd-sage:#6f957f;--sd-mint:#e3efe6;--sd-mint-2:#eef5ef;--sd-ivory:#faf8f3;--sd-ink:#26302b;--sd-ink-2:#627068;--sd-line:#e6e2d8;--sd-ring:0 0 0 4px rgba(111,149,127,.22);--sd-shadow-1:0 1px 2px rgba(38,48,43,.04),0 8px 24px rgba(38,48,43,.06);--sd-shadow-2:0 2px 6px rgba(38,48,43,.06),0 16px 34px rgba(38,48,43,.10);--sd-ease:cubic-bezier(.2,.7,.2,1)}::selection{background:#d6e8dc;color:#1d4535}:where(h1){letter-spacing:-.02em;line-height:1.16}:where(h2,h3){letter-spacing:-.01em;line-height:1.3}:where(p){line-height:1.6}:where(button,[role=button],a,input,select,textarea){transition:background-color .2s var(--sd-ease),color .2s var(--sd-ease),border-color .2s var(--sd-ease),box-shadow .25s var(--sd-ease),transform .2s var(--sd-ease),opacity .2s var(--sd-ease),filter .2s var(--sd-ease)}:where(button:not(:disabled):active,[role=button]:active){transform:translateY(1px) scale(.985)}:where(button:disabled,button[aria-disabled=true]){cursor:not-allowed;opacity:.55;box-shadow:none;filter:grayscale(.3)}:where(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]),select,textarea):focus-visible{outline:none;border-color:var(--sd-sage);box-shadow:var(--sd-ring)}:is(input,select,textarea):disabled{background-color:#f3f0e8;color:#8a948e;cursor:not-allowed}:is(input,select,textarea)[aria-invalid=true]{border-color:#b5533f;box-shadow:0 0 0 3px rgba(181,83,63,.12)}
+:root{--ink:#26302b;--muted:#627068;--green:#1d4535;--green2:#2a5a45;--soft:#edf2ec;--line:#e6e2d8}
+.card{box-shadow:0 0 0 1px rgba(38,48,43,.05),var(--sd-shadow-1)}@media (hover:hover){.primary:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(29,69,53,.20)}.secondary:not(:disabled):hover{filter:brightness(.97)}.back:not(:disabled):hover,.zoom:not(:disabled):hover,.close:not(:disabled):hover{filter:brightness(.95)}}.primary:not(:disabled):active{transform:translateY(0) scale(.99);box-shadow:none}
+@media (max-width:360px){.actions{grid-template-columns:1fr}}
+/* SY-DERA interactions (CSS only) */
+@keyframes sd-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes sd-pop{0%{transform:scale(.55);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}@keyframes sd-sheen{from{transform:translateX(-160%) skewX(-20deg)}to{transform:translateX(360%) skewX(-20deg)}}@keyframes sd-breathe{0%,100%{opacity:.55}50%{opacity:1}}@keyframes sd-glow{0%,100%{box-shadow:0 0 0 0 rgba(111,149,127,.38)}60%{box-shadow:0 0 0 8px rgba(111,149,127,0)}}@keyframes sd-region{0%{transform:scale(.94)}100%{transform:scale(1)}}main > *{animation:sd-rise .6s cubic-bezier(.2,.7,.2,1) backwards}main > *:nth-child(2){animation-delay:0.06s}main > *:nth-child(3){animation-delay:0.12s}main > *:nth-child(4){animation-delay:0.18s}main > *:nth-child(5){animation-delay:0.24s}main > *:nth-child(6){animation-delay:0.30s}main > *:nth-child(7){animation-delay:0.36s}main > *:nth-child(8){animation-delay:0.42s}main > *:nth-child(9){animation-delay:0.48s}.primary{position:relative;overflow:hidden;isolation:isolate}.primary::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;z-index:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.24),transparent);transform:translateX(-160%) skewX(-20deg)}@media (hover:hover){.primary:not(:disabled):hover::after{animation:sd-sheen .85s cubic-bezier(.2,.7,.2,1)}}.toast.show,.toast.visible,.toast.open{animation:sd-rise .35s cubic-bezier(.2,.7,.2,1)}.zoom{transition:transform .25s cubic-bezier(.2,.7,.2,1)}@media (hover:hover){.zoom:hover{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.corner,.step.active{animation:none!important}}
+/* SY-DERA layout & consistency (CSS only) */
+[aria-busy=true]{cursor:progress;opacity:.75}button:disabled{box-shadow:none!important;transform:none!important}@media (hover:hover){button:disabled:hover{filter:none!important}}@media (max-width:600px){html main{padding-left:20px;padding-right:20px}}.primary,.secondary{height:auto;min-height:52px;border-radius:14px;font-weight:700;letter-spacing:.005em}.primary:disabled,.secondary:disabled{cursor:not-allowed}.card{border-radius:20px}
+
+
+/* ===== SY-DERA VISIBLE REDESIGN V2: CSS ONLY ===== */
+:root {
+  --ink:#183b2d !important;
+  --green:#1d6547 !important;
+  --mint:#e3f1e8 !important;
+  --pale:#f3f7f1 !important;
+  --muted:#66796d !important;
+  --line:#d9e5dc !important;
+  --shadow:0 14px 38px rgba(24,75,53,.10) !important;
+}
+body { background:#f4f6ef !important; color:#20382c !important; }
+main, .main, .wrap, .shell, .form-side { background:transparent; }
+h1,h2,h3 { color:#183b2d; letter-spacing:-.035em; }
+p { line-height:1.7; }
+button, .btn, .primary, .primary-btn, .action, .analyze, .save {
+  border-radius:14px !important;
+  font-weight:700 !important;
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease !important;
+}
+button:not(:disabled):hover, .btn:hover, .primary:hover, .primary-btn:hover,
+.action:hover, .analyze:hover, .save:hover {
+  transform:translateY(-2px);
+  box-shadow:0 12px 24px rgba(29,101,71,.20) !important;
+}
+button:active, .btn:active { transform:scale(.985); }
+input:not([type=checkbox]):not([type=radio]), select, textarea, .field, .input-wrap {
+  border-radius:14px !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline:0 !important; border-color:#6f9b7e !important;
+  box-shadow:0 0 0 4px rgba(111,155,126,.18) !important;
+}
+.card, .panel, .stat, .insight-card, .section, .step, .item, .accordion,
+.quality-row, .notice, .summary, .progresscard, .tip, .advisory {
+  border-radius:20px !important;
+  border-color:#dce8df !important;
+  box-shadow:0 8px 26px rgba(29,67,47,.065) !important;
+}
+.card, .panel, .stat, .insight-card, .section, .item, .accordion {
+  background:#fff !important;
+}
+.card:hover, .panel:hover, .stat:hover, .item:hover, .accordion:hover {
+  box-shadow:0 16px 34px rgba(29,67,47,.12) !important;
+  transform:translateY(-2px);
+}
+.topbar, .top, .top-inner, .topin, header {
+  border-color:#dce8df !important;
+}
+nav a, .nav a, .mobile-nav a, .tab, .filter, .chip {
+  transition:all .2s ease !important;
+}
+nav a:hover, .nav a:hover, .mobile-nav a:hover, .tab:hover, .filter:hover, .chip:hover {
+  color:#1d6547 !important;
+  background:#e5f1e8 !important;
+}
+.active, .selected, .chip.active, .tab.active, .filter.active {
+  background:#dceee2 !important;
+  color:#18583d !important;
+  border-color:#b9d4c1 !important;
+}
+.primary, .primary-btn, .analyze, .save, .btn.primary {
+  background:linear-gradient(135deg,#174d36,#287a53) !important;
+  color:#fff !important;
+  border:0 !important;
+  box-shadow:0 8px 20px rgba(29,101,71,.18) !important;
+}
+.secondary, .btn.secondary, .back {
+  background:#edf4ee !important;
+  color:#245b40 !important;
+  border:1px solid #d5e5d9 !important;
+}
+.tag, .pill, .badge, .step, .chip {
+  border-radius:999px !important;
+}
+img { max-width:100%; }
+:focus-visible { outline:3px solid rgba(62,130,88,.55) !important; outline-offset:3px; }
+@media(max-width:720px) {
+  body { font-size:15px; }
+  .wrap, .main, main { padding-left:18px !important; padding-right:18px !important; }
+  .card, .panel, .section { border-radius:18px !important; }
+  button, .btn, .primary, .primary-btn { min-height:46px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+/* ===== END SY-DERA VISIBLE REDESIGN V2 ===== */
+
+</style></head>
 <body>
-<header><div class="topbar"><div class="brand"><img src="../assets/sy-dera-logo.png" alt="SY-DERA logo"><div><div class="brandname">SY-DERA</div><div class="brandlabel">Skin health, thoughtfully</div></div></div><div class="avatar" aria-label="Profile">Y</div></div></header>
+<header class="top"><div class="brand"><button class="back" aria-label="Go back" onclick="goBack()">‹</button><img class="logo" src="../assets/sy-dera-logo.png" alt="SY-DERA logo" onerror="this.style.display='none'"><div><h1>SY-DERA</h1><p>SCAN PREVIEW</p></div></div><div class="top-right" aria-label="Profile">●</div></header>
 <main>
-<div class="toprow"><button class="back" type="button" id="back-btn" aria-label="Go back">←</button><span class="secure">🔒 Privacy-minded assessment</span></div>
-<div class="eyebrow">Your skin diary</div>
-<h1>Skin Analysis</h1>
-<p class="intro">Take or upload a clear photo of the affected skin area to help document changes and prepare for an assessment.</p>
-<section class="capture" aria-label="Photo preview area">
-<div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
-<div class="empty" id="empty-state"><div class="cameraicon">＋</div><strong>Focus target area</strong><p>Place the affected area inside the frame. Use clear, natural light for a sharper photo.</p></div>
-<img id="photo-preview" alt="Selected skin photo preview">
-<span class="photo-status" id="photo-status">✓ Photo selected</span>
-<button class="remove" type="button" id="remove-photo">Remove photo</button>
+<div class="eyebrow" id="pageStatus">◌ &nbsp; WAITING FOR PHOTO</div>
+<p class="intro">Review your photo before proceeding with the assessment. Make sure the affected area is centered and the image is clear.</p>
+<section class="photo-frame" id="photoFrame" aria-label="Selected skin photo">
+<div class="fallback" id="fallback"><div class="symbol">◎</div><strong>Your skin photo preview</strong><span>Choose a photo below to preview it here. For best results, use clear, natural lighting.</span></div>
+<img id="skinImage" alt="Selected skin photo" style="display:none">
+<div class="shade"></div><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><div class="status">PHOTO PREVIEW</div><button class="zoom" aria-label="Enlarge photo" onclick="toggleZoom()">⌕</button>
 </section>
-<input id="photo-input" type="file" accept="image/*" capture="environment" hidden>
-<div class="actions"><button class="action primary" type="button" id="camera-btn"><span>▣</span> Take Photo</button><button class="action secondary" type="button" id="gallery-btn"><span>▧</span> Upload Gallery</button></div>
-<section class="guidance"><div class="guidehead"><div class="bulb">✦</div><div><h2>Photo Guidance</h2><div class="sub">Tips for a useful skin photo</div></div></div><div class="tips"><div class="tip"><span class="tipicon">☼</span><p>Use soft natural lighting and keep the affected patch in focus.</p></div><div class="tip"><span class="tipicon">◉</span><p>Avoid flash glare, deep shadows, filters, and motion blur.</p></div><div class="tip"><span class="tipicon">↔</span><p>Hold the camera steady and include enough surrounding skin for context.</p></div></div><div class="privacy">🔐 Your photo stays in this browser preview in this demo. No image is sent to an AI service from this page.</div></section>
-<button class="continue" type="button" id="continue-btn" disabled>Continue to Assessment <span>→</span></button><p class="hint" id="hint">Choose a photo to continue.</p>
+<section class="card"><div class="card-head"><strong>Photo quality checklist</strong><span class="clarity" id="qualityLabel">Awaiting photo</span></div>
+<div id="qualityResults" aria-live="polite">
+<div class="quality-row"><span class="quality-icon">•</span><div class="quality-copy"><strong>Image clarity</strong><p>Upload a photo to check focus and sharpness.</p></div></div>
+<div class="quality-row"><span class="quality-icon">•</span><div class="quality-copy"><strong>Lighting</strong><p>We will check whether the image is too dark or too bright.</p></div></div>
+<div class="quality-row"><span class="quality-icon">•</span><div class="quality-copy"><strong>Resolution</strong><p>We will check whether the image has enough pixels.</p></div></div>
+<div class="quality-row"><span class="quality-icon">•</span><div class="quality-copy"><strong>Image visibility</strong><p>Please confirm that the affected skin area is visible and centered.</p></div></div>
+</div><p class="quality-help" id="qualityHelp">Automatic checks are estimates. They cannot confirm that a photo is suitable for medical diagnosis.</p></section>
+<div class="notice">🔒 <span>Your photo is retained locally and will be securely submitted alongside your symptoms.</span></div>
+<input class="file-input" id="photoInput" type="file" accept="image/*" capture="environment">
+<div class="actions"><button class="secondary" onclick="choosePhoto(true)">↻ &nbsp; Retake photo</button><button class="secondary" onclick="choosePhoto(false)">▧ &nbsp; Choose another</button></div>
+<button class="primary" id="continueBtn" onclick="proceedWithAnalysis()" disabled>Complete photo checks to continue</button>
+<p class="footnote" id="helper">Review your photo carefully before continuing to symptoms and triggers.</p>
 </main>
-<nav><a href="../05_home_dashboard/code.html"><span>⌂</span>Home</a><a class="active" href="../06_skin_analysis_capture/code.html"><span>◎</span>Analyze</a><a href="../14_assessment_history/code.html"><span>▤</span>History</a><a href="../17_profile/code.html"><span>♙</span>Profile</a></nav>
+<div class="modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="Photo inspection"><button class="close" onclick="toggleZoom()" aria-label="Close">×</button><img id="zoomImage" alt="Enlarged skin photo"></div>
+<script src="../assets/sy-dera-account.js"></script>
+<script src="../assets/sy-dera-assessment.js"></script>
 <script>
-(async function(){
 const DB_NAME = 'sydera_scan_db';
 const DB_VERSION = 1;
 const STORE_NAME = 'scans';
@@ -99,23 +193,7 @@ async function getScanFile() {
   }
 }
 
-async function deleteScanFile() {
-  try {
-    const db = await openScanDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      const store = tx.objectStore(STORE_NAME);
-      const req = store.delete(SCAN_KEY);
-      req.onsuccess = () => resolve(true);
-      req.onerror = () => reject(req.error);
-    });
-  } catch (err) {
-    console.error('Failed to delete scan file from IndexedDB', err);
-    return false;
-  }
-}
-
-// Avatar initials and session persistence
+// Display avatar initials and persist session if logged in
 const savedToken = sessionStorage.getItem('sydera_token') || localStorage.getItem('sydera_token');
 if (savedToken && !sessionStorage.getItem('sydera_token')) {
   try { sessionStorage.setItem('sydera_token', savedToken); } catch (_) {}
@@ -124,80 +202,281 @@ const savedName = sessionStorage.getItem('syderaName') || localStorage.getItem('
 if (savedName) {
   const parts = savedName.trim().split(/\s+/).filter(Boolean);
   const initials = parts.length > 1 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : (parts[0] ? parts[0].substring(0, 2).toUpperCase() : 'U');
-  const av = document.querySelector('.topbar .avatar');
-  if (av) av.textContent = initials;
+  const av = document.querySelector('.top-right');
+  if (av) {
+    av.textContent = initials;
+    av.style.fontWeight = '700';
+  }
 }
 
-const input=document.getElementById('photo-input'), preview=document.getElementById('photo-preview'), empty=document.getElementById('empty-state'), status=document.getElementById('photo-status'), remove=document.getElementById('remove-photo'), go=document.getElementById('continue-btn'), hint=document.getElementById('hint');
-let previewUrl=null;
+let currentObjectUrl = null;
+const input = document.getElementById('photoInput');
+const img = document.getElementById('skinImage');
+const fallback = document.getElementById('fallback');
+const zoomImg = document.getElementById('zoomImage');
+const qualityLabel = document.getElementById('qualityLabel');
+const helper = document.getElementById('helper');
+const continueBtn = document.getElementById('continueBtn');
+const qualityResults = document.getElementById('qualityResults');
+const pageStatus = document.getElementById('pageStatus');
+let qualityPassed = false;
+let currentQuality = null;
+let currentFile = null;
+let qualityRun = 0;
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const Q = window.SYDeraAssessment;
+const qualityEnabled = (Q && Q.getToken())
+  ? Q.fetchQualityStatus().catch(() => false)
+  : Promise.resolve(false);
 
-function showPhoto(file) {
-  if (previewUrl) URL.revokeObjectURL(previewUrl);
-  previewUrl = URL.createObjectURL(file);
-  preview.src = previewUrl;
-  preview.style.display = 'block';
-  empty.style.display = 'none';
-  status.style.display = 'block';
-  remove.style.display = 'block';
-  go.disabled = false;
-  hint.textContent = 'Photo selected. Continue when you are ready.';
+function setCheck(title, state, message) {
+  const symbol = state === 'pass' ? '✓' : state === 'fail' ? '!' : '•';
+  const safeTitle = Q ? Q.escapeHTML(title) : title;
+  const safeMessage = Q ? Q.escapeHTML(message) : message;
+  return `<div class="quality-row"><span class="quality-icon ${state}">${symbol}</span><div class="quality-copy"><strong>${safeTitle}</strong><p>${safeMessage}</p></div></div>`;
 }
 
-async function clearPhoto(){
-  if (previewUrl) URL.revokeObjectURL(previewUrl);
-  previewUrl = null;
-  preview.removeAttribute('src');
-  preview.style.display = 'none';
-  empty.style.display = 'block';
-  status.style.display = 'none';
-  remove.style.display = 'none';
-  go.disabled = true;
-  input.value = '';
-  hint.textContent = 'Choose a photo to continue.';
-  await deleteScanFile();
+function setPreviewStatus(kind, label, message) {
+  const styles = {
+    pass: { background: '#d7f4e5', color: '#225b45', labelColor: '#2d7556', text: '✓  PHOTO CHECK PASSED' },
+    fail: { background: '#fff0d9', color: '#8a5700', labelColor: '#a33128', text: '!  PHOTO NEEDS REVIEW' },
+    checking: { background: '#e5f0eb', color: '#315b48', labelColor: '#315b48', text: '⏳  CHECKING PHOTO' },
+    error: { background: '#fde5e2', color: '#8f2d25', labelColor: '#a33128', text: '!  CHECK COULD NOT COMPLETE' },
+    waiting: { background: '#d7f4e5', color: '#225b45', labelColor: '#2d7556', text: '◌  WAITING FOR PHOTO' }
+  };
+  const style = styles[kind] || styles.waiting;
+  qualityLabel.textContent = label;
+  qualityLabel.style.color = style.labelColor;
+  pageStatus.textContent = style.text;
+  pageStatus.style.background = style.background;
+  pageStatus.style.color = style.color;
+  helper.textContent = message;
 }
 
-// Restore existing photo if previously chosen
-const existing = await getScanFile();
-if (existing) {
-  showPhoto(existing);
+function renderQualityResult(q, file) {
+  const rows = [];
+  if (q && q.accepted) {
+    rows.push(setCheck('AI image-quality check', 'pass', q.message));
+  } else if (q) {
+    rows.push(setCheck('AI image-quality check', 'fail', q.issueLabel + '. ' + q.guidance));
+  }
+  rows.push(setCheck(
+    'Image visibility',
+    'warn',
+    'Please confirm that the affected skin area is visible, centered, and not covered.'
+  ));
+  rows.push(setCheck(
+    'File size',
+    'pass',
+    `File size ${(file.size / 1024 / 1024).toFixed(2)} MB.`
+  ));
+  qualityResults.innerHTML = rows.join('');
+  document.getElementById('qualityHelp').textContent =
+    'The automated image-quality check is experimental. It checks photo suitability only and is not a medical assessment or eczema diagnosis.';
 }
 
-document.getElementById('camera-btn').addEventListener('click', () => {
-  input.setAttribute('capture', 'environment');
+async function runQualityCheck(file, run) {
+  currentFile = file;
+  qualityPassed = false;
+  continueBtn.disabled = true;
+  continueBtn.classList.add('checking');
+  continueBtn.classList.remove('ready');
+  continueBtn.textContent = 'Checking photo quality…';
+
+  if (file.size > MAX_FILE_BYTES) {
+    qualityResults.innerHTML = setCheck('File size', 'fail', 'File is larger than 10 MB. Choose a smaller image.');
+    document.getElementById('qualityHelp').textContent = 'Please select an image smaller than 10 MB.';
+    setPreviewStatus('fail', 'File too large', 'Please choose a smaller image to continue.');
+    continueBtn.classList.remove('checking');
+    continueBtn.textContent = 'Choose a smaller image';
+    return;
+  }
+
+  if (!Q) {
+    qualityResults.innerHTML = setCheck('AI image-quality check', 'fail', 'The shared assessment helper did not load. Refresh the page and try again.');
+    document.getElementById('qualityHelp').textContent = 'The image-quality service could not be initialized.';
+    setPreviewStatus('error', 'Quality service unavailable', 'Refresh the page. If the problem continues, contact support.');
+    continueBtn.classList.remove('checking');
+    continueBtn.textContent = 'Retry quality check';
+    return;
+  }
+
+  const enabled = await qualityEnabled;
+  if (run !== qualityRun) return;
+
+  // Match Screen 06 behavior when the optional backend quality check is disabled.
+  if (!enabled) {
+    qualityResults.innerHTML = [
+      setCheck('AI image-quality check', 'warn', 'The experimental automated check is currently unavailable.'),
+      setCheck('Image visibility', 'warn', 'Please confirm that the affected skin area is visible, centered, and not covered.'),
+      setCheck('File size', 'pass', `File size ${(file.size / 1024 / 1024).toFixed(2)} MB.`)
+    ].join('');
+    document.getElementById('qualityHelp').textContent =
+      'No automated CNN result was produced for this photo. Please review the image manually. This is not a medical assessment.';
+    qualityPassed = true;
+    setPreviewStatus('pass', 'Manual review required', 'The automated check is unavailable. Please review the photo yourself before continuing.');
+    continueBtn.disabled = false;
+    continueBtn.classList.remove('checking');
+    continueBtn.classList.add('ready');
+    continueBtn.textContent = 'Use This Image  →';
+    return;
+  }
+
+  qualityResults.innerHTML = setCheck('AI image-quality check', 'warn', Q.QUALITY_CHECKING_MESSAGE);
+  document.getElementById('qualityHelp').textContent =
+    'The experimental CNN is checking the uploaded photo. This may take a moment.';
+  setPreviewStatus('checking', 'Checking image…', Q.QUALITY_CHECKING_MESSAGE);
+
+  try {
+    const res = await Q.checkImageQuality(file);
+    if (run !== qualityRun) return;
+
+    if (res && res.status === 401) {
+      location.replace('../03_login/code.html');
+      return;
+    }
+
+    const q = res && res.ok ? Q.normalizeQualityResult(res.data) : null;
+
+    if (q && q.accepted) {
+      currentQuality = q;
+      renderQualityResult(q, file);
+      qualityPassed = true;
+      setPreviewStatus('pass', 'Quality check passed', q.message);
+      continueBtn.disabled = false;
+      continueBtn.classList.remove('checking');
+      continueBtn.classList.add('ready');
+      continueBtn.textContent = 'Use This Image  →';
+    } else if (q) {
+      currentQuality = q;
+      renderQualityResult(q, file);
+      qualityPassed = false;
+      setPreviewStatus('fail', q.issueLabel, q.guidance + ' Please take or upload another photo.');
+      continueBtn.disabled = true;
+      continueBtn.classList.remove('checking', 'ready');
+      continueBtn.textContent = 'Improve photo to continue';
+    } else {
+      const errorMessage = (res && res.error) || 'Please try again.';
+      qualityResults.innerHTML =
+        setCheck('AI image-quality check', 'fail', 'Image quality could not be checked. ' + errorMessage) +
+        '<button type="button" class="quality-retry" id="qualityRetry">Try again</button>';
+      document.getElementById('qualityHelp').textContent =
+        'The automated check did not return a valid result. Retry before continuing.';
+      setPreviewStatus('error', 'Check could not complete', 'Please retry the image-quality check.');
+      continueBtn.disabled = true;
+      continueBtn.classList.remove('checking', 'ready');
+      continueBtn.textContent = 'Retry quality check';
+      const retry = document.getElementById('qualityRetry');
+      if (retry) retry.onclick = () => runQualityCheck(currentFile, ++qualityRun);
+    }
+  } catch (error) {
+    if (run !== qualityRun) return;
+    console.error('Image quality check failed:', error);
+    qualityResults.innerHTML =
+      setCheck('AI image-quality check', 'fail', 'The quality service could not be reached. Please try again.') +
+      '<button type="button" class="quality-retry" id="qualityRetry">Try again</button>';
+    document.getElementById('qualityHelp').textContent =
+      'A network or server error prevented the automated check from completing.';
+    setPreviewStatus('error', 'Service unavailable', 'Check your connection and retry.');
+    continueBtn.disabled = true;
+    continueBtn.classList.remove('checking', 'ready');
+    continueBtn.textContent = 'Retry quality check';
+    const retry = document.getElementById('qualityRetry');
+    if (retry) retry.onclick = () => runQualityCheck(currentFile, ++qualityRun);
+  }
+}
+
+async function displayImage(file) {
+  const run = ++qualityRun;
+  qualityPassed = false;
+  currentQuality = null;
+  currentFile = file;
+  continueBtn.disabled = true;
+  continueBtn.classList.add('checking');
+  continueBtn.classList.remove('ready');
+  continueBtn.textContent = 'Loading photo…';
+
+  if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+  currentObjectUrl = URL.createObjectURL(file);
+
+  img.onload = async () => {
+    if (run !== qualityRun) return;
+    img.style.display = 'block';
+    fallback.style.display = 'none';
+    if (zoomImg) zoomImg.src = currentObjectUrl;
+    setPreviewStatus('checking', 'Photo loaded', 'Your photo is ready. Checking its quality now.');
+    await runQualityCheck(file, run);
+  };
+
+  img.onerror = () => {
+    if (run !== qualityRun) return;
+    qualityPassed = false;
+    continueBtn.disabled = true;
+    continueBtn.classList.remove('checking', 'ready');
+    continueBtn.textContent = 'Choose a valid image';
+    qualityResults.innerHTML = setCheck('Image preview', 'fail', 'This image could not be opened. Please choose another image.');
+    document.getElementById('qualityHelp').textContent =
+      'The selected file could not be displayed by the browser.';
+    setPreviewStatus('error', 'Unable to read image', 'This image could not be opened. Please choose another image.');
+  };
+
+  img.src = currentObjectUrl;
+}
+
+// Automatically load the photo captured on screen 06
+(async function initPreview() {
+  const file = await getScanFile();
+  if (file) {
+    displayImage(file);
+  } else {
+    qualityLabel.textContent = 'Awaiting photo';
+    helper.textContent = 'No photo found. Please capture or choose a photo first.';
+    continueBtn.disabled = true;
+    continueBtn.textContent = 'Choose a photo to continue';
+  }
+})();
+
+function choosePhoto(useCamera) {
+  input.setAttribute('capture', useCamera ? 'environment' : '');
   input.click();
-});
-
-document.getElementById('gallery-btn').addEventListener('click', () => {
-  input.removeAttribute('capture');
-  input.click();
-});
+}
 
 input.addEventListener('change', async () => {
   const file = input.files && input.files[0];
   if (!file) return;
-  if (!file.type.startsWith('image/')) {
-    alert('Please select a valid image file (JPEG, PNG, or WebP).');
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+    alert('Please select a JPEG, PNG, or WebP image.');
+    input.value = '';
+    return;
+  }
+  if (file.size > MAX_FILE_BYTES) {
+    alert('Please choose an image smaller than 10 MB.');
     input.value = '';
     return;
   }
   await saveScanFile(file);
-  showPhoto(file);
+  await displayImage(file);
 });
 
-remove.addEventListener('click', clearPhoto);
+function toggleZoom() {
+  document.getElementById('zoomModal').classList.toggle('open');
+}
 
-document.getElementById('back-btn').addEventListener('click', () => {
-  window.location.href = '../05_home_dashboard/code.html';
-});
+function goBack() {
+  location.href = '../06_skin_analysis_capture/code.html';
+}
 
-go.addEventListener('click', () => {
-  if (!go.disabled) {
-    sessionStorage.setItem('syderaPhotoSelected', 'true');
-    window.location.href = '../07_image_preview/code.html';
+async function proceedWithAnalysis() {
+  const file = await getScanFile();
+  if (!file) {
+    alert('Please select or capture a skin photo first.');
+    location.href = '../06_skin_analysis_capture/code.html';
+    return;
   }
-});
-})();
-</script>
-</body>
-</html>
+  if (!qualityPassed) {
+    alert('Please complete the image-quality check and resolve any issues before continuing.');
+    return;
+  }
+  location.href = '../08_symptoms_and_triggers/code.html';
+}
+</script></body></html>

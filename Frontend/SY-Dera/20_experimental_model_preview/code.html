@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SY-DERA | Experimental Model Preview</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--bg:#faf8f3;--ink:#17251e;--muted:#64746b;--green:#0b3322;--green2:#356758;--pale:#e5f0eb;--card:#fff;--line:#dce8e1;--warnbg:#fff1dc;--warnline:#f0cf98;--warnink:#6b4410}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",Arial,sans-serif}button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;background:#faf8f3f2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}.top{max-width:760px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px}.back{border:0;background:var(--pale);border-radius:50%;width:40px;height:40px;color:var(--green);font-size:22px}.logo{width:42px;height:42px;object-fit:contain}.brand{font-weight:800;color:var(--green);font-size:18px;line-height:1.2}.brand small{display:block;font-size:11px;letter-spacing:1.3px;color:var(--muted);font-weight:600;margin-top:3px}
+main{max-width:760px;margin:auto;padding:22px 18px 40px}h1{font-size:26px;line-height:1.2;margin:0 0 8px;color:var(--green)}p{margin:0;color:var(--muted)}
+.warning{background:var(--warnbg);border:1px solid var(--warnline);color:var(--warnink);border-radius:16px;padding:14px 16px;margin:16px 0;font-weight:800}
+.warning small{display:block;font-weight:500;margin-top:4px;color:#7a5a2c}
+.card{background:var(--card);border:1px solid #e8f0eb;border-radius:20px;box-shadow:0 6px 22px #193b2410;margin:16px 0;padding:18px}.card h2{font-size:18px;color:var(--green);margin:0 0 10px}
+.picker{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:14px;padding:13px 18px;font-weight:800}.primary{background:var(--green);color:#fff}.secondary{background:#e1eee7;color:var(--green)}.btn:disabled{opacity:.55;cursor:not-allowed}
+.preview{display:block;max-width:100%;max-height:300px;border-radius:14px;margin-top:14px;object-fit:contain;background:#f4f9f6}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:700;color:var(--green);word-break:break-word}
+.raw{font-size:30px;font-weight:800;color:var(--green)}.muted{color:var(--muted);font-size:13px}.error{background:#fde8e8;border:1px solid #f8b4b4;color:#a72c2c;border-radius:12px;padding:12px;margin-top:12px}
+ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13px}li{margin:3px 0}[hidden]{display:none!important}
+/* SY-DERA design system (CSS only) */
+button,input,select,textarea{font-family:inherit}:where(a,button,select,input,textarea,[tabindex]):focus-visible{outline:3px solid #8fb59f;outline-offset:2px}h1,h2,h3{text-wrap:balance}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}body{font-family:'DM Sans',Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}h1,h2,h3{font-family:Manrope,'DM Sans',Arial,sans-serif}
+:root{--sd-forest:#1d4535;--sd-forest-2:#2a5a45;--sd-sage:#6f957f;--sd-mint:#e3efe6;--sd-mint-2:#eef5ef;--sd-ivory:#faf8f3;--sd-ink:#26302b;--sd-ink-2:#627068;--sd-line:#e6e2d8;--sd-ring:0 0 0 4px rgba(111,149,127,.22);--sd-shadow-1:0 1px 2px rgba(38,48,43,.04),0 8px 24px rgba(38,48,43,.06);--sd-shadow-2:0 2px 6px rgba(38,48,43,.06),0 16px 34px rgba(38,48,43,.10);--sd-ease:cubic-bezier(.2,.7,.2,1)}::selection{background:#d6e8dc;color:#1d4535}:where(h1){letter-spacing:-.02em;line-height:1.16}:where(h2,h3){letter-spacing:-.01em;line-height:1.3}:where(p){line-height:1.6}:where(button,[role=button],a,input,select,textarea){transition:background-color .2s var(--sd-ease),color .2s var(--sd-ease),border-color .2s var(--sd-ease),box-shadow .25s var(--sd-ease),transform .2s var(--sd-ease),opacity .2s var(--sd-ease),filter .2s var(--sd-ease)}:where(button:not(:disabled):active,[role=button]:active){transform:translateY(1px) scale(.985)}:where(button:disabled,button[aria-disabled=true]){cursor:not-allowed;opacity:.55;box-shadow:none;filter:grayscale(.3)}:where(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]),select,textarea):focus-visible{outline:none;border-color:var(--sd-sage);box-shadow:var(--sd-ring)}:is(input,select,textarea):disabled{background-color:#f3f0e8;color:#8a948e;cursor:not-allowed}:is(input,select,textarea)[aria-invalid=true]{border-color:#b5533f;box-shadow:0 0 0 3px rgba(181,83,63,.12)}
+:root{--ink:#26302b;--muted:#627068;--green:#1d4535;--green2:#45705d;--pale:#f2f5ef;--line:#e6e2d8}
+.card{box-shadow:0 0 0 1px rgba(38,48,43,.05),var(--sd-shadow-1)}@media (hover:hover){.btn.primary:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(29,69,53,.20)}.btn.secondary:not(:disabled):hover{filter:brightness(.97)}.back:not(:disabled):hover{filter:brightness(.95)}}.btn.primary:not(:disabled):active{transform:translateY(0) scale(.99);box-shadow:none}
+/* SY-DERA interactions (CSS only) */
+@keyframes sd-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes sd-pop{0%{transform:scale(.55);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}@keyframes sd-sheen{from{transform:translateX(-160%) skewX(-20deg)}to{transform:translateX(360%) skewX(-20deg)}}@keyframes sd-breathe{0%,100%{opacity:.55}50%{opacity:1}}@keyframes sd-glow{0%,100%{box-shadow:0 0 0 0 rgba(111,149,127,.38)}60%{box-shadow:0 0 0 8px rgba(111,149,127,0)}}@keyframes sd-region{0%{transform:scale(.94)}100%{transform:scale(1)}}main > *{animation:sd-rise .6s cubic-bezier(.2,.7,.2,1) backwards}main > *:nth-child(2){animation-delay:0.06s}main > *:nth-child(3){animation-delay:0.12s}main > *:nth-child(4){animation-delay:0.18s}main > *:nth-child(5){animation-delay:0.24s}main > *:nth-child(6){animation-delay:0.30s}main > *:nth-child(7){animation-delay:0.36s}main > *:nth-child(8){animation-delay:0.42s}main > *:nth-child(9){animation-delay:0.48s}.btn.primary{position:relative;overflow:hidden;isolation:isolate}.btn.primary::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;z-index:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.24),transparent);transform:translateX(-160%) skewX(-20deg)}@media (hover:hover){.btn.primary:not(:disabled):hover::after{animation:sd-sheen .85s cubic-bezier(.2,.7,.2,1)}}
+@media (prefers-reduced-motion:reduce){.corner,.step.active{animation:none!important}}
+/* SY-DERA layout & consistency (CSS only) */
+[aria-busy=true]{cursor:progress;opacity:.75}button:disabled{box-shadow:none!important;transform:none!important}@media (hover:hover){button:disabled:hover{filter:none!important}}@media (max-width:600px){html main{padding-left:20px;padding-right:20px}}body{font-size:16px}.btn{height:auto;min-height:52px;border-radius:14px;font-weight:700;letter-spacing:.005em}.btn:disabled{cursor:not-allowed}.card{border-radius:20px}main h1{font-size:clamp(26px,7vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:800}main h1 + p{margin-top:8px}
+
+
+/* ===== SY-DERA VISIBLE REDESIGN V2: CSS ONLY ===== */
+:root {
+  --ink:#183b2d !important;
+  --green:#1d6547 !important;
+  --mint:#e3f1e8 !important;
+  --pale:#f3f7f1 !important;
+  --muted:#66796d !important;
+  --line:#d9e5dc !important;
+  --shadow:0 14px 38px rgba(24,75,53,.10) !important;
+}
+body { background:#f4f6ef !important; color:#20382c !important; }
+main, .main, .wrap, .shell, .form-side { background:transparent; }
+h1,h2,h3 { color:#183b2d; letter-spacing:-.035em; }
+p { line-height:1.7; }
+button, .btn, .primary, .primary-btn, .action, .analyze, .save {
+  border-radius:14px !important;
+  font-weight:700 !important;
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease !important;
+}
+button:not(:disabled):hover, .btn:hover, .primary:hover, .primary-btn:hover,
+.action:hover, .analyze:hover, .save:hover {
+  transform:translateY(-2px);
+  box-shadow:0 12px 24px rgba(29,101,71,.20) !important;
+}
+button:active, .btn:active { transform:scale(.985); }
+input:not([type=checkbox]):not([type=radio]), select, textarea, .field, .input-wrap {
+  border-radius:14px !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline:0 !important; border-color:#6f9b7e !important;
+  box-shadow:0 0 0 4px rgba(111,155,126,.18) !important;
+}
+.card, .panel, .stat, .insight-card, .section, .step, .item, .accordion,
+.quality-row, .notice, .summary, .progresscard, .tip, .advisory {
+  border-radius:20px !important;
+  border-color:#dce8df !important;
+  box-shadow:0 8px 26px rgba(29,67,47,.065) !important;
+}
+.card, .panel, .stat, .insight-card, .section, .item, .accordion {
+  background:#fff !important;
+}
+.card:hover, .panel:hover, .stat:hover, .item:hover, .accordion:hover {
+  box-shadow:0 16px 34px rgba(29,67,47,.12) !important;
+  transform:translateY(-2px);
+}
+.topbar, .top, .top-inner, .topin, header {
+  border-color:#dce8df !important;
+}
+nav a, .nav a, .mobile-nav a, .tab, .filter, .chip {
+  transition:all .2s ease !important;
+}
+nav a:hover, .nav a:hover, .mobile-nav a:hover, .tab:hover, .filter:hover, .chip:hover {
+  color:#1d6547 !important;
+  background:#e5f1e8 !important;
+}
+.active, .selected, .chip.active, .tab.active, .filter.active {
+  background:#dceee2 !important;
+  color:#18583d !important;
+  border-color:#b9d4c1 !important;
+}
+.primary, .primary-btn, .analyze, .save, .btn.primary {
+  background:linear-gradient(135deg,#174d36,#287a53) !important;
+  color:#fff !important;
+  border:0 !important;
+  box-shadow:0 8px 20px rgba(29,101,71,.18) !important;
+}
+.secondary, .btn.secondary, .back {
+  background:#edf4ee !important;
+  color:#245b40 !important;
+  border:1px solid #d5e5d9 !important;
+}
+.tag, .pill, .badge, .step, .chip {
+  border-radius:999px !important;
+}
+img { max-width:100%; }
+:focus-visible { outline:3px solid rgba(62,130,88,.55) !important; outline-offset:3px; }
+@media(max-width:720px) {
+  body { font-size:15px; }
+  .wrap, .main, main { padding-left:18px !important; padding-right:18px !important; }
+  .card, .panel, .section { border-radius:18px !important; }
+  button, .btn, .primary, .primary-btn { min-height:46px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+/* ===== END SY-DERA VISIBLE REDESIGN V2 ===== */
+
+</style>
+</head>
+<body>
+<header><div class="top"><button class="back" aria-label="Back to dashboard" onclick="location.href='../05_home_dashboard/code.html'">‹</button><img class="logo" src="../assets/sy-dera-logo.png" alt="SY-DERA logo"><div class="brand">SY-DERA<small>EXPERIMENTAL · DEVELOPMENT ONLY</small></div></div></header>
+<main>
+<h1>Experimental Model Preview</h1>
+<p>Shows the raw output of the experimental MobileNetV2 image model for one image. Results are not saved and are not part of your assessment history.</p>
+<div class="warning" role="alert">Experimental result. Not clinically validated. Not a medical diagnosis.<small>Do not use this output for health decisions or medical recommendations.</small></div>
+
+<section class="card" id="statusBox"><p id="statusMsg">Checking whether the experimental preview is enabled…</p></section>
+
+<section class="card" id="formCard" hidden>
+<h2>1. Choose a skin image</h2>
+<div class="picker"><input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden><button class="btn secondary" id="chooseBtn" type="button">Choose image</button><span class="muted" id="fileName">No image selected (JPEG, PNG or WebP, max 10 MB)</span></div>
+<img class="preview" id="previewImg" alt="Selected image preview" hidden>
+<div style="margin-top:14px"><button class="btn primary" id="runBtn" type="button" disabled>Run experimental model</button></div>
+<div class="error" id="errorBox" role="alert" hidden></div>
+</section>
+
+<section class="card" id="resultCard" hidden aria-live="polite">
+<h2>2. Experimental output</h2>
+<div class="warning" style="margin-top:0">Experimental result. Not clinically validated. Not a medical diagnosis.</div>
+<div class="muted">Raw model output</div>
+<div class="raw" id="rawOutput">—</div>
+<p class="muted" id="rawSemantics"></p>
+<dl class="kv" style="margin-top:14px">
+<dt>Training-class indication</dt><dd id="indication"></dd>
+<dt>Decision rule</dt><dd id="decisionRule"></dd>
+<dt>Threshold</dt><dd id="threshold"></dd>
+<dt>Preprocessing</dt><dd id="preprocessing"></dd>
+<dt>Model</dt><dd id="modelName"></dd>
+<dt>Saved</dt><dd>No, this result is not stored</dd>
+</dl>
+<div style="margin-top:14px"><strong style="color:var(--green);font-size:14px">Limitations</strong><ul id="limitations"></ul></div>
+</section>
+</main>
+<script src="../assets/sy-dera-account.js"></script>
+<script src="../assets/sy-dera-assessment.js"></script>
+<script>
+(async function () {
+  const A = window.SYDeraAssessment;
+  const $ = id => document.getElementById(id);
+  const MAX_BYTES = 10 * 1024 * 1024;
+  const ALLOWED = ['image/jpeg', 'image/png', 'image/webp'];
+  let selectedFile = null;
+  let previewUrl = null;
+
+  if (!A || !A.getToken()) { location.replace('../03_login/code.html'); return; }
+
+  // Hidden unless the backend explicitly enables the development-only preview.
+  const enabled = await A.fetchExperimentalStatus();
+  if (!enabled) {
+    $('statusMsg').textContent = 'The experimental model preview is not enabled on this server.';
+    return;
+  }
+  $('statusBox').hidden = true;
+  $('formCard').hidden = false;
+
+  function showError(message) { $('errorBox').textContent = message; $('errorBox').hidden = !message; }
+
+  $('chooseBtn').addEventListener('click', () => $('fileInput').click());
+  $('fileInput').addEventListener('change', () => {
+    const file = $('fileInput').files && $('fileInput').files[0];
+    showError('');
+    $('resultCard').hidden = true;
+    if (!file) return;
+    if (!ALLOWED.includes(file.type)) { showError('Please choose a JPEG, PNG or WebP image.'); return; }
+    if (file.size > MAX_BYTES) { showError('The image is larger than 10 MB.'); return; }
+    selectedFile = file;
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(file);
+    $('previewImg').src = previewUrl;
+    $('previewImg').hidden = false;
+    $('fileName').textContent = file.name;
+    $('runBtn').disabled = false;
+  });
+
+  $('runBtn').addEventListener('click', async () => {
+    if (!selectedFile) return;
+    $('runBtn').disabled = true;
+    $('runBtn').textContent = 'Running model… (first run loads the model)';
+    showError('');
+    $('resultCard').hidden = true;
+
+    const res = await A.submitExperimentalPreview(selectedFile);
+    $('runBtn').disabled = false;
+    $('runBtn').textContent = 'Run experimental model';
+
+    if (res.status === 401) { location.replace('../03_login/code.html'); return; }
+    const qualityRejection = A.getQualityRejection(res.data);
+    if (qualityRejection) {
+      showError(qualityRejection.issueLabel + '. ' + qualityRejection.guidance + ' The image was not sent to the eczema model.');
+      return;
+    }
+    const r = res.ok ? A.normalizeExperimentalResult(res.data) : null;
+    if (!r) { showError(res.error || 'The experimental preview returned an unexpected response.'); return; }
+
+    $('rawOutput').textContent = r.rawOutputText;
+    $('rawSemantics').textContent = r.semantics ? 'Meaning: ' + r.semantics : '';
+    $('indication').textContent = r.indicationText;
+    $('decisionRule').textContent = r.decisionRule || '—';
+    $('threshold').textContent = (isFinite(r.threshold) ? r.threshold : '—') + ' (' + r.thresholdStatus + ')';
+    $('preprocessing').textContent = r.preprocessingId + (r.preprocessingStatus ? ' (' + r.preprocessingStatus.replace(/_/g, ' ') + ')' : '');
+    $('modelName').textContent = r.modelName || '—';
+    $('limitations').innerHTML = r.limitations.map(l => '<li>' + A.escapeHTML(l) + '</li>').join('');
+    $('resultCard').hidden = false;
+  });
+})();
+</script>
+</body></html>

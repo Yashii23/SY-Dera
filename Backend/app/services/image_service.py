@@ -24,16 +24,15 @@ def get_upload_path() -> Path:
     return upload_dir
 
 
-async def validate_and_save_image(file: UploadFile) -> Tuple[str, bytes]:
+async def validate_image_upload(file: UploadFile) -> bytes:
     """
-    Validate the uploaded file:
+    Validate the uploaded file WITHOUT saving it:
     1. MIME type validation against allowed image types.
     2. File size within allowed maximum limit.
     3. Image integrity & header inspection via Pillow (ensures real image bytes, not masked scripts).
-    4. Secure unique filename generation and persistence.
 
     Returns:
-        Tuple of (saved_filename, raw_image_bytes)
+        Raw image bytes.
     """
     if not file.content_type or file.content_type.lower() not in ALLOWED_MIME_TYPES:
         raise HTTPException(
@@ -77,17 +76,29 @@ async def validate_and_save_image(file: UploadFile) -> Tuple[str, bytes]:
             detail=f"File contains invalid or corrupted image data: {str(exc)}",
         )
 
-    # Determine extension and generate a secure random filename
-    ext = ALLOWED_MIME_TYPES.get(file.content_type.lower(), ".jpg")
-    safe_filename = f"{uuid.uuid4().hex}{ext}"
+    return content
 
-    # Persist to disk
-    upload_dir = get_upload_path()
-    file_path = upload_dir / safe_filename
+
+async def validate_and_save_image(file: UploadFile) -> Tuple[str, bytes]:
+    """
+    Validate the uploaded image (see `validate_image_upload`) and persist it with a
+    secure unique filename.
+
+    Returns:
+        Tuple of (saved_filename, raw_image_bytes)
+    """
+    content = await validate_image_upload(file)
+    return save_validated_image(content, file.content_type), content
+
+
+def save_validated_image(content: bytes, content_type: str) -> str:
+    """Persist already-validated image bytes under a secure random filename; returns the filename."""
+    ext = ALLOWED_MIME_TYPES.get((content_type or "").lower(), ".jpg")
+    safe_filename = f"{uuid.uuid4().hex}{ext}"
+    file_path = get_upload_path() / safe_filename
     with open(file_path, "wb") as f:
         f.write(content)
-
-    return safe_filename, content
+    return safe_filename
 
 
 def delete_image_file(filename: str) -> None:

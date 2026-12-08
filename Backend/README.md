@@ -203,46 +203,104 @@ tests/test_diary.py::test_mongodb_persistence PASSED
 
 ---
 
-## 7. How Your Teammate Integrates the Real AI Model
+## 7. Real AI Model Integration (MobileNetV2) — Status and Production Gate
 
-The inference service is designed to be **100% plug-and-play** so your teammate can integrate their trained computer vision model without altering authentication, image saving, or database routes.
+> [!IMPORTANT]
+> **Current status: production inference is NOT enabled.** The trained model is integrated behind a
+> production gate. The original training preprocessing could not be recovered from the available files,
+> so it must be selected empirically before any real prediction is served. Until then the backend uses
+> `MockInferenceService` (`AI_SERVICE_TYPE=mock`).
 
-### Steps for the AI Developer:
-1. Open [`app/services/model_service/base.py`](file:///c:/Users/win/Desktop/SY-Dera/Backend/app/services/model_service/base.py) to view the required interface:
-   ```python
-   class BaseInferenceService(ABC):
-       @abstractmethod
-       async def analyze_image(self, image_bytes: bytes, metadata: dict) -> AIAnalysisResult:
-           ...
-   ```
-2. Create a new service file, e.g., `app/services/model_service/production_service.py`:
-   ```python
-   from app.services.model_service.base import BaseInferenceService
-   from app.schemas.assessment import AIAnalysisResult, IndicatorScore, SeverityLevel
+### 7.1 Components
 
-   class ProductionInferenceService(BaseInferenceService):
-       def __init__(self, weights_path: str = "models/eczema_classifier.pth"):
-           # Load PyTorch / TensorFlow / ONNX weights here
-           pass
+| File | Purpose |
+|---|---|
+| `app/services/model_service/base.py` | `BaseInferenceService` interface (unchanged) |
+| `app/services/model_service/mock_service.py` | Development mock service (unchanged, default) |
+| `app/services/model_service/preprocessing.py` | Explicit `PreprocessingConfig` (no defaults) and the decode → RGB → crop → resize → scale pipeline. Lists *candidate* options only |
+| `app/services/model_service/model_gate.py` | Loads the model manifest and validation report and decides whether production is allowed |
+| `app/services/model_service/keras_service.py` | `KerasInferenceService` — loads the `.keras` model, applies the declared preprocessing and decision rule |
+| `models/model_manifest.json` | Model identity (file, SHA-256, Keras version), output semantics, decision rule, and `preprocessing` (currently `null`) |
+| `validation/validation_report.json` | Produced by the preprocessing validation step (not yet created) |
+| `requirements-ml.txt` | ML dependencies for a separate TensorFlow-compatible environment |
 
-       async def analyze_image(self, image_bytes: bytes, metadata: dict) -> AIAnalysisResult:
-           # Preprocess image, run forward pass, map predictions
-           return AIAnalysisResult(
-               is_mock=False,
-               disclaimer="Informational screening tool. Not a definitive clinical diagnosis.",
-               overall_severity=SeverityLevel.MODERATE,
-               confidence_score=0.91,
-               indicators=[...],
-               observations="Model detected focal erythema...",
-               suggested_general_guidance=[...],
-           )
-   ```
-3. In [`app/services/model_service/factory.py`](file:///c:/Users/win/Desktop/SY-Dera/Backend/app/services/model_service/factory.py), register the class under the `production` branch.
-4. In `.env`, change:
-   ```ini
-   AI_SERVICE_TYPE=production
-   ```
-The entire backend will now seamlessly route requests through the real model.
+### 7.2 Model facts (from the saved model files and research report)
+
+- Binary classifier: MobileNetV2 → GlobalAveragePooling2D → Dropout(0.3) → Dense(1, sigmoid); input `(224, 224, 3)`; saved with Keras 3.13.2.
+- Output is the sigmoid value **P(non_eczema)** (class 0 = eczema, class 1 = non-eczema).
+- Decision rule: the eczema class is indicated when `raw_output < threshold`. The threshold `0.6` is a **candidate** from the validation CSV, not a final decision.
+- Label scope: the "eczema" class is only the SkinDisNet *Eczema (EC)* diagnosis; atopic and contact dermatitis were labelled non-eczema, and no healthy-skin images were used.
+- The model provides **no severity, no calibrated confidence and no clinical indicators**. Real-model results therefore return `overall_severity = null`, `confidence_score = null` and an empty `indicators` list, plus `prediction_label`, `model_raw_output`, `model_output_semantics`, `decision_threshold`, `model_name`, `model_version` and `preprocessing_id`.
+
+### 7.3 Production gate
+
+`AI_SERVICE_TYPE=production` is refused (the server will not start, and requests return HTTP 503) unless **all** of the following hold:
+
+1. `models/model_manifest.json` is valid and its `preprocessing` is an explicit, valid configuration.
+2. The model file named in the manifest exists in `MODEL_DIR` and its SHA-256 matches the manifest.
+3. `validation/validation_report.json` exists, has `status: "accepted"`, refers to the same model SHA-256, and its `selected_preprocessing` equals the manifest `preprocessing`.
+
+There is no silent fallback to the mock service. Check the gate status at `GET /api/v1/health` (`ai_service.model`).
+
+### 7.4 Remaining phases
+
+1. **Phase 2** – Create a separate Python 3.12 environment with `requirements-ml.txt` and confirm both models load.
+2. **Phase 3** – Evaluate candidate preprocessing configurations against labelled images using pre-defined acceptance criteria; write `validation/validation_report.json`. A selected configuration is described as *empirically validated*, never as the original training method.
+3. **Phase 4** – If accepted: record the configuration in the manifest, pass parity tests, then (manually) set `AI_SERVICE_TYPE=production`.
+
+Configuration keys (see `.env.example`): `MODEL_DIR`, `MODEL_MANIFEST_PATH`, `MODEL_VALIDATION_REPORT_PATH`.
+
+### 7.5 Development-only experimental model preview
+
+> [!WARNING]
+> **Experimental result. Not clinically validated. Not a medical diagnosis.** For local developer testing only.
+
+`POST /api/v1/experimental/model-preview` runs `weighted_mobilenetv2_best.keras` on one uploaded image with the
+current **candidate** preprocessing (MobileNetV2 scaling to [-1, 1], TensorFlow bilinear resize to 224×224) and returns
+the raw sigmoid output (P(non_eczema)) and the provisional training-class indication (`raw_output < 0.6`).
+
+- Disabled by default (`404`). Enabled only with `EXPERIMENTAL_MODEL_PREVIEW_ENABLED=true`.
+- Always refused (`403`) when `APP_ENV=production` or `AI_SERVICE_TYPE=production`.
+- Requires a logged-in user. Nothing is saved: no file, no assessment record, no history entry.
+- Independent of the production gate: `POST /assessments/analyze` keeps using the configured service (mock by default).
+- No severity, confidence or indicator scores are produced.
+- Returns `503` with a safe message if TensorFlow/Keras are missing or the model file is missing or does not match the manifest SHA-256.
+- `GET /api/v1/experimental/status` reports whether it is enabled; the frontend shows the
+  "Experimental model preview" link (dashboard → `20_experimental_model_preview`) only when it is.
+
+Run it locally from the ML environment (PowerShell, in `Backend/`):
+
+```powershell
+$env:EXPERIMENTAL_MODEL_PREVIEW_ENABLED = "true"
+.\venv-ml\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+### 7.6 Experimental image-quality check (separate CNN)
+
+> [!WARNING]
+> Experimental. Trained on **synthetic** degradations of SkinDisNet images (CC BY-NC 4.0, non-commercial).
+> Real-world performance on genuinely blurry / badly lit phone photos is unknown. Not clinically validated.
+
+Upload flow when `IMAGE_QUALITY_CHECK_ENABLED=true`:
+`validate file → minimum-resolution rule → quality CNN → ACCEPTABLE: save + assessment | REJECTED: HTTP 422, nothing saved, eczema/mock model not called`.
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/v1/image-quality/status` | Whether the check is enabled (no model loading) |
+| `POST /api/v1/image-quality/check` (JWT) | Check one image; returns `status` (ACCEPTABLE/REJECTED), `issue`, `issue_label`, `guidance`, `method` (`rule`/`cnn`). Nothing is saved |
+| `POST /api/v1/assessments/analyze` | Unchanged when disabled. When enabled, REJECTED images return `422` with `detail.code = "image_quality_rejected"` and `detail.image_quality`; accepted assessments store `image_quality` |
+
+- Model: `models/image_quality_cnn.keras` (git-ignored), verified against `models/image_quality_manifest.json` (SHA-256, classes, threshold).
+- If enabled but the model/TensorFlow is unavailable: `503`, nothing saved.
+- Training pipeline and reports: `ml/image_quality/` (`screen_sources.py → build_dataset.py → train.py → evaluate.py → write_manifest.py`), reports in `ml/image_quality/reports/`.
+
+Reproduce (from `Backend/ml/image_quality`, using `..\..\venv-ml\Scripts\python.exe`): run the five scripts in that order.
+
+### 7.7 Frontend tests
+
+```powershell
+node --test "Frontend/SY-Dera/tests/*.test.js"
+```
 
 ---
 
